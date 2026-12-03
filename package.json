@@ -13,7 +13,8 @@
     "new": "node scripts/gallery.mjs new",
     "validate": "node scripts/gallery.mjs validate",
     "export": "node scripts/gallery.mjs export",
-    "test": "node --test tests/*.test.mjs"
+    "test": "node --test tests/*.test.mjs",
+    "review": "node scripts/review.mjs"
   },
   "dependencies": {
     "three": "0.185.1",

@@ -15,7 +15,7 @@ npm install
 npm run dev
 ```
 
-Open the local address printed by Vite. Choose a gallery with the selector. Use W/A/S/D or arrow keys to walk, drag to look around, and the room buttons to move between rooms. The default ART demo is fictional and not endorsed by any artist.
+Open the local address printed by Vite. Open a gallery by entering its slug. Use W/A/S/D or arrow keys to walk, drag to look around, and the room buttons to move between rooms. The default ART demo is fictional and not endorsed by any artist.
 
 Ask your agent to read AGENTS.md, create a gallery with `npm run new -- my-gallery`, edit its JSON and local assets, run `npm run validate -- my-gallery`, then open the preview.
 
@@ -24,6 +24,7 @@ npm run validate -- art-demo
 npm test
 npm run build
 npm run export -- art-demo
+npm run review -- exports/art-demo.zip
 ```
 
 The export is a review ZIP in exports/. Only space.json is a candidate for the existing native Gallery room format; preview art, sculpture and custom props are proposals, not automatically supported in production. A room package never deploys anything. See docs/FORMAT.md and docs/CONTRIBUTING.md.

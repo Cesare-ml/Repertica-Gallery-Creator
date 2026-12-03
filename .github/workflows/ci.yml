@@ -18,4 +18,5 @@ jobs:
       - run: npm run new -- ci-smoke
       - run: npm run validate -- ci-smoke
       - run: npm run export -- art-demo
+      - run: npm run review -- exports/art-demo.zip
       - run: npm run build

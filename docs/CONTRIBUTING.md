@@ -5,6 +5,8 @@ Create a project with npm run new -- your-slug. Keep private work local. Validat
 Share the resulting ZIP privately with the Repertica maintainer or fork the public repo and open a PR containing only your own gallery directory, if you want the design public. A ZIP is a proposal, not authorization to publish or a finished exhibition. Do not include rights-restricted assets in a public PR.
 
 Maintainer review:
+
+Run `npm run review -- path/to/package.zip` to check the review manifest, declared data, referenced assets and hashes without extracting or executing the archive. This is only preliminary validation; do not treat a successful result as proof of safety or rights.
 - Inspect the manifest, verify hashes and size limits, reject unexpected entries, symlinks, executable content and traversal paths. Do not extract untrusted ZIPs directly into the Gallery repo.
 - Verify author permission, artwork rights, asset source and attribution. Inspect geometry, materials and textures in a sandbox.
 - Validate the native room against Gallery's current schema; preview in the actual Gallery runtime and run its tests. Check layout, collision, performance on desktop/mobile and accessibility.

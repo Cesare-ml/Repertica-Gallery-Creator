@@ -1,0 +1,138 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Repertica Creator preview v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "version",
+    "items"
+  ],
+  "properties": {
+    "version": {
+      "const": 1
+    },
+    "items": {
+      "type": "array",
+      "maxItems": 100,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "kind",
+          "title",
+          "room",
+          "sample",
+          "widthM",
+          "heightM"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9-]{0,62}$"
+          },
+          "kind": {
+            "enum": [
+              "painting",
+              "sculpture",
+              "prop"
+            ]
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          },
+          "room": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 3
+          },
+          "sample": {
+            "type": "boolean"
+          },
+          "asset": {
+            "type": "string",
+            "pattern": "^assets/[A-Za-z0-9][A-Za-z0-9._-]{0,120}\\.[A-Za-z0-9]+$"
+          },
+          "license": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 300
+          },
+          "credit": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 300
+          },
+          "widthM": {
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "maximum": 14
+          },
+          "heightM": {
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "maximum": 5
+          },
+          "depthM": {
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "maximum": 12
+          },
+          "wall": {
+            "enum": [
+              "back",
+              "front",
+              "left",
+              "right"
+            ]
+          },
+          "offsetM": {
+            "type": "number"
+          },
+          "centerHeightM": {
+            "type": "number"
+          },
+          "xM": {
+            "type": "number"
+          },
+          "zM": {
+            "type": "number"
+          }
+        },
+        "dependentRequired": {
+          "asset": [
+            "license",
+            "credit"
+          ]
+        },
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "kind": {
+                  "const": "painting"
+                }
+              }
+            },
+            "then": {
+              "required": [
+                "wall",
+                "offsetM",
+                "centerHeightM"
+              ]
+            },
+            "else": {
+              "required": [
+                "depthM",
+                "xM",
+                "zM"
+              ]
+            }
+          }
+        ]
+      }
+    }
+  }
+}
