@@ -39,7 +39,7 @@ async function main(){
   if(command==='new'){
     const dir=path.join(projects,slug);
     await fs.mkdir(dir);
-    const base=JSON.parse(await fs.readFile(path.join(projects,'art-demo','space.json'),'utf8'));
+    const base=JSON.parse(await fs.readFile(path.join(projects,'heart-demo','space.json'),'utf8'));
     base.nome={it:slug,en:slug};base.descrizione={it:'Galleria in lavorazione',en:'Gallery in progress'};base.sale=base.sale.slice(0,1);
     await fs.writeFile(path.join(dir,'space.json'),JSON.stringify(base,null,2)+'\n');
     await fs.writeFile(path.join(dir,'preview.json'),JSON.stringify({version:1,items:[]},null,2)+'\n');

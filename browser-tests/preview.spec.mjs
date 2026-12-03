@@ -1,0 +1,15 @@
+import {test,expect} from '@playwright/test';
+test('HEART demo renders and navigates; screenshot is downloadable',async({page})=>{
+  const errors=[];page.on('pageerror',e=>errors.push(e.message));
+  await page.goto('/?gallery=heart-demo');
+  await expect(page.locator('#status')).toContainText('Room 1 / 2',{timeout:30000});
+  await expect(page.locator('canvas')).toBeVisible();
+  await page.getByRole('button',{name:'Overview'}).click();
+  await expect(page.getByRole('button',{name:'Walk',exact:true})).toBeVisible();
+  await page.getByRole('button',{name:'Silence'}).click();
+  await expect(page.locator('#status')).toContainText('Room 2 / 2');
+  const download=page.waitForEvent('download');await page.getByRole('button',{name:'Screenshot'}).click();
+  expect((await download).suggestedFilename()).toBe('heart-demo-room-2.png');
+  await page.screenshot({path:'test-results/heart-demo.png'});
+  expect(errors).toEqual([]);
+});

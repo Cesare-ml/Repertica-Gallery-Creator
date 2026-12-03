@@ -14,9 +14,18 @@ jobs:
           node-version: '22'
       - run: npm install --no-audit --no-fund
       - run: npm test
-      - run: npm run validate -- art-demo
+      - run: npm run validate -- heart-demo
       - run: npm run new -- ci-smoke
+      - run: npm run model -- ci-smoke test-column cylinder 0.5 2 0.5
       - run: npm run validate -- ci-smoke
-      - run: npm run export -- art-demo
-      - run: npm run review -- exports/art-demo.zip
+      - run: npm run export -- heart-demo
+      - run: npm run review -- exports/heart-demo.zip
       - run: npm run build
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:browser
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: browser-preview
+          path: test-results/
+          if-no-files-found: ignore

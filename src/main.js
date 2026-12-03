@@ -2,9 +2,10 @@ import * as T from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {STLLoader} from 'three/addons/loaders/STLLoader.js';
 import {SLUG,validate,MAX_ASSET,checkGLB} from './contract.mjs';
+import {primitive} from './geometry.mjs';
 import './style.css';
 const $=id=>document.getElementById(id);
-const slug=new URLSearchParams(location.search).get('gallery')||'art-demo';
+const slug=new URLSearchParams(location.search).get('gallery')||'heart-demo';
 $('slug').value=slug;
 $('open').addEventListener('submit',e=>{e.preventDefault();if(SLUG.test($('slug').value))location.search='?gallery='+$('slug').value;});
 const floors={'legno-chiaro':0xd9c7aa,'legno-scuro':0x795b44,pietra:0xbcbab1,cemento:0x9a9993};
@@ -14,7 +15,7 @@ const pointer={active:false,x:0,y:0};
 const base='/galleries/'+slug+'/';
 const walk=new T.Vector3();
 const clock=new T.Clock();
-const material=color=>new T.MeshStandardMaterial({color,roughness:.82});
+const material=(color,p={})=>new T.MeshStandardMaterial({color,roughness:p.roughness??.82,metalness:p.metalness??0});
 function box(w,h,d,x,y,z,color){const m=new T.Mesh(new T.BoxGeometry(w,h,d),material(color));m.position.set(x,y,z);scene.add(m);return m;}
 function obstacle(x,z,w,d){colliders.push({x,z,w,d});}
 function sampleTexture(index){
@@ -49,24 +50,34 @@ async function item(p,i){
   if(p.asset){
     const b=await bytes(p.asset);
     if(/\.glb$/i.test(p.asset)){checkGLB(b);obj=(await new GLTFLoader().parseAsync(b.buffer,'')).scene;}
-    else obj=new T.Mesh(new STLLoader().parse(b.buffer),material(0xc9c5b7));
-  } else obj=new T.Mesh(p.kind==='sculpture'?new T.TorusKnotGeometry(.5,.18,80,12):new T.BoxGeometry(1,1,1),material(0xbcb8ab));
+    else obj=new T.Mesh(new STLLoader().parse(b.buffer),material(p.color??0xc9c5b7,p));
+  } else obj=new T.Mesh(p.shape?primitive(p.shape):p.kind==='sculpture'?new T.TorusKnotGeometry(.5,.18,80,12):primitive('box'),material(p.color??0xbcb8ab,p));
   const bounds=new T.Box3().setFromObject(obj),size=bounds.getSize(new T.Vector3()),center=bounds.getCenter(new T.Vector3());
   if(![size.x,size.y,size.z,center.x,center.y,center.z].every(Number.isFinite)||Math.min(size.x,size.y,size.z)<1e-8)throw Error('Degenerate model: '+p.id);
-  const pivot=new T.Group();pivot.add(obj);pivot.scale.set(p.widthM/size.x,p.heightM/size.y,p.depthM/size.z);
-  pivot.position.set(p.xM-center.x*pivot.scale.x,-bounds.min.y*pivot.scale.y,p.zM-center.z*pivot.scale.z);scene.add(pivot);obstacle(p.xM,p.zM,p.widthM,p.depthM);
+  const pivot=new T.Group(),scaled=new T.Group();scaled.add(obj);scaled.scale.set(p.widthM/size.x,p.heightM/size.y,p.depthM/size.z);
+  scaled.position.set(-center.x*scaled.scale.x,-bounds.min.y*scaled.scale.y,-center.z*scaled.scale.z);pivot.add(scaled);
+  pivot.position.set(p.xM,p.yM??0,p.zM);pivot.rotation.y=T.MathUtils.degToRad(p.rotationDeg??0);scene.add(pivot);
+  if(p.solid!==false&&(p.yM??0)<1.9){const a=pivot.rotation.y;obstacle(p.xM,p.zM,Math.abs(Math.cos(a))*p.widthM+Math.abs(Math.sin(a))*p.depthM,Math.abs(Math.sin(a))*p.widthM+Math.abs(Math.cos(a))*p.depthM);}
 }
 function dispose(){if(!scene)return;scene.traverse(o=>{o.geometry?.dispose();for(const m of Array.isArray(o.material)?o.material:[o.material]){if(!m)continue;for(const x of Object.values(m))if(x?.isTexture)x.dispose();m.dispose();}});}
-async function enter(i){
+async function enter(i,fromBack=false){
   if(loading)return;loading=true;
   try{
     dispose();roomIndex=i;room=space.sale[i];scene=new T.Scene();scene.background=new T.Color(room.pareti);
     colliders=[];const w=room.larghezzaM,d=room.profonditaM,h=room.altezzaM;
-    box(w,.12,d,0,-.06,0,floors[room.pavimento]);
-    box(w,h,.15,0,h/2,-d/2-.075,room.pareti);
-    box(.15,h,d,-w/2-.075,h/2,0,room.pareti);
-    box(.15,h,d,w/2+.075,h/2,0,room.pareti).userData.wall=true;
-    box(w,h,.15,0,h/2,d/2+.075,room.pareti).userData.wall=true;
+    const q=preview.roomProfiles?.find(x=>x.room===i)??{},wall=q.wallColor??room.pareti;
+    box(w,.12,d,0,-.06,0,q.floorColor??floors[room.pavimento]);
+    const frontBack=(z,portal,cutaway)=>{
+      const part=(ww,hh,x,y)=>{const a=box(ww,hh,.15,x,y,z,wall);a.userData.wall=cutaway;};
+      if(!portal){part(w,h,0,h/2);return;}
+      const half=1.1,doorH=2.3,side=w/2-half;
+      part(side,h,-(half+side/2),h/2);part(side,h,half+side/2,h/2);part(2*half,h-doorH,0,doorH+(h-doorH)/2);
+    };
+    frontBack(-d/2-.075,i<space.sale.length-1,false);
+    box(.15,h,d,-w/2-.075,h/2,0,wall);
+    box(.15,h,d,w/2+.075,h/2,0,wall).userData.wall=true;
+    frontBack(d/2+.075,i>0,true);
+    if(q.ceiling){if(q.skylight){for(const x of [-w*.375,w*.375])box(w*.25,.15,d,x,h+.075,0,wall).userData.wall=true;for(const z of [-d*.375,d*.375])box(w*.5,.15,d*.25,0,h+.075,z,wall).userData.wall=true;}else box(w,.15,d,0,h+.075,0,wall).userData.wall=true;}
     if(room.panca){box(2,.46,.65,.3,.23,.9,0x806d55);obstacle(.3,.9,2,.65);}
     for(let n=0;n<room.piante;n++){
       const x=n===0?-w/2+.75:w/2-.75,z=n===2?-d/2+.75:d/2-.75;
@@ -74,11 +85,11 @@ async function enter(i){
       const leaf=new T.Mesh(new T.IcosahedronGeometry(.48,2),material(0x566a49));leaf.position.set(x,.95,z);scene.add(leaf);obstacle(x,z,.96,.96);
     }
     const warm=room.luce==='calda';
-    scene.add(new T.HemisphereLight(warm?0xffead5:0xf6f7ff,0x62615b,2.1));
-    const key=new T.DirectionalLight(warm?0xffdfb9:0xffffff,2);key.position.set(w/3,h*2,d/3);scene.add(key);
+    scene.add(new T.HemisphereLight(q.lightColor??(warm?0xffead5:0xf6f7ff),0x62615b,q.lightIntensity??2.1));
+    const key=new T.DirectionalLight(q.lightColor??(warm?0xffdfb9:0xffffff),q.skylight?3:2);key.position.set(w/3,h*2,d/3);scene.add(key);
     const works=preview.items.filter(p=>p.room===i);const failures=[];
     for(let j=0;j<works.length;j++){try{await item(works[j],j);}catch(e){failures.push(e.message);}}
-    walk.set(0,1.65,d/2-.65);yaw=0;pitch=0;overview=false;
+    walk.set(0,1.65,fromBack?-d/2+.65:d/2-.65);yaw=fromBack?Math.PI:0;pitch=0;overview=false;
     $('mode').textContent='Overview';$('name').textContent=room.nome.en;
     $('details').textContent=works.map(p=>p.title+(p.sample?' [sample]':'')).join(' · ');
     $('status').textContent=failures.length?failures.join('\n'):'Room '+(i+1)+' / '+space.sale.length+' · '+w+' × '+d+' × '+h+' m';
@@ -94,6 +105,8 @@ function draw(){
     const speed=2*dt/Math.max(1,Math.hypot(f,s));
     const dx=(-Math.sin(yaw)*f+Math.cos(yaw)*s)*speed,dz=(-Math.cos(yaw)*f-Math.sin(yaw)*s)*speed;
     const free=(x,z)=>Math.abs(x)<room.larghezzaM/2-.28&&Math.abs(z)<room.profonditaM/2-.28&&!colliders.some(c=>Math.abs(x-c.x)<c.w/2+.28&&Math.abs(z-c.z)<c.d/2+.28);
+    if(Math.abs(walk.x)<.8&&walk.z+dz<-room.profonditaM/2+.30&&dz<0&&roomIndex<space.sale.length-1){enter(roomIndex+1).catch(e=>$('status').textContent=e.message);return;}
+    if(Math.abs(walk.x)<.8&&walk.z+dz>room.profonditaM/2-.30&&dz>0&&roomIndex>0){enter(roomIndex-1,true).catch(e=>$('status').textContent=e.message);return;}
     if(free(walk.x+dx,walk.z))walk.x+=dx;if(free(walk.x,walk.z+dz))walk.z+=dz;
     camera.position.copy(walk);camera.rotation.order='YXZ';camera.rotation.set(pitch,yaw,0);
   }
@@ -115,6 +128,7 @@ async function start(){
   addEventListener('keyup',e=>keys.delete(e.code));addEventListener('blur',()=>keys.clear());
   for(const b of $('touch').querySelectorAll('button')){b.addEventListener('pointerdown',e=>{e.preventDefault();b.setPointerCapture(e.pointerId);keys.add(b.dataset.key);});for(const ev of ['pointerup','pointercancel','lostpointercapture'])b.addEventListener(ev,()=>keys.delete(b.dataset.key));}
   $('mode').addEventListener('click',()=>{overview=!overview;$('mode').textContent=overview?'Walk':'Overview';scene.traverse(o=>{if(o.userData.wall)o.visible=!overview;});});
+  $('capture').addEventListener('click',()=>{if(!scene||loading)return;renderer.render(scene,camera);renderer.domElement.toBlob(blob=>{if(!blob)return;const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=slug+'-room-'+(roomIndex+1)+'.png';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);},'image/png');});
   await enter(0);draw();
 }
 start().catch(e=>{$('status').textContent=e.message;});

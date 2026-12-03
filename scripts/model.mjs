@@ -1,0 +1,18 @@
+import fs from 'node:fs/promises';
+import {fileURLToPath} from 'node:url';
+import path from 'node:path';
+import * as T from 'three';
+import {STLExporter} from 'three/addons/exporters/STLExporter.js';
+import {primitive} from '../src/geometry.mjs';
+import {SLUG} from '../src/contract.mjs';
+const [slug,name,shape,...raw]=process.argv.slice(2);
+const dims=raw.map(Number);
+if(!slug||!name||!SLUG.test(slug)||!SLUG.test(name)||!['box','cylinder','sphere','cone','torus','arch'].includes(shape)||dims.length!==3||dims.some(x=>!Number.isFinite(x)||x<=0||x>20))throw Error('Usage: npm run model -- <gallery> <name> <box|cylinder|sphere|cone|torus|arch> <widthM> <heightM> <depthM>');
+const root=fileURLToPath(new URL('../public/galleries/',import.meta.url));
+const dir=path.join(root,slug);if(!(await fs.lstat(dir)).isDirectory()||await fs.realpath(dir)!==dir)throw Error('Invalid gallery');
+const dest=path.join(dir,'assets');await fs.mkdir(dest,{recursive:true});if(await fs.realpath(dest)!==dest)throw Error('Invalid asset directory');
+const g=primitive(shape);g.computeBoundingBox();const bounds=g.boundingBox;const size=bounds.getSize(new T.Vector3());g.center();g.scale(dims[0]/size.x,dims[1]/size.y,dims[2]/size.z);
+const mesh=new T.Mesh(g);mesh.updateMatrixWorld(true);
+const stl=new STLExporter().parse(mesh,{binary:false});
+await fs.writeFile(path.join(dest,name+'.stl'),stl,{flag:'wx'});
+console.log('Created assets/'+name+'.stl (meters). Add it to preview.json with explicit size, credit and license.');

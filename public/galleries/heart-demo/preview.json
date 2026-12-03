@@ -48,6 +48,31 @@
       "centerHeightM": 1.55,
       "widthM": 1.6,
       "heightM": 1.2
+    },
+    {
+      "id": "demo-column",
+      "kind": "architecture",
+      "title": "Study column",
+      "room": 0,
+      "sample": false,
+      "xM": -4.7,
+      "zM": 2.5,
+      "widthM": 0.45,
+      "heightM": 3.2,
+      "depthM": 0.45,
+      "shape": "cylinder",
+      "color": "#c8c0b3",
+      "roughness": 0.95,
+      "solid": true
+    }
+  ],
+  "roomProfiles": [
+    {
+      "room": 0,
+      "ceiling": true,
+      "skylight": true,
+      "lightColor": "#fff4e2",
+      "lightIntensity": 2.2
     }
   ]
 }

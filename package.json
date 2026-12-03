@@ -1,6 +1,6 @@
 {
   "name": "repertica-gallery-creator",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "type": "module",
   "engines": {
@@ -14,13 +14,17 @@
     "validate": "node scripts/gallery.mjs validate",
     "export": "node scripts/gallery.mjs export",
     "test": "node --test tests/*.test.mjs",
-    "review": "node scripts/review.mjs"
+    "review": "node scripts/review.mjs",
+    "model": "node scripts/model.mjs",
+    "test:browser": "playwright test"
   },
   "dependencies": {
     "three": "0.185.1",
     "fflate": "0.8.2"
   },
   "devDependencies": {
-    "vite": "8.1.5"
-  }
+    "vite": "8.1.5",
+    "@playwright/test": "1.56.1"
+  },
+  "license": "MIT"
 }

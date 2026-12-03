@@ -1,0 +1,11 @@
+# Creative design tools
+
+The browser is the preview, not a mandatory editor. The AI edits the gallery data. The user can explore and request changes in natural language.
+
+- Native room dimensions and finishes live in space.json.
+- In preview.json, kind "architecture" or "prop" describes fixed architecture/dressing; "painting" and "sculpture" describe trial exhibition content. These remain review proposals. Every object can set an optional color, roughness, metalness, and (for non-paintings) shape, yM, rotationDeg and solid. A model asset overrides the shape. Shapes: box, cylinder, sphere, cone, torus, arch. Dimensions are meters; yM is elevation of the base. Rotated geometry has a conservative collision footprint. Do not use solid:false for an obstacle a visitor must not walk through.
+- Optional roomProfiles is an array of {room, ceiling, floorColor, wallColor, lightColor, lightIntensity, skylight}. ceiling and skylight are booleans; colors are six-digit hex; lightIntensity is 0–5. Skylight approximates natural light, not a solar simulation. An open ceiling works for a cutaway concept. Room profiles are preview-only.
+- Neighboring rooms have a passage in the back/front wall; enter it on foot to transition to the adjacent room. Room buttons are also available. Walls, furniture and solid objects have collision bounds. Free-form models may represent curved walls or custom scenery but the walking area remains rectangular and single-level per room. Design multi-level concepts as separate rooms with stairs as visual geometry; actual elevation navigation requires a further engine capability.
+- npm run model -- <gallery> <name> <shape> <widthM> <heightM> <depthM> generates an ASCII STL in assets/. Use the same dimensions in preview.json and record your actual rights/credit. STL is geometry only; for full materials prefer a self-contained uncompressed GLB. The generator does not require Blender or external APIs.
+- The screenshot button saves a PNG of the current view. For visual QA use eye-level and overview shots of every room. Browser tests check basic rendering and controls, not architectural quality.
+- The native importer only imports the supported room geometry after explicit approval. Advanced design assets are not automatically installed in production; integration requires a reviewed renderer capability and real artwork approval.

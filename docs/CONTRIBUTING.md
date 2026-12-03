@@ -14,3 +14,5 @@ Run `npm run review -- path/to/package.zip` to check the review manifest, declar
 - Import the room definition separately from production artworks, and publish only through the existing authorized Gallery process after explicit owner approval.
 
 This repository contains no automatic publishing, live-service credentials or production integration endpoint. Code contributions (renderer/tooling) and room contributions are separate review tracks.
+
+The HEART demo is fictional. Do not use it to imply endorsement. The owner of a submitted design retains its artwork and model rights unless they expressly license them; MIT only covers the Creator toolkit.
