@@ -1,0 +1,135 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Repertica native room profile v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "tipo",
+    "nome",
+    "descrizione",
+    "sale"
+  ],
+  "properties": {
+    "tipo": {
+      "const": "su-misura"
+    },
+    "nome": {
+      "$ref": "#/$defs/text"
+    },
+    "descrizione": {
+      "$ref": "#/$defs/text"
+    },
+    "sale": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 4,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "nome",
+          "larghezzaM",
+          "profonditaM",
+          "altezzaM",
+          "pareti",
+          "pavimento",
+          "luce",
+          "panca",
+          "piante"
+        ],
+        "properties": {
+          "nome": {
+            "$ref": "#/$defs/roomName"
+          },
+          "larghezzaM": {
+            "type": "number",
+            "minimum": 6,
+            "maximum": 14
+          },
+          "profonditaM": {
+            "type": "number",
+            "minimum": 5,
+            "maximum": 12
+          },
+          "altezzaM": {
+            "type": "number",
+            "minimum": 3.5,
+            "maximum": 5
+          },
+          "pareti": {
+            "type": "string",
+            "pattern": "^#[0-9a-fA-F]{6}$"
+          },
+          "pavimento": {
+            "enum": [
+              "legno-chiaro",
+              "legno-scuro",
+              "pietra",
+              "cemento"
+            ]
+          },
+          "luce": {
+            "enum": [
+              "calda",
+              "neutra"
+            ]
+          },
+          "panca": {
+            "type": "boolean"
+          },
+          "piante": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 3
+          },
+          "opereMassime": {
+            "type": "integer",
+            "minimum": 0
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "text": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "it",
+        "en"
+      ],
+      "properties": {
+        "it": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2000
+        },
+        "en": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2000
+        }
+      }
+    },
+    "roomName": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "it",
+        "en"
+      ],
+      "properties": {
+        "it": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "en": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        }
+      }
+    }
+  }
+}

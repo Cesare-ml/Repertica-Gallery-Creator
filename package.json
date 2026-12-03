@@ -1,0 +1,25 @@
+{
+  "name": "repertica-gallery-creator",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "dev": "vite --host 127.0.0.1 --open",
+    "build": "vite build",
+    "preview": "vite preview --host 127.0.0.1",
+    "new": "node scripts/gallery.mjs new",
+    "validate": "node scripts/gallery.mjs validate",
+    "export": "node scripts/gallery.mjs export",
+    "test": "node --test tests/*.test.mjs"
+  },
+  "dependencies": {
+    "three": "0.185.1",
+    "fflate": "0.8.2"
+  },
+  "devDependencies": {
+    "vite": "8.1.5"
+  }
+}

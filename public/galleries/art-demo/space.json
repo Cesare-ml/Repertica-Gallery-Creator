@@ -1,0 +1,41 @@
+{
+  "tipo": "su-misura",
+  "nome": {
+    "it": "ART — studio immaginario",
+    "en": "ART — imaginary studio"
+  },
+  "descrizione": {
+    "it": "Due sale di prova, cemento e pietra.",
+    "en": "Two trial rooms, concrete and stone."
+  },
+  "sale": [
+    {
+      "nome": {
+        "it": "Materia",
+        "en": "Matter"
+      },
+      "larghezzaM": 12,
+      "profonditaM": 9,
+      "altezzaM": 4.5,
+      "pareti": "#c5c2ba",
+      "pavimento": "cemento",
+      "luce": "neutra",
+      "panca": false,
+      "piante": 0
+    },
+    {
+      "nome": {
+        "it": "Silenzio",
+        "en": "Silence"
+      },
+      "larghezzaM": 9,
+      "profonditaM": 7,
+      "altezzaM": 4,
+      "pareti": "#e1d8c8",
+      "pavimento": "pietra",
+      "luce": "calda",
+      "panca": true,
+      "piante": 1
+    }
+  ]
+}

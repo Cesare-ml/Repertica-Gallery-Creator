@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "items": [
+    {
+      "id": "sample-one",
+      "kind": "painting",
+      "title": "Study I (sample)",
+      "room": 0,
+      "sample": true,
+      "wall": "back",
+      "offsetM": -3,
+      "centerHeightM": 1.55,
+      "widthM": 1.4,
+      "heightM": 1.1
+    },
+    {
+      "id": "sample-two",
+      "kind": "painting",
+      "title": "Study II (sample)",
+      "room": 0,
+      "sample": true,
+      "wall": "left",
+      "offsetM": 0,
+      "centerHeightM": 1.55,
+      "widthM": 1.1,
+      "heightM": 1.5
+    },
+    {
+      "id": "sample-sculpture",
+      "kind": "sculpture",
+      "title": "Form (sample)",
+      "room": 0,
+      "sample": true,
+      "xM": 1.9,
+      "zM": 0,
+      "widthM": 0.9,
+      "heightM": 1.8,
+      "depthM": 0.9
+    },
+    {
+      "id": "sample-three",
+      "kind": "painting",
+      "title": "Study III (sample)",
+      "room": 1,
+      "sample": true,
+      "wall": "back",
+      "offsetM": 2.3,
+      "centerHeightM": 1.55,
+      "widthM": 1.6,
+      "heightM": 1.2
+    }
+  ]
+}
