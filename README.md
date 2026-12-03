@@ -15,7 +15,7 @@ npm install
 npm run dev
 ```
 
-Open the local address printed by Vite. Open a gallery by entering its slug. The default visitor view is third-person, with an elevated room camera, cutaway walls and a 1.75 m animated preview mannequin. Click the floor to walk around obstacles, an artwork to approach it, or an opening to change rooms. W/A/S/D and arrow keys also work. Switch to first person or overview for design inspection. The default HEART demo is fictional and not endorsed by any artist.
+Open the local address printed by Vite. Open a gallery by entering its slug. The default visitor view is third-person, with an elevated room camera, cutaway walls and a 1.75 m animated preview mannequin. Click the floor to walk around obstacles, an artwork to approach it, or an opening to change rooms. A luminous dotted trail marks the planned route and disappears when walking finishes or is cancelled. Select any artwork from the room list (including cutaway walls), then use Observe artwork to inspect its image and physical dimensions. W/A/S/D and arrow keys also work. Switch to first person or overview for design inspection. The default HEART demo is fictional and not endorsed by any artist.
 
 Ask your agent to read AGENTS.md, create a gallery with `npm run new -- my-gallery`, edit its JSON and local assets, run `npm run validate -- my-gallery`, then open the preview.
 

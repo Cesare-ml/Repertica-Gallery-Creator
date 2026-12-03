@@ -42,12 +42,36 @@ test('third-person floor click moves the avatar and the opening changes rooms',a
     await page.mouse.click(rect.x+(q.x+1)*rect.width/2,rect.y+(1-q.y)*rect.height/2);
   };
   await click(-1,0,0);
+  await expect(stage).toHaveAttribute('data-route','moving');
   await expect.poll(async()=>Math.abs(Number(await stage.getAttribute('data-visitor-x'))+1),{timeout:15000}).toBeLessThan(.08);
   await expect.poll(async()=>Math.abs(Number(await stage.getAttribute('data-visitor-z'))),{timeout:15000}).toBeLessThan(.08);
+  await expect(stage).toHaveAttribute('data-route','idle');
   await click(-3,1.55,-4.45);
   await expect(page.locator('#selection')).toHaveText('Study I (sample)');
+  await page.getByRole('button',{name:'Observe artwork'}).click();
+  await expect(page.getByRole('dialog')).toBeVisible();
+  await expect(page.locator('#art-dialog-meta')).toContainText('140 × 110 cm');
+  await expect(page.locator('#art-dialog-image')).toBeVisible();
+  await expect.poll(()=>page.locator('#art-dialog-image').evaluate(img=>img.naturalWidth)).toBeGreaterThan(0);
+  await page.getByRole('button',{name:'Close artwork'}).click();
+  await expect(page.getByRole('dialog')).not.toBeVisible();
   await expect.poll(async()=>Math.abs(Number(await stage.getAttribute('data-visitor-x'))+3),{timeout:15000}).toBeLessThan(.08);
   await click(0,1.15,-4.5);
   await expect(page.locator('#status')).toContainText('Room 2 / 2',{timeout:15000});
   await expect(page.locator('body')).toHaveAttribute('data-view','third');
+});
+
+test('room artwork list supports keyboard selection and inspection',async({page})=>{
+  await page.goto('/?gallery=heart-demo');
+  await expect(page.locator('#status')).toContainText('Room 1 / 2',{timeout:30000});
+  await page.locator('#artworks summary').click();
+  await page.getByRole('button',{name:'Study II (sample)',exact:true}).click();
+  await expect(page.locator('#selection')).toHaveText('Study II (sample)');
+  await page.getByRole('button',{name:'Observe artwork'}).click();
+  await expect(page.locator('#art-dialog-meta')).toContainText('110 × 150 cm');
+  await page.keyboard.press('Escape');
+  await expect(page.getByRole('dialog')).not.toBeVisible();
+  await page.getByRole('button',{name:'Silence'}).click();
+  await expect(page.locator('#status')).toContainText('Room 2 / 2');
+  await expect(page.getByRole('button',{name:'Observe artwork'})).toBeHidden();
 });
