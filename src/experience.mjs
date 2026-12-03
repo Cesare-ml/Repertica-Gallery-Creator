@@ -8,7 +8,7 @@ const slug=v=>typeof v==='string'&&/^(?=.{1,63}$)[a-z0-9]+(?:-[a-z0-9]+)*$/.test
 const color=v=>typeof v==='string'&&/^#[a-f0-9]{6}$/i.test(v);
 export const WALLS=['back','front','left','right'];
 export const CAPABILITIES=Object.freeze(['door-pairs','outdoor','artwork-layouts','light-toggle','seat','readable-book','guestbook-local','artwork-contact','free-sculpture']);
-export const allItems=p=>[...(p.items??[]),...(p.layouts??[]).flatMap(l=>l.items??[])];
+export const allItems=p=>[...(p.items??[]),...(p.layouts??[]).flatMap(l=>Array.isArray(l?.items)?l.items:[])];
 export const fixedItems=p=>p.items.filter(x=>['architecture','prop'].includes(x.kind)&&!x.sample);
 export function sceneForLayout(p,id){
   if(p.version===1)return p;
@@ -35,7 +35,8 @@ export function commerceHref(c){
 export function validateExperience(space,p,validateCore){
   if(!only(p,['version','items','roomProfiles','doors','layouts','featureProposals'])||p.version!==2||!Array.isArray(p.items)||!Array.isArray(p.layouts)||p.layouts.length>8||!Array.isArray(p.doors)||p.doors.length>24)return ['Invalid experience profile v2'];
   if(p.items.length>100||p.items.some(x=>!x||!['architecture','prop'].includes(x.kind)||x.sample!==false))return ['Empty template must contain only permanent architecture and props'];
-  const issues=[],rooms=space?.sale??[],ids=new Set(),doors=[];
+  const baseSpace=validateCore(space,{version:1,items:[]});if(baseSpace.length)return baseSpace;
+  const issues=[],rooms=space.sale,ids=new Set(),doors=[];
   const profiles=p.roomProfiles??[];
   if(!Array.isArray(profiles))return ['Invalid room profiles'];
   const baseProfiles=profiles.map(q=>{
