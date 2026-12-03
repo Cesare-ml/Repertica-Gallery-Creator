@@ -4,8 +4,13 @@ test('HEART demo renders and navigates; screenshot is downloadable',async({page}
   await page.goto('/?gallery=heart-demo');
   await expect(page.locator('#status')).toContainText('Room 1 / 2',{timeout:30000});
   await expect(page.locator('canvas')).toBeVisible();
+  await expect(page.locator('body')).toHaveAttribute('data-view','third');
+  await page.getByRole('button',{name:'First person'}).click();
+  await expect(page.locator('body')).toHaveAttribute('data-view','first');
   await page.getByRole('button',{name:'Overview'}).click();
-  await expect(page.getByRole('button',{name:'Walk',exact:true})).toBeVisible();
+  await expect(page.locator('body')).toHaveAttribute('data-view','overview');
+  await page.getByRole('button',{name:'Third person'}).click();
+  await expect(page.locator('body')).toHaveAttribute('data-view','third');
   await page.getByRole('button',{name:'Silence'}).click();
   await expect(page.locator('#status')).toContainText('Room 2 / 2');
   const download=page.waitForEvent('download');await page.getByRole('button',{name:'Screenshot'}).click();

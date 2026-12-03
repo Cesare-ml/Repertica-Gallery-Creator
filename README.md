@@ -15,7 +15,7 @@ npm install
 npm run dev
 ```
 
-Open the local address printed by Vite. Open a gallery by entering its slug. Use W/A/S/D or arrow keys to walk, drag to look around, and the room buttons to move between rooms. The default HEART demo is fictional and not endorsed by any artist.
+Open the local address printed by Vite. Open a gallery by entering its slug. The default visitor view is third-person, with an elevated room camera, cutaway walls and a 1.75 m animated preview mannequin. Click the floor to walk around obstacles, an artwork to approach it, or an opening to change rooms. W/A/S/D and arrow keys also work. Switch to first person or overview for design inspection. The default HEART demo is fictional and not endorsed by any artist.
 
 Ask your agent to read AGENTS.md, create a gallery with `npm run new -- my-gallery`, edit its JSON and local assets, run `npm run validate -- my-gallery`, then open the preview.
 
@@ -38,7 +38,7 @@ The export is a review ZIP in exports/. space.json is a candidate for the existi
 - Human approval, asset rights and compatibility review before publication.
 - New architectural features must be integrated and tested in Gallery, not smuggled in as executable contributor code.
 
-The Creator renderer is shared with Gallery's Creator exhibition mode at a pinned version; the original native Gallery renderer is distinct. Trial artworks are replaced by approved exhibition works.
+The Creator renderer and public navigation/visitor modules are intended to be pinned together in Gallery's Creator exhibition mode. The original native Gallery renderer remains distinct. The preview mannequin is original MIT-licensed procedural geometry, not the private Gallery avatar asset; the third-person camera uses the native Gallery room-view convention rather than an over-the-shoulder camera. Trial artworks are replaced by approved exhibition works.
 
 ## First experiment: HEART
 
