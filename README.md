@@ -55,3 +55,5 @@ The preview supports parameterized architectural objects, custom GLB/STL geometr
 Generate original geometry with e.g. `npm run model -- heart column cylinder 0.6 3.5 0.6`. See docs/DESIGN.md. Use the screenshot button to save the current view locally. To run the browser tests, install Chromium with `npx playwright install chromium` and run `npm run test:browser`.
 
 MIT applies to the toolkit code and documentation, not automatically to contributed art, third-party models, project identities or trademarks.
+
+To open a received ZIP locally without overwriting an existing design: `npm run import -- path/to/room.zip received-room`. Review it first, then open `/?gallery=received-room` in the local preview. Never open untrusted models outside a sandbox.

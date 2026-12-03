@@ -6,7 +6,7 @@ permissions:
   contents: read
 jobs:
   checks:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -20,6 +20,8 @@ jobs:
       - run: npm run validate -- ci-smoke
       - run: npm run export -- heart-demo
       - run: npm run review -- exports/heart-demo.zip
+      - run: npm run import -- exports/heart-demo.zip ci-import
+      - run: npm run validate -- ci-import
       - run: npm run build
       - run: npx playwright install --with-deps chromium
       - run: npm run test:browser

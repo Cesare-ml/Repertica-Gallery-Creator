@@ -89,7 +89,13 @@ async function enter(i,fromBack=false){
     const key=new T.DirectionalLight(q.lightColor??(warm?0xffdfb9:0xffffff),q.skylight?3:2);key.position.set(w/3,h*2,d/3);scene.add(key);
     const works=preview.items.filter(p=>p.room===i);const failures=[];
     for(let j=0;j<works.length;j++){try{await item(works[j],j);}catch(e){failures.push(e.message);}}
-    walk.set(0,1.65,fromBack?-d/2+.65:d/2-.65);yaw=fromBack?Math.PI:0;pitch=0;overview=false;
+    const spawnZ=fromBack?-d/2+.65:d/2-.65;
+    const freeSpawn=(x,z)=>Math.abs(x)<w/2-.35&&Math.abs(z)<d/2-.35&&!colliders.some(c=>Math.abs(x-c.x)<c.w/2+.3&&Math.abs(z-c.z)<c.d/2+.3);
+    const candidates=[[0,spawnZ]];
+    for(let z=-d/2+.5;z<d/2-.35;z+=.5)for(let x=-w/2+.5;x<w/2-.35;x+=.5)candidates.push([x,z]);
+    const spawn=candidates.find(([x,z])=>freeSpawn(x,z));
+    if(!spawn)throw Error('No walkable spawn in this room');
+    walk.set(spawn[0],1.65,spawn[1]);yaw=fromBack?Math.PI:0;pitch=0;overview=false;
     $('mode').textContent='Overview';$('name').textContent=room.nome.en;
     $('details').textContent=works.map(p=>p.title+(p.sample?' [sample]':'')).join(' · ');
     $('status').textContent=failures.length?failures.join('\n'):'Room '+(i+1)+' / '+space.sale.length+' · '+w+' × '+d+' × '+h+' m';
@@ -116,7 +122,7 @@ async function start(){
   if(!SLUG.test(slug))throw Error('Invalid gallery slug');
   const json=async name=>{const r=await fetch(base+name,{redirect:'error'});if(!r.ok)throw Error('Gallery not found: '+slug);return r.json();};
   [space,preview]=await Promise.all([json('space.json'),json('preview.json')]);const errors=validate(space,preview);if(errors.length)throw Error(errors.join('\n'));
-  renderer=new T.WebGLRenderer({antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.outputColorSpace=T.SRGBColorSpace;renderer.toneMapping=T.ACESFilmicToneMapping;
+  renderer=new T.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.outputColorSpace=T.SRGBColorSpace;renderer.toneMapping=T.ACESFilmicToneMapping;
   $('stage').append(renderer.domElement);camera=new T.PerspectiveCamera(65,innerWidth/innerHeight,.05,100);
   const resize=()=>{renderer.setSize(innerWidth,innerHeight);camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();};addEventListener('resize',resize);resize();
   for(let i=0;i<space.sale.length;i++){const b=document.createElement('button');b.textContent=space.sale[i].nome.en;b.addEventListener('click',()=>enter(i).catch(e=>$('status').textContent=e.message));$('rooms').append(b);}
@@ -127,7 +133,7 @@ async function start(){
   addEventListener('keydown',e=>{if(['INPUT','BUTTON','TEXTAREA'].includes(e.target?.tagName))return;if(['KeyW','KeyA','KeyS','KeyD','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.code)){keys.add(e.code);e.preventDefault();}});
   addEventListener('keyup',e=>keys.delete(e.code));addEventListener('blur',()=>keys.clear());
   for(const b of $('touch').querySelectorAll('button')){b.addEventListener('pointerdown',e=>{e.preventDefault();b.setPointerCapture(e.pointerId);keys.add(b.dataset.key);});for(const ev of ['pointerup','pointercancel','lostpointercapture'])b.addEventListener(ev,()=>keys.delete(b.dataset.key));}
-  $('mode').addEventListener('click',()=>{overview=!overview;$('mode').textContent=overview?'Walk':'Overview';scene.traverse(o=>{if(o.userData.wall)o.visible=!overview;});});
+  $('mode').addEventListener('click',()=>{if(!scene||loading)return;overview=!overview;$('mode').textContent=overview?'Walk':'Overview';scene.traverse(o=>{if(o.userData.wall)o.visible=!overview;});});
   $('capture').addEventListener('click',()=>{if(!scene||loading)return;renderer.render(scene,camera);renderer.domElement.toBlob(blob=>{if(!blob)return;const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=slug+'-room-'+(roomIndex+1)+'.png';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);},'image/png');});
   await enter(0);draw();
 }

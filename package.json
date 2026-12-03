@@ -16,7 +16,8 @@
     "test": "node --test tests/*.test.mjs",
     "review": "node scripts/review.mjs",
     "model": "node scripts/model.mjs",
-    "test:browser": "playwright test"
+    "test:browser": "playwright test",
+    "import": "node scripts/import.mjs"
   },
   "dependencies": {
     "three": "0.185.1",
