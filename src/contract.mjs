@@ -1,4 +1,4 @@
-export const SLUG = /^[a-z0-9][a-z0-9-]{0,62}$/;
+export const SLUG = /^(?=.{1,63}$)[a-z0-9]+(?:-[a-z0-9]+)*$/;
 export const ASSET = /^assets\/[a-zA-Z0-9][a-zA-Z0-9._-]{0,120}\.(glb|stl|png|jpe?g|webp)$/i;
 export const MAX_ASSET = 20 * 1024 * 1024;
 export const MAX_TOTAL = 80 * 1024 * 1024;

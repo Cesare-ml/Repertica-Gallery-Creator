@@ -27,7 +27,7 @@ npm run export -- heart-demo
 npm run review -- exports/heart-demo.zip
 ```
 
-The export is a review ZIP in exports/. Only space.json is a candidate for the existing native Gallery room format; preview art, sculpture and custom props are proposals, not automatically supported in production. A room package never deploys anything. See docs/FORMAT.md and docs/CONTRIBUTING.md.
+The export is a review ZIP in exports/. space.json is a candidate for the existing native Gallery room format. The maintainer can also explicitly approve fixed architecture, props and room profiles for the separate Creator renderer; trial artworks and sculptures are never automatically published. A room package never deploys anything. See docs/FORMAT.md and docs/CONTRIBUTING.md.
 
 ## Design principles
 
@@ -38,7 +38,7 @@ The export is a review ZIP in exports/. Only space.json is a candidate for the e
 - Human approval, asset rights and compatibility review before publication.
 - New architectural features must be integrated and tested in Gallery, not smuggled in as executable contributor code.
 
-The creator's standalone renderer is a design preview, not a pixel-identical copy of the Gallery runtime.
+The Creator renderer is shared with Gallery's Creator exhibition mode at a pinned version; the original native Gallery renderer is distinct. Trial artworks are replaced by approved exhibition works.
 
 ## First experiment: HEART
 
@@ -50,10 +50,12 @@ Give your coding assistant this prompt:
 
 ## Advanced design tools
 
-The preview supports parameterized architectural objects, custom GLB/STL geometry, material colors and finish, room lighting, openings and walk-through transitions. The native Gallery profile is still intentionally narrower. Experimental items are included in the review ZIP and never silently installed as native features.
+The preview supports parameterized architectural objects, custom GLB/STL geometry, material colors and finish, room lighting, openings and walk-through transitions. The native Gallery profile is still intentionally narrower. The reviewed Creator exhibition mode supports the fixed architecture and room profiles of this version. All other experimental items remain review proposals.
 
 Generate original geometry with e.g. `npm run model -- heart column cylinder 0.6 3.5 0.6`. See docs/DESIGN.md. Use the screenshot button to save the current view locally. To run the browser tests, install Chromium with `npx playwright install chromium` and run `npm run test:browser`.
 
 MIT applies to the toolkit code and documentation, not automatically to contributed art, third-party models, project identities or trademarks.
 
 To open a received ZIP locally without overwriting an existing design: `npm run import -- path/to/room.zip received-room`. Review it first, then open `/?gallery=received-room` in the local preview. Never open untrusted models outside a sandbox.
+
+**Privacy:** the local build includes every gallery under public/galleries/. Do not upload or deploy dist/ if it contains private trial artworks or designs. Only share the specific reviewed package.

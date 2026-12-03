@@ -13,3 +13,11 @@ test('HEART demo renders and navigates; screenshot is downloadable',async({page}
   await page.screenshot({path:'test-results/heart-demo.png'});
   expect(errors).toEqual([]);
 });
+
+test('walk through the opening from one room to the next',async({page})=>{
+  await page.goto('/?gallery=heart-demo');
+  await expect(page.locator('#status')).toContainText('Room 1 / 2',{timeout:30000});
+  await page.keyboard.down('w');
+  try{await expect(page.locator('#status')).toContainText('Room 2 / 2',{timeout:25000});}
+  finally{await page.keyboard.up('w');}
+});

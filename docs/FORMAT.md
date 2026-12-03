@@ -22,3 +22,7 @@ Only paintings on the back/left walls are visually close to the existing native 
 
 ## Future extensibility
 A future native version should add a versioned RoomPackage with declared support for custom meshes, architectural openings, walkable surfaces, collision/navigation, materials, lighting and native artwork/sculpture anchors. Prefer GLB as runtime interchange; allow STL as source or simple preview geometry. Require bounded geometry/textures, performance review, accessibility review, asset rights and compatibility tests against the Gallery renderer before adding a capability. Do not accept arbitrary JavaScript or shaders from a contributor.
+
+### Creator exhibition mode
+
+A Gallery maintainer may explicitly approve non-sample architecture/prop items and roomProfiles from the same package as a fixed design. The trusted pinned Creator renderer can display these in a Gallery exhibition; the Gallery build adds only separately approved real paintings in native-size placements. No trial art or trial sculpture enters production. Unsupported capabilities (live rooms, official sculpture works, unrestricted architecture, actual multilevel walking) need separate work. Always review the actual exhibition before deploying.

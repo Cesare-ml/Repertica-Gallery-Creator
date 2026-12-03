@@ -15,3 +15,5 @@ Do not put secrets, private paintings, generated build outputs, executable scrip
 ## HEART pilot and creative extensions
 
 HEART (the heart, not ART) is David's project. The heart-demo fixture is fictional and must not be passed off as his work or confused with Gallery's virtual guide. Use a new project named heart. Read docs/DESIGN.md. Prefer parametric geometry and local models over modifying the engine. Let the creator determine the aesthetic. For a genuinely missing capability, propose and implement a documented, bounded declarative extension with tests; keep it separate from the room and clearly label its production compatibility. Do not submit a runtime-code PR together with a gallery package.
+
+The official Gallery now has an optional Creator-mode design importer for non-sample architecture/prop items and roomProfiles. Distinguish artwork from permanent architecture. Never mark trial sculptures as architecture merely to bypass artwork approval. Do not promise support for a feature outside docs/DESIGN.md.
