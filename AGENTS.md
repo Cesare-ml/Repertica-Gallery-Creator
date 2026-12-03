@@ -20,3 +20,6 @@ The official Gallery now has an optional Creator-mode design importer for non-sa
 
 ## Visitor experience
 Third-person room view is the default. Do not change camera, visitor scale or movement for an individual gallery. Test click-to-walk routes, artwork approaches and portals, as well as the optional first-person and overview views. Keep private avatar assets out of public contributions.
+
+## Experience v2 (new projects)
+Read docs/EXPERIENCE-V2.md. The artist never needs to type commands or edit JSON. Preserve existing projects. Always create a reusable empty model and at least one named layout when requested. Each door connects exactly two distinct endpoints, and each end has exactly one target. Use supported declarative interactions; document genuinely new capabilities in featureProposals and design.md with acceptance tests, then propose a separate runtime PR. Never claim unsupported features are publishable. Verify all layouts, empty template, doors, artwork rights/links and local-only guestbook scope before delivery.

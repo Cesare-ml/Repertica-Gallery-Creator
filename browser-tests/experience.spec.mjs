@@ -1,0 +1,24 @@
+import {test,expect} from '@playwright/test';
+test('empty model, alternate layouts, outdoor doors and local signature',async({page})=>{
+  await page.goto('/?gallery=experience-demo&layout=empty');
+  await expect(page.locator('#status')).toContainText('Room 1 / 3');
+  await expect(page.locator('#artworks')).toBeHidden();
+  await page.locator('#layout').selectOption('first-exhibition');
+  await expect(page.locator('#artworks')).toBeVisible();
+  await page.locator('#interactions summary').click();
+  await page.getByRole('button',{name:'Lamp',exact:true}).click();
+  await expect(page.getByRole('button',{name:'Lamp',exact:true})).toHaveAttribute('aria-pressed','true',{timeout:15000});
+  await page.getByRole('button',{name:'Door → Garden'}).click();
+  await expect(page.locator('#status')).toContainText('Room 2 / 3',{timeout:15000});
+  await page.getByRole('button',{name:'Door → Soglia'}).click();
+  await expect(page.locator('#status')).toContainText('Room 1 / 3',{timeout:15000});
+  await page.getByRole('button',{name:'Door → Reading room'}).click();
+  await expect(page.locator('#status')).toContainText('Room 3 / 3',{timeout:15000});
+  if(!(await page.locator('#interactions').getAttribute('open')!==null))await page.locator('#interactions summary').click();
+  await page.getByRole('button',{name:'Guest book',exact:true}).click();
+  await expect(page.locator('#book-dialog')).toBeVisible({timeout:15000});
+  await page.locator('#signature').fill('Test visitor');await page.getByRole('button',{name:'Sign',exact:true}).click();await expect(page.locator('#signatures')).toContainText('Test visitor');
+  await page.getByRole('button',{name:'Close book'}).click();
+  await page.getByRole('button',{name:'Reading bench',exact:true}).click();await expect(page.getByRole('button',{name:'Stand up'})).toBeVisible({timeout:15000});
+  await page.getByRole('button',{name:'Stand up'}).click();await expect(page.getByRole('button',{name:'Stand up'})).toBeHidden();
+});

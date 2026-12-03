@@ -1,3 +1,4 @@
+import {allItems} from '../src/experience.mjs';
 import {createHash} from 'node:crypto';
 import {unzipSync} from 'fflate';
 import {ASSET,SLUG,MAX_ASSET,MAX_TOTAL,validate,checkGLB} from '../src/contract.mjs';
@@ -26,7 +27,7 @@ export function inspectPackage(data){
     if(!row||typeof row.name!=='string'||row.name==='manifest.json'||listed.has(row.name)||!Object.hasOwn(files,row.name)||row.bytes!==files[row.name].length||row.sha256!==hash(files[row.name]))throw Error('Manifest hash or entry mismatch');
     listed.add(row.name);
   }
-  const expected=new Set(['space.json','preview.json',...preview.items.map(p=>p.asset).filter(Boolean)]);
+  const expected=new Set(['space.json','preview.json',...allItems(preview).map(p=>p.asset).filter(Boolean)]);
   if(Object.hasOwn(files,'design.md'))expected.add('design.md');
   if(expected.size!==listed.size||Object.keys(files).length!==expected.size+1||[...expected].some(x=>!listed.has(x)))throw Error('Unexpected, missing or unreferenced package files');
   for(const name of expected)if(/\.glb$/i.test(name))checkGLB(files[name]);

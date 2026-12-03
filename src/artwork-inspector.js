@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: MIT
+import {commerceHref} from './experience.mjs';
 export function installArtworkInspector({onSelect,onOpen}){
   const $=id=>document.getElementById(id);
   const list=$('art-list'),observe=$('observe'),dialog=$('art-dialog'),image=$('art-dialog-image');
@@ -36,6 +37,7 @@ export function installArtworkInspector({onSelect,onOpen}){
         }
       }catch{image.hidden=true;}
     }
+    const link=$('art-commerce'),href=!selected.sample&&commerceHref(selected.commerce);link.hidden=!href;link.removeAttribute('href');if(href){link.href=href;link.textContent=selected.commerce.kind==='auction'?'View auction':selected.commerce.kind==='purchase'?'Purchase page':'Email artist';}
     onOpen?.();dialog.showModal();
   });
   dialog.addEventListener('close',()=>{image.removeAttribute('src');image.hidden=true;});

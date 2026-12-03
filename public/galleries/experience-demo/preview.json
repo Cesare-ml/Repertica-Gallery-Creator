@@ -1,0 +1,158 @@
+{
+  "version": 2,
+  "items": [
+    {
+      "id": "reading-bench",
+      "kind": "prop",
+      "title": "Reading bench",
+      "room": 2,
+      "sample": false,
+      "xM": 1.8,
+      "zM": 1,
+      "widthM": 0.9,
+      "heightM": 0.48,
+      "depthM": 0.8,
+      "shape": "box",
+      "color": "#87664b",
+      "solid": true,
+      "interaction": {
+        "kind": "seat",
+        "seatHeightM": 0.48
+      }
+    },
+    {
+      "id": "lamp",
+      "kind": "prop",
+      "title": "Lamp",
+      "room": 0,
+      "sample": false,
+      "xM": -3,
+      "zM": 1,
+      "widthM": 0.45,
+      "heightM": 1.8,
+      "depthM": 0.45,
+      "shape": "cylinder",
+      "color": "#bca35d",
+      "solid": true,
+      "interaction": {
+        "kind": "light",
+        "color": "#ffcc88",
+        "intensity": 7,
+        "defaultOn": false
+      }
+    },
+    {
+      "id": "guest-book",
+      "kind": "prop",
+      "title": "Guest book",
+      "room": 2,
+      "sample": false,
+      "xM": -2,
+      "zM": -1,
+      "widthM": 0.8,
+      "heightM": 0.85,
+      "depthM": 0.7,
+      "shape": "box",
+      "color": "#825c42",
+      "solid": true,
+      "interaction": {
+        "kind": "book",
+        "text": "Welcome. Leave a note in this local demonstration.",
+        "guestbook": true
+      }
+    }
+  ],
+  "roomProfiles": [
+    {
+      "room": 1,
+      "outdoor": true,
+      "skyColor": "#b6d5e8",
+      "floorColor": "#7d9a64"
+    }
+  ],
+  "doors": [
+    {
+      "id": "garden-door",
+      "from": {
+        "room": 0,
+        "wall": "back",
+        "offsetM": 0
+      },
+      "to": {
+        "room": 1,
+        "wall": "front",
+        "offsetM": 0
+      },
+      "widthM": 2.2,
+      "heightM": 2.6
+    },
+    {
+      "id": "reading-door",
+      "from": {
+        "room": 0,
+        "wall": "left",
+        "offsetM": 1.8
+      },
+      "to": {
+        "room": 2,
+        "wall": "back",
+        "offsetM": 0
+      },
+      "widthM": 1.6,
+      "heightM": 2.4
+    }
+  ],
+  "layouts": [
+    {
+      "id": "first-exhibition",
+      "title": "First exhibition",
+      "items": [
+        {
+          "id": "study",
+          "kind": "painting",
+          "title": "Study (sample)",
+          "room": 0,
+          "sample": true,
+          "wall": "back",
+          "offsetM": -3,
+          "centerHeightM": 1.55,
+          "widthM": 1.4,
+          "heightM": 1.1
+        },
+        {
+          "id": "garden-form",
+          "kind": "sculpture",
+          "title": "Garden form (sample)",
+          "room": 1,
+          "sample": true,
+          "xM": 1.5,
+          "zM": 0,
+          "widthM": 1.1,
+          "heightM": 2.1,
+          "depthM": 1.1,
+          "shape": "torus"
+        }
+      ]
+    },
+    {
+      "id": "sculpture-study",
+      "title": "Sculpture study",
+      "items": [
+        {
+          "id": "form-two",
+          "kind": "sculpture",
+          "title": "Form II (sample)",
+          "room": 0,
+          "sample": true,
+          "xM": 2,
+          "zM": 0,
+          "widthM": 1.5,
+          "heightM": 2.5,
+          "depthM": 1.5,
+          "shape": "sphere"
+        }
+      ]
+    }
+  ],
+  "featureProposals": []
+}

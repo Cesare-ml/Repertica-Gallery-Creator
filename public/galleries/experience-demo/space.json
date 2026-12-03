@@ -1,0 +1,55 @@
+{
+  "tipo": "su-misura",
+  "nome": {
+    "it": "Gallery experience demo",
+    "en": "Gallery experience demo"
+  },
+  "descrizione": {
+    "it": "Reusable gallery with indoor and outdoor rooms",
+    "en": "Reusable gallery with indoor and outdoor rooms"
+  },
+  "sale": [
+    {
+      "nome": {
+        "it": "Soglia",
+        "en": "Soglia"
+      },
+      "larghezzaM": 12,
+      "profonditaM": 9,
+      "altezzaM": 4.2,
+      "pareti": "#d5c3a9",
+      "pavimento": "legno-chiaro",
+      "luce": "calda",
+      "panca": false,
+      "piante": 0
+    },
+    {
+      "nome": {
+        "it": "Garden",
+        "en": "Garden"
+      },
+      "larghezzaM": 12,
+      "profonditaM": 9,
+      "altezzaM": 4.2,
+      "pareti": "#a7b98c",
+      "pavimento": "pietra",
+      "luce": "calda",
+      "panca": false,
+      "piante": 0
+    },
+    {
+      "nome": {
+        "it": "Reading room",
+        "en": "Reading room"
+      },
+      "larghezzaM": 12,
+      "profonditaM": 9,
+      "altezzaM": 4.2,
+      "pareti": "#d6c9b5",
+      "pavimento": "legno-scuro",
+      "luce": "calda",
+      "panca": false,
+      "piante": 0
+    }
+  ]
+}

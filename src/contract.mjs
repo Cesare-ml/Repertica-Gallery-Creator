@@ -1,3 +1,4 @@
+import {validateExperience} from './experience.mjs';
 export const SLUG = /^(?=.{1,63}$)[a-z0-9]+(?:-[a-z0-9]+)*$/;
 export const ASSET = /^assets\/[a-zA-Z0-9][a-zA-Z0-9._-]{0,120}\.(glb|stl|png|jpe?g|webp)$/i;
 export const MAX_ASSET = 20 * 1024 * 1024;
@@ -9,7 +10,8 @@ const number = (v, min, max) => Number.isFinite(v) && v >= min && v <= max;
 const str = (v, max) => typeof v === 'string' && v.trim().length > 0 && v.length <= max;
 const only = (v, keys) => object(v) && Object.keys(v).every(k => keys.includes(k));
 const bilingual = (v, max) => only(v,['it','en']) && str(v.it,max) && str(v.en,max);
-export function validate(space, preview) {
+export function validate(space,preview){return preview?.version===2?validateExperience(space,preview,validateCore):validateCore(space,preview);}
+function validateCore(space, preview) {
   const errors = [];
   if (!only(space,['tipo','nome','descrizione','sale']) || space.tipo !== 'su-misura' || !bilingual(space.nome,2000) || !bilingual(space.descrizione,2000)) errors.push('Invalid space header');
   if (!Array.isArray(space?.sale) || !number(space.sale.length,1,4)) return [...errors,'Expected 1–4 rooms'];

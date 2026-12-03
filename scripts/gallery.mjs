@@ -1,5 +1,6 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
+import {allItems} from '../src/experience.mjs';
 import {fileURLToPath} from 'node:url';
 import {createHash} from 'node:crypto';
 import {zipSync} from 'fflate';
@@ -25,7 +26,7 @@ async function load() {
   if(errors.length)throw Error(errors.join('\n'));
   const design=await regular(dir,'design.md',128*1024,true);if(design)files['design.md']=design;
   let total=0;
-  for(const item of preview.items) {
+  for(const item of allItems(preview)) {
     if(!item.asset || files[item.asset])continue;
     const b=await regular(dir,item.asset,MAX_ASSET);
     total+=b.length;if(total>MAX_TOTAL)throw Error('Asset budget exceeded');
@@ -42,13 +43,13 @@ async function main(){
     const base=JSON.parse(await fs.readFile(path.join(projects,'heart-demo','space.json'),'utf8'));
     base.nome={it:slug,en:slug};base.descrizione={it:'Galleria in lavorazione',en:'Gallery in progress'};base.sale=base.sale.slice(0,1);
     await fs.writeFile(path.join(dir,'space.json'),JSON.stringify(base,null,2)+'\n');
-    await fs.writeFile(path.join(dir,'preview.json'),JSON.stringify({version:1,items:[]},null,2)+'\n');
+    await fs.writeFile(path.join(dir,'preview.json'),JSON.stringify({version:2,items:[],doors:[],layouts:[],featureProposals:[]},null,2)+'\n');
     await fs.writeFile(path.join(dir,'design.md'),'# Design intent\n\nDocument your concept, rights and native compatibility gaps here.\n');
     await fs.mkdir(path.join(dir,'assets'));
     console.log('Created '+slug+'; preview at /?gallery='+slug);return;
   }
   const {files,space,preview}=await load();
-  console.log('Valid native-profile data: '+space.sale.length+' room(s); '+preview.items.length+' preview item(s). Human compatibility and rights review still required.');
+  console.log('Valid native-profile data: '+space.sale.length+' room(s); '+allItems(preview).length+' template/layout item(s). Human compatibility and rights review still required.');
   if(command==='export'){
     const manifest={format:'repertica-gallery-creator',version:1,slug,status:'review-required',nativeProfile:'built-space-v1',nativeCandidate:'space.json',previewOnly:['preview.json','assets/'],files:Object.entries(files).map(([name,b])=>({name,bytes:b.length,sha256:digest(b)}))};
     const zip=zipSync({...files,'manifest.json':new TextEncoder().encode(JSON.stringify(manifest,null,2)+'\n')},{level:6});

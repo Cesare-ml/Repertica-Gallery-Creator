@@ -15,6 +15,9 @@ jobs:
       - run: npm install --no-audit --no-fund
       - run: npm test
       - run: npm run validate -- heart-demo
+      - run: npm run validate -- experience-demo
+      - run: npm run export -- experience-demo
+      - run: npm run review -- exports/experience-demo.zip
       - run: npm run new -- ci-smoke
       - run: npm run model -- ci-smoke test-column cylinder 0.5 2 0.5
       - run: npm run validate -- ci-smoke

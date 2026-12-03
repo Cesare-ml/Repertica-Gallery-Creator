@@ -59,3 +59,7 @@ MIT applies to the toolkit code and documentation, not automatically to contribu
 To open a received ZIP locally without overwriting an existing design: `npm run import -- path/to/room.zip received-room`. Review it first, then open `/?gallery=received-room` in the local preview. Never open untrusted models outside a sandbox.
 
 **Privacy:** the local build includes every gallery under public/galleries/. Do not upload or deploy dist/ if it contains private trial artworks or designs. Only share the specific reviewed package.
+
+## Gallery experience v2
+
+The new authoring profile supports an empty reusable template, named exhibition layouts, paired doors, outdoor scenes, interactive objects, freely placed sculptures and reviewed artwork purchase/contact links. See [the v2 contract](docs/EXPERIENCE-V2.md). Use `/?gallery=experience-demo` for the working example. Existing HEART projects remain compatible. Codex handles all commands; creators need only describe the design and inspect it in the browser.

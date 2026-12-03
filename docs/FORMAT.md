@@ -26,3 +26,5 @@ A future native version should add a versioned RoomPackage with declared support
 ### Creator exhibition mode
 
 A Gallery maintainer may explicitly approve non-sample architecture/prop items and roomProfiles from the same package as a fixed design. The trusted pinned Creator renderer can display these in a Gallery exhibition; the Gallery build adds only separately approved real paintings in native-size placements. No trial art or trial sculpture enters production. Unsupported capabilities (live rooms, official sculpture works, unrestricted architecture, actual multilevel walking) need separate work. Always review the actual exhibition before deploying.
+
+For new projects, use [experience v2](EXPERIENCE-V2.md). It retains the existing ZIP envelope and native footprint while extending the validated preview data. Version 1 remains readable.

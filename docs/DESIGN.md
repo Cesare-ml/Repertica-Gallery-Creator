@@ -12,3 +12,5 @@ The browser is the preview, not a mandatory editor. The AI edits the gallery dat
 
 ## Visitor review
 The default third-person cutaway uses a temporary luminous route and a destination ring, computed from the actual collision-safe path. All paintings and sculptures in the room remain selectable through the artwork list even when their wall is cut away. The observation dialog shows the decoded painting image without cropping and the declared dimensions; sculpture entries show dimensions, not a separate 3D inspection view. This is a local review interface, not a new package feature. Production may use a separately licensed canonical avatar while the public toolkit uses its original procedural visitor.
+
+New projects can use the experience v2 profile; see [EXPERIENCE-V2.md](EXPERIENCE-V2.md) for connected indoor/outdoor scenes, separate layouts and interactions.
