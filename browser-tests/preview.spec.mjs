@@ -26,3 +26,28 @@ test('walk through the opening from one room to the next',async({page})=>{
   try{await expect(page.locator('#status')).toContainText('Room 2 / 2',{timeout:25000});}
   finally{await page.keyboard.up('w');}
 });
+
+test('third-person floor click moves the avatar and the opening changes rooms',async({page})=>{
+  const {PerspectiveCamera,Vector3}=await import('three');
+  const {roomCamera}=await import('../src/navigation.mjs');
+  await page.goto('/?gallery=heart-demo');
+  await expect(page.locator('#status')).toContainText('Room 1 / 2',{timeout:30000});
+  await expect(page.locator('body')).toHaveAttribute('data-view','third');
+  const stage=page.locator('#stage'),rect=await page.locator('canvas').boundingBox();
+  const view=roomCamera(12,9,4.5,rect.width/rect.height);
+  const camera=new PerspectiveCamera(view.fov,rect.width/rect.height,.05,200);
+  camera.position.set(...view.position);camera.lookAt(...view.target);camera.updateMatrixWorld(true);
+  const click=async(x,y,z)=>{
+    const q=new Vector3(x,y,z).project(camera);
+    await page.mouse.click(rect.x+(q.x+1)*rect.width/2,rect.y+(1-q.y)*rect.height/2);
+  };
+  await click(-1,0,0);
+  await expect.poll(async()=>Math.abs(Number(await stage.getAttribute('data-visitor-x'))+1),{timeout:15000}).toBeLessThan(.08);
+  await expect.poll(async()=>Math.abs(Number(await stage.getAttribute('data-visitor-z'))),{timeout:15000}).toBeLessThan(.08);
+  await click(-3,1.55,-4.45);
+  await expect(page.locator('#selection')).toHaveText('Study I (sample)');
+  await expect.poll(async()=>Math.abs(Number(await stage.getAttribute('data-visitor-x'))+3),{timeout:15000}).toBeLessThan(.08);
+  await click(0,1.15,-4.5);
+  await expect(page.locator('#status')).toContainText('Room 2 / 2',{timeout:15000});
+  await expect(page.locator('body')).toHaveAttribute('data-view','third');
+});
