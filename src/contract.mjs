@@ -52,6 +52,13 @@ export function checkGLB(bytes) {
   if (v.byteLength < 20 || v.getUint32(0,true)!==0x46546c67 || v.getUint32(4,true)!==2 || v.getUint32(8,true)!==v.byteLength || v.getUint32(16,true)!==0x4e4f534a) throw Error('Invalid GLB header');
   const len=v.getUint32(12,true);
   if (len>v.byteLength-20) throw Error('Invalid GLB JSON length');
+  // GLTFLoader reads the last JSON chunk: allow only the one checked below, plus an optional BIN.
+  let offset=12;
+  for (let n=0; offset<v.byteLength; n++) {
+    if (n>1 || offset+8>v.byteLength || (n===1 && v.getUint32(offset+4,true)!==0x004e4942)) throw Error('GLB must contain one JSON chunk and at most one binary chunk');
+    offset+=8+v.getUint32(offset,true);
+  }
+  if (offset!==v.byteLength) throw Error('Invalid GLB chunk length');
   const doc=JSON.parse(new TextDecoder().decode(bytes.subarray(20,20+len)));
   const scan=x=>{if(x&&typeof x==='object'){if(Object.hasOwn(x,'uri'))throw Error('GLB must not reference URIs');for(const y of Object.values(x))scan(y);}};
   scan(doc);
