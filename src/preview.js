@@ -1,10 +1,10 @@
 // SPDX-License-Identifier: MIT
-import {getResource} from './packages.js';
+import {getResource,hostedCreator,templateSlug} from './packages.js';
 import {SLUG} from './contract.mjs';
 
 export const $=id=>document.getElementById(id);
 export const query=new URLSearchParams(location.search);
-export const originalSlug=query.get('gallery')||'heart-demo';
+export const originalSlug=templateSlug||query.get('gallery')||'heart-demo';
 export let slug=originalSlug;
 export function setSlug(value){slug=value;}
 export const lang=query.get('lang')==='it'||(!query.has('lang')&&navigator.language.startsWith('it'))?'it':'en';
@@ -56,6 +56,7 @@ export function syncLocation(room,view,layout){
 
 function updateLanguageLink(){
   const url=new URL(location.href);
+  if(hostedCreator)url.searchParams.delete('gallery');
   const other=t('it','en');
   url.searchParams.set('lang',other);
   const link=$('language');
@@ -100,14 +101,30 @@ export function prepareUI(){
   [...$('touch').children].forEach((button,i)=>button.setAttribute('aria-label',directions[i]));
   $('project-name').textContent=slug;
   $('slug').value=slug;
+  $('retry').addEventListener('click',()=>location.reload());
+  updateLanguageLink();
+  if(hostedCreator){
+    const home=document.createElement('a');
+    home.id='gallery-link';
+    home.href=t('/en/','/');
+    home.setAttribute('aria-label',t('Back to Repertica Gallery','Torna a Repertica Gallery'));
+    document.querySelector('header').prepend(home);
+    home.append(document.querySelector('.logo'),document.querySelector('.brand'));
+    const project=document.createElement('div');
+    project.id='active-project';
+    const label=document.createElement('span');
+    label.className='label';label.textContent=t('Current project','Progetto attuale');
+    project.append(label,$('project-name'),$('project-id'));
+    $('browse').replaceWith(project);
+    $('recover').hidden=true;
+    return;
+  }
   $('browse').addEventListener('click',showProjects);
   $('recover').addEventListener('click',showProjects);
-  $('retry').addEventListener('click',()=>location.reload());
   $('open').addEventListener('submit',e=>{
     e.preventDefault();
     if(SLUG.test($('slug').value))location.search=projectUrl($('slug').value);
   });
-  updateLanguageLink();
 }
 
 export function showIssue(error){

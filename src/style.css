@@ -14,6 +14,9 @@ button:disabled{opacity:.5;cursor:default}
 header,.toolbar,.formrow,#touch,.room-header,.actions,#capture,#modes{display:flex;align-items:center;gap:10px}
 header{height:64px;background:#fffcf6;border-bottom:1px solid #1d302d29;padding:0 28px}
 .logo{width:30px;height:30px;color:#8f5930}
+#gallery-link{display:flex;align-items:center;gap:inherit;text-decoration:none}
+#active-project{padding:0 2px 6px;overflow-wrap:anywhere}
+#active-project .label{margin-bottom:5px;color:var(--gold)}
 .brand{font:26px Georgia,serif;letter-spacing:-.04em}
 .product{padding-left:14px;margin-left:4px;border-left:1px solid #1d302d44;font-weight:550}
 .local{margin-left:auto;font-size:13px;color:#405950}

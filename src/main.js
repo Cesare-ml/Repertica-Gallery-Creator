@@ -11,7 +11,7 @@ import {createTrail} from './trail.js';
 import {installArtworkInspector} from './artwork-inspector.js';
 import './style.css';
 import {$,query,slug,setSlug,lang,t,help,syncLocation,prepareUI,showIssue,describeRoom} from './preview.js';
-import {getResource,installPackages} from './packages.js';
+import {getResource,installPackages,templateSlug} from './packages.js';
 prepareUI();
 let packageBytes=null;
 const floors={'legno-chiaro':0xd9c7aa,'legno-scuro':0x795b44,pietra:0xbcbab1,cemento:0x9a9993};
@@ -239,7 +239,7 @@ function clickScene(e){
   if(o===floorMesh){const z=hit.point.z;if(preview.version===1&&Math.abs(hit.point.x)<1.1&&Math.abs(z)>room.profonditaM/2-.6&&((z<0&&roomIndex<space.sale.length-1)||(z>0&&roomIndex>0)))selectPortal(Math.sign(z));else if(!moveTo(hit.point.x,z)){clearRoute();$('navigation-status').textContent=t('Destination is blocked','Destinazione bloccata');}}
 }
 function draw(){
-  requestAnimationFrame(draw);const dt=Math.min(clock.getDelta(),.05);if(!scene||loading)return;
+  requestAnimationFrame(draw);const dt=Math.min(clock.getDelta(),.05);if(!scene||loading||document.getElementById('hanging')?.open)return;
   const oldX=walk.x,oldZ=walk.z;
   if(mode!=='overview'){
     for(const [key,step] of directions){
@@ -288,7 +288,7 @@ async function openProject(data){
   project=data.preview;
   setSlug(data.slug);
   packageBytes=data.assetBytes??null;
-  $('language').hidden=!!packageBytes;
+  $('language').hidden=!!packageBytes&&!data.initial;
   $('project-name').textContent=space.nome[lang];
   $('project-id').textContent=slug+(packageBytes?' · ZIP':'');
   $('slug').value=slug;
@@ -353,6 +353,7 @@ async function start(){
   for(const button of $('modes').children)button.addEventListener('click',()=>{if(scene&&!loading)setMode(button.dataset.mode);});
   $('capture').addEventListener('click',()=>{if(!scene||loading)return;renderer.render(scene,camera);renderer.domElement.toBlob(blob=>{if(!blob)return;const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=slug+'-room-'+(roomIndex+1)+'.png';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);},'image/png');});
   draw();
+  if(templateSlug)return installPackages(openProject);
   try{
     if(!SLUG.test(slug))throw Error(t('Invalid gallery name','Nome della galleria non valido'));
     const json=async name=>{

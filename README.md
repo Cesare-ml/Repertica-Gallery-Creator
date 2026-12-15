@@ -6,13 +6,21 @@ The public Creator is independent from the private Gallery implementation. No Re
 
 ## Open Creator on your computer
 
+You can [open Creator in a browser](https://gallery.repertica.com/creator/?lang=en) or download it for offline use. The hosted editor starts with empty rooms. A colour study link from Repertica Gallery can set the wall colour, tint strength, number of rooms, floor and lighting. It never includes a visitor's pictures or note. Save a ZIP to keep any changes.
+
 Download the **HTML file** from the [latest release](https://github.com/Cesare-ml/Repertica-Gallery-Creator/releases/latest) and open it in a WebGL 2 browser. It works offline. Choose **New room** to set dimensions, wall colour, flooring and lighting. Optionally add up to three authorised images with credit and permission details. The first layout uses a shared width and preserves image proportions. The empty model remains available.
 
-Use **Save ZIP** to keep your work. **Open ZIP** checks file integrity locally and asks you to preview the project. Open only projects you trust. **Edit current room** changes a copy, keeping the other rooms, assets and layouts. Room names are edited in the active language. Use the source toolkit below for more complex architecture or editing artwork positions. ZIPs contain original images, including metadata. Review them before sharing.
+Use **Save ZIP** to keep your work. **Open ZIP** checks file integrity locally and asks you to preview the project. Open only projects you trust. **Edit current room** changes a copy, keeping the other rooms, assets and layouts. Room names are edited in the active language. ZIPs contain original images, including metadata. Review them before sharing.
+
+**Hang paintings** is available in indoor v2 rooms you create or open from a ZIP. Select a room and layout first. Starting from the empty template creates a separate named layout. Choose a wall, add an authorised image with its credit and permission, then drag it on the 50 cm grid or enter exact dimensions and centre coordinates in centimetres. The wall is shown from inside the room. Arrow keys move the selected painting by 1 cm, or 10 cm with Shift. Red outlines identify overlapping frames, door conflicts and works outside the wall. Use **Undo** to step back. **Apply to 3D** updates the preview, then **Save ZIP** keeps the changes. Only trial images can be replaced or removed here. Check sight lines and furniture in 3D.
 
 ### In italiano
 
+[Apri Creator nel browser](https://gallery.repertica.com/creator/?lang=it) per iniziare con due sale vuote. Dall’Atelier di Repertica Gallery puoi aprire anche una sala con i colori di un dipinto. Il link contiene solo colore, intensità, numero di sale, pavimento e luce. Salva uno ZIP per conservare le modifiche.
+
 Scarica il **file HTML** dalla [pagina della release](https://github.com/Cesare-ml/Repertica-Gallery-Creator/releases/latest) e aprilo nel browser. Scegli **Nuova sala**, imposta le misure e prova fino a tre immagini autorizzate. Con **Salva ZIP** conservi il progetto sul dispositivo. Per riprenderlo, scegli **Apri ZIP** e poi **Modifica sala**. Le immagini inserite sono opere di prova. Il file ZIP include gli originali con i metadati. Controllali prima di condividerlo.
+
+Nelle sale interne v2 create o aperte da ZIP scegli la sala e l’allestimento, poi **Disponi quadri**. Dal modello vuoto puoi creare un allestimento con un nome. Scegli una parete e aggiungi un’immagine con attribuzione e autorizzazione. Trascinala sulla griglia da 50 cm oppure indica le misure e la posizione del centro in centimetri. Le frecce spostano il quadro di 1 cm, con Maiusc di 10 cm. Il bordo rosso segnala conflitti con pareti, porte o altri quadri. Puoi annullare una modifica, sostituire o rimuovere immagini di prova. Premi **Applica in 3D**, verifica la visibilità delle opere e gli ingombri degli arredi, poi **Salva ZIP**.
 
 ## Develop and author projects
 

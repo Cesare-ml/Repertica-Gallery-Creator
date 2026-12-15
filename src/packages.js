@@ -1,7 +1,24 @@
-import {inspectArchive, maxPackage} from './archive.mjs';
+import {inspectArchive, maxPackage, packageProject} from './archive.mjs';
 import {MAX_ASSET} from './contract.mjs';
 import {makeStarter, reviseRoom} from './starter.mjs';
+import {openHangingEditor} from './hanging-editor.js';
+import {readTemplate,roomsFromColor} from './palette-template.mjs';
 import './package.css';
+
+// Only the self-contained document on Gallery's entry route defaults to
+// authoring. Never interpret a fragment as a filename, a URL or executable data.
+export const hostedCreator = Boolean(globalThis.__CREATOR_EXAMPLES__) &&
+  /^https?:$/.test(location.protocol) && /^\/creator\/(?:index\.html)?$/.test(location.pathname);
+const template = readTemplate(location.hash) ??
+  (hostedCreator ? readTemplate('#atelier=143a30.68.2.legno-chiaro.calda') : null);
+export const templateSlug = template ? 'atelier-'+template.color.slice(1).toLowerCase()+'-'+template.count : null;
+
+async function initialPackage(){
+  const {space,preview}=roomsFromColor(template);
+  const encode=value=>new TextEncoder().encode(JSON.stringify(value,null,2)+'\n');
+  const bytes=await packageProject(templateSlug,{'space.json':encode(space),'preview.json':encode(preview)});
+  return {bytes,data:await inspectArchive(bytes)};
+}
 
 // The standalone build includes only the explicitly bundled examples.
 // Regular local development still reads the user's project directory via Vite.
@@ -25,6 +42,7 @@ export function installPackages(openProject) {
     <button id="read-zip" type="button">${t('Open ZIP','Apri ZIP')}</button>
     <input id="zip-file" type="file" accept=".zip" hidden>
     <button type="button" id="edit-room" hidden>${t('Edit current room','Modifica sala')}</button>
+    <button type="button" id="hang-open" aria-haspopup="dialog" hidden>${t('Hang paintings','Disponi quadri')}</button>
     <button type="button" id="save-zip" hidden></button>`;
   const modal = document.createElement('dialog');
   modal.id = 'package-dialog';
@@ -97,8 +115,17 @@ export function installPackages(openProject) {
     }
   }
   $('new-room').onclick = () => configure();
-  $('edit-room').onclick = () => configure(Math.max(0,
-    [...$('rooms').children].findIndex(b => b.getAttribute('aria-current') === 'true')));
+  const activeRoom = () => Math.max(0,
+    [...$('rooms').children].findIndex(b => b.getAttribute('aria-current') === 'true'));
+  $('edit-room').onclick = () => configure(activeRoom());
+  $('hang-open').onclick = () => {
+    const index = activeRoom();
+    openHangingEditor({
+      data:current.data, index, lang, t, layoutId:$('layout').value,
+      selected:document.querySelector('#art-list [aria-pressed=true]')?.dataset.artId,
+      apply:(project,layout) => display(project,true,index,layout)
+    });
+  };
   $('read-zip').onclick = () => input.click();
   $('pictures').onchange = () => {
     const needed = Boolean($('pictures').files.length);
@@ -109,18 +136,19 @@ export function installPackages(openProject) {
     }
   };
   const report = e => { $('package-error').textContent = e.message; };
-  async function display({bytes, data}, modified=false, room) {
+  async function display({bytes, data}, modified=false, room, layout, initial=false) {
     if (room === undefined && !discard()) return;
     const {manifest, space, preview, files} = data;
-    await openProject({slug:manifest.slug, space, preview, assetBytes:async key => files[key],
-      room, layout:room === undefined ? undefined : $('layout').value});
+    await openProject({slug:manifest.slug, space, preview, initial, assetBytes:async key => files[key],
+      room, layout:room === undefined ? undefined : layout ?? $('layout').value});
     current = {bytes, data, slug:manifest.slug};
     markDirty(modified);
     $('edit-room').hidden = false;
+    $('hang-open').hidden = preview.version !== 2;
     save.hidden = false;
     save.textContent = t('Save ZIP','Salva ZIP') + ' · ' + manifest.slug;
     modal.close();
-    save.focus();
+    if (!initial) save.focus();
   }
   save.onclick = () => {
     const link = document.createElement('a');
@@ -192,4 +220,10 @@ export function installPackages(openProject) {
     } catch (e) { if (rev === revision) report(e); }
     finally { button.disabled = false; }
   };
+  if (template) {
+    mount.inert = true;
+    return initialPackage()
+      .then(project => display(project,false,0,'salon',true))
+      .finally(() => { mount.inert = false; });
+  }
 }
