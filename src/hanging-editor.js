@@ -63,7 +63,7 @@ export function openHangingEditor({data,index,layoutId,selected,lang,t,apply}){
           </label>
           <button id="hang-fit" hidden>${t('Find a free spot','Trova spazio libero')}</button>
           <div class="hang-pair">
-            <label>${t('Width (cm)','Larghezza (cm)')}<input id="hang-width" type="number" step="any" min="1" max="1400" required></label>
+            <label>${t('Width (cm)','Larghezza (cm)')}<input id="hang-width" type="number" step="any" min="1" max="2400" required></label>
             <label>${t('Height (cm)','Altezza (cm)')}<input id="hang-height" type="number" step="any" min="1" max="500" required></label>
           </div>
           <small>${t('Proportions are locked.','Le proporzioni restano invariate.')}</small>
@@ -393,7 +393,7 @@ function chooseTrial({t,previous,onConfirm}){
         <img id="trial-preview" alt="" hidden>
         <div>
           <label>${t('Title','Titolo')}<input name="title" maxlength="160" required></label>
-          <label>${t('Width (cm)','Larghezza (cm)')}<input name="width" type="number" step="any" min="1" max="1400" required></label>
+          <label>${t('Width (cm)','Larghezza (cm)')}<input name="width" type="number" step="any" min="1" max="2400" required></label>
         </div>
       </div>
       <label>${t('Artist / credit','Artista o attribuzione')}<input name="credit" required maxlength="300"></label>

@@ -5,7 +5,13 @@ import {validate,checkGLB} from '../src/contract.mjs';
 const dir=new URL('../public/galleries/heart-demo/',import.meta.url);
 const fixture=()=>['space.json','preview.json'].map(n=>JSON.parse(readFileSync(new URL(n,dir))));
 test('demo passes native and preview checks',()=>assert.deepEqual(validate(...fixture()),[]));
-test('native limits',()=>{const [s,p]=fixture();s.sale[0].larghezzaM=20;assert.ok(validate(s,p).length);});
+test('native limits include large galleries up to 24 by 20 m',()=>{
+  const [s,p]=fixture(), room=s.sale[0];
+  room.larghezzaM=24; room.profonditaM=20;
+  assert.deepEqual(validate(s,p),[]);
+  room.larghezzaM=24.01; assert.ok(validate(s,p).length);
+  room.larghezzaM=24; room.profonditaM=20.01; assert.ok(validate(s,p).length);
+});
 test('rejects executable or external asset paths',()=>{for(const asset of ['../foo.glb','https://example.com/a.png','assets/a.js','assets/../../x.png']){const [s,p]=fixture();p.items[0].asset=asset;p.items[0].license='test';p.items[0].credit='test';assert.ok(validate(s,p).length);}});
 test('rejects room overflow and duplicates',()=>{const [s,p]=fixture();p.items[0].offsetM=200;p.items[1].id=p.items[0].id;assert.equal(validate(s,p).length,2);});
 test('rejects arbitrary native extension',()=>{const [s,p]=fixture();s.sale[0].shader='bad';assert.ok(validate(s,p).length);});

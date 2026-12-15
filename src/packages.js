@@ -4,6 +4,7 @@ import {makeStarter, reviseRoom} from './starter.mjs';
 import {openHangingEditor} from './hanging-editor.js';
 import {readTemplate,roomsFromColor} from './palette-template.mjs';
 import './package.css';
+import {installModels,modelFor,readModel} from './models.mjs';
 
 // Only the self-contained document on Gallery's entry route defaults to
 // authoring. Never interpret a fragment as a filename, a URL or executable data.
@@ -11,7 +12,9 @@ export const hostedCreator = Boolean(globalThis.__CREATOR_EXAMPLES__) &&
   /^https?:$/.test(location.protocol) && /^\/creator\/(?:index\.html)?$/.test(location.pathname);
 const template = readTemplate(location.hash) ??
   (hostedCreator ? readTemplate('#atelier=143a30.68.2.legno-chiaro.calda') : null);
-export const templateSlug = template ? 'atelier-'+template.color.slice(1).toLowerCase()+'-'+template.count : null;
+const params=new URLSearchParams(location.search);
+const model=modelFor(params.get('model'));
+export const templateSlug = model?.slug ?? (template ? 'atelier-'+template.color.slice(1).toLowerCase()+'-'+template.count : null);
 
 async function initialPackage(){
   const {space,preview}=roomsFromColor(template);
@@ -52,8 +55,8 @@ export function installPackages(openProject) {
     <h2 id="package-title"></h2>
     <form id="room-form">
       <label class="wide">${t('Room name','Nome della sala')}<input name="name" required maxlength="40"></label>
-      <label>${t('Width (m)','Larghezza (m)')}<input name="width" type="number" step=".1" min="6" max="14" value="10" required></label>
-      <label>${t('Depth (m)','Profondità (m)')}<input name="depth" type="number" step=".1" min="5" max="12" value="8" required></label>
+      <label>${t('Width (m)','Larghezza (m)')}<input name="width" type="number" step=".01" min="6" max="24" value="10" required></label>
+      <label>${t('Depth (m)','Profondità (m)')}<input name="depth" type="number" step=".01" min="5" max="20" value="8" required></label>
       <label>${t('Wall colour','Colore pareti')}<input name="wall" type="color" value="#ece5d7"></label>
       <label>${t('Light','Luce')}<select name="light"><option value="calda">${t('Warm','Calda')}</option><option value="neutra">${t('Neutral','Neutra')}</option></select></label>
       <label class="wide">${t('Floor','Pavimento')}<select name="floor">
@@ -77,6 +80,9 @@ export function installPackages(openProject) {
   const form = $('room-form'), input = $('zip-file'), accept = $('accept-zip'), save = $('save-zip');
   let current, pending, editing, revision = 0, dirty = false;
   const discard = () => !dirty || confirm(t('Discard unsaved room changes?', 'Scartare le modifiche alla sala non ancora salvate?'));
+  const visit=!!model && params.get('visit')==='1';
+  const picker=installModels({lang,t,discard,hosted:hostedCreator,initial:model,visit,
+    open:async(entry,layout)=>display(await readModel(entry),false,0,layout)});
   const protect = e => { e.preventDefault(); e.returnValue = true; };
   function markDirty(flag) {
     dirty = flag;
@@ -99,6 +105,7 @@ export function installPackages(openProject) {
   function configure(index) {
     editing = index;
     form.reset();
+    for(const key of ['width','depth'])form.elements.namedItem(key).readOnly=false;
     $('pictures').onchange();
     $('pictures-label').hidden = editing !== undefined;
     show(true);
@@ -106,6 +113,8 @@ export function installPackages(openProject) {
     $('package-title').textContent = t('Edit current room','Modifica sala');
     const room = current.data.space.sale[index];
     const profile = current.data.preview.roomProfiles?.find(p => p.room === index);
+    const fixed = current.data.preview.items.some(p=>p.room===index && p.kind==='architecture' && p.asset);
+    for (const key of ['width','depth']) form.elements.namedItem(key).readOnly=fixed;
     const values = {name:room.nome[lang], width:room.larghezzaM, depth:room.profonditaM,
       wall:profile?.wallColor ?? room.pareti, floor:room.pavimento, light:room.luce};
     for (const [field, value] of Object.entries(values)) form.elements.namedItem(field).value = value;
@@ -113,6 +122,7 @@ export function installPackages(openProject) {
       $('package-info').textContent = t('The project’s custom materials, lighting or outdoor settings take precedence.',
         'I materiali, le luci o gli esterni personalizzati del progetto hanno la precedenza.');
     }
+    if (fixed) $('package-info').textContent=t('Dimensions are fixed to fit the architecture. Panels and furniture keep their own colours.','Le dimensioni sono fisse per mantenere l’architettura allineata. Pannelli e arredi mantengono i propri colori.');
   }
   $('new-room').onclick = () => configure();
   const activeRoom = () => Math.max(0,
@@ -220,6 +230,17 @@ export function installPackages(openProject) {
     } catch (e) { if (rev === revision) report(e); }
     finally { button.disabled = false; }
   };
+  if (model) {
+    mount.inert=true;
+    const i=Number(params.get('room'))-1;
+    const room=Number.isInteger(i)&&model.rooms[i]?i:0;
+    const layout=params.get('layout')==='studi'||(visit&&params.get('layout')!=='empty')?'studi':'empty';
+    $('status').textContent=t('Loading ','Caricamento di ')+model.title[lang]+'…';
+    return readModel(model).then(project=>display(project,false,room,layout,true))
+      .catch(()=>{throw Error(t('Could not load this gallery. Check your connection and retry.','Impossibile aprire la galleria. Verifica la connessione e riprova.'));})
+      .finally(()=>{mount.inert=false;});
+  }
+  if (params.get('models')==='1')picker.click();
   if (template) {
     mount.inert = true;
     return initialPackage()

@@ -1,0 +1,27 @@
+#package-tools .model-choose,.model-edit,.model-label{grid-column:1/-1}
+#package-tools .model-choose,.model-edit{color:#183e33;background:#f3d9b3;border-color:transparent;font-weight:650;font-size:14px;text-align:center;padding:10px;border-radius:6px;text-decoration:none}
+#package-tools .model-choose:hover,.model-edit:hover{background:#ffecd0;color:#153a30}
+.model-label{font-size:13px;color:var(--gold);margin:2px 0 6px}
+body[data-visit=true] #package-tools button:not(#models){display:none!important}
+body[data-visit=true] #package-tools #models{background:transparent;color:var(--gold);border:1px solid var(--line)}
+body[data-visit=true] header .local{display:none}
+body[data-visit=true] header #language{margin-left:auto}
+dialog.model-dialog{width:min(980px,96vw);max-width:96vw;max-height:92dvh;background:#fbfaf6;padding:0 clamp(16px,3vw,32px) 25px;overflow:auto;overscroll-behavior:contain}
+.model-bar,.model-filters,.model-actions{display:flex;align-items:center;gap:10px}
+.model-bar{position:sticky;top:0;background:#fbfaf6;justify-content:space-between;padding:18px 0 12px;z-index:1}
+.model-bar h2{font:normal clamp(23px,3vw,36px)/1.08 Georgia,serif;letter-spacing:-.03em}
+.model-note{max-width:76ch;color:#495f58}
+.model-filters{margin:18px 0 10px;flex-wrap:wrap}
+.model-filters input{flex:2 1 175px;min-width:0}
+.model-filters select{flex:1 1 146px;max-width:100%}
+.model-notice{margin:10px 0;color:#874428;font-weight:600}
+.model-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:26px 18px}
+.model-card{min-width:0;max-width:420px;display:flex;flex-direction:column}
+.model-card img{width:100%;aspect-ratio:88/52;object-fit:contain;background:#f3f1ea;border-radius:5px}
+.model-card h3{margin:10px 0 2px;font:normal 23px/1.12 Georgia,serif;letter-spacing:-.03em}
+.model-card p{color:#52645d;font-size:13px;margin:0 0 12px}
+.model-actions{margin-top:auto}
+.model-actions button{flex:1;text-align:center;padding:8px 4px;min-height:44px}
+.model-actions button:first-child{background:#193e35;color:white}
+.model-actions button:first-child:hover{background:#2c594d}
+@media(max-width:540px){.model-filters{gap:6px}.model-filters input,.model-filters select{font-size:16px}.model-card img{max-height:180px}.model-dialog .model-note{font-size:13px}}

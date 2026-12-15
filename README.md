@@ -22,6 +22,16 @@ Scarica il **file HTML** dalla [pagina della release](https://github.com/Cesare-
 
 Nelle sale interne v2 create o aperte da ZIP scegli la sala e l’allestimento, poi **Disponi quadri**. Dal modello vuoto puoi creare un allestimento con un nome. Scegli una parete e aggiungi un’immagine con attribuzione e autorizzazione. Trascinala sulla griglia da 50 cm oppure indica le misure e la posizione del centro in centimetri. Le frecce spostano il quadro di 1 cm, con Maiusc di 10 cm. Il bordo rosso segnala conflitti con pareti, porte o altri quadri. Puoi annullare una modifica, sostituire o rimuovere immagini di prova. Premi **Applica in 3D**, verifica la visibilità delle opere e gli ingombri degli arredi, poi **Salva ZIP**.
 
+## Gallery templates · Modelli di galleria
+
+[Choose one of 30 galleries](https://gallery.repertica.com/creator/?lang=en&models=1) or [explore the illustrated catalogue](https://gallery.repertica.com/en/spaces/#atlante). Search by name, style or floor area. Each model opens with three connected rooms. Choose **Empty** for blank walls or **Furnished** to replace the sample images in place. Rooms with fixed architecture keep their dimensions. The largest room is 24 × 20 × 5 metres. The hosted editor fetches individual ZIPs on demand. The downloadable HTML includes all the models.
+
+In first person, drag the stick with your left thumb to walk and swipe the scene with your right thumb to look around. Tap a painting to inspect it or a door to walk through. Use **Expand view** to hide the panels and the same button or Escape to restore them. The step and turn buttons provide a one-finger alternative.
+
+[Scegli una delle 30 gallerie](https://gallery.repertica.com/creator/?lang=it&models=1) o [sfoglia l’Atlante](https://gallery.repertica.com/spazi/#atlante). Cerca per nome, stile o superficie. Ogni galleria ha tre sale collegate. Scegli **Vuoto** per allestire le pareti da zero o **Allestito** per sostituire gli studi di prova nelle posizioni proposte. Le sale con architettura fissa mantengono le proprie dimensioni. La più grande misura 24 × 20 × 5 metri. Il sito carica il singolo archivio su richiesta. Il file HTML contiene tutti i modelli.
+
+In prima persona muovi il joystick con il pollice sinistro e trascina nella scena con il destro per guardarti intorno. Tocca un dipinto per osservarlo o una porta per attraversarla. **Espandi visita** nasconde i pannelli. Premi di nuovo il pulsante o Esc per ripristinarli. Con i pulsanti direzionali e di rotazione puoi muoverti anche con un dito solo.
+
 ## Develop and author projects
 
 Requires Git and Node.js 22.12+ (or a newer supported LTS).
@@ -45,7 +55,7 @@ npm run export -- heart-demo
 npm run review -- exports/heart-demo.zip
 ```
 
-The portable build produces a self-contained HTML file in `exports/` with the two bundled examples. The regular Vite output in `dist/` also includes your local projects. Keep that folder private. Run `npm run portable` before the browser tests.
+The portable build produces a self-contained HTML file in `exports/` with the two bundled examples and all 30 gallery templates. The regular Vite output in `dist/` also includes your local projects. Keep that folder private. Run `npm run portable` before the browser tests.
 
 The export is a review ZIP in exports/. space.json is a candidate for the existing native Gallery room format. The maintainer can also explicitly approve fixed architecture, props and room profiles for the separate Creator renderer; trial artworks and sculptures are never automatically published. A room package never deploys anything. See docs/FORMAT.md and docs/CONTRIBUTING.md.
 

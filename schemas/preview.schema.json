@@ -72,7 +72,7 @@
               "widthM": {
                 "type": "number",
                 "exclusiveMinimum": 0,
-                "maximum": 14
+                "maximum": 24
               },
               "heightM": {
                 "type": "number",
@@ -82,7 +82,7 @@
               "depthM": {
                 "type": "number",
                 "exclusiveMinimum": 0,
-                "maximum": 12
+                "maximum": 20
               },
               "wall": {
                 "enum": [
@@ -292,7 +292,7 @@
                   "widthM": {
                     "type": "number",
                     "exclusiveMinimum": 0,
-                    "maximum": 14
+                    "maximum": 24
                   },
                   "heightM": {
                     "type": "number",
@@ -302,7 +302,7 @@
                   "depthM": {
                     "type": "number",
                     "exclusiveMinimum": 0,
-                    "maximum": 12
+                    "maximum": 20
                   },
                   "wall": {
                     "enum": [
@@ -750,7 +750,7 @@
                         "widthM": {
                           "type": "number",
                           "exclusiveMinimum": 0,
-                          "maximum": 14
+                          "maximum": 24
                         },
                         "heightM": {
                           "type": "number",
@@ -760,7 +760,7 @@
                         "depthM": {
                           "type": "number",
                           "exclusiveMinimum": 0,
-                          "maximum": 12
+                          "maximum": 20
                         },
                         "wall": {
                           "enum": [

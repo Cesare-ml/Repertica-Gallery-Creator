@@ -16,7 +16,7 @@ function validateCore(space, preview) {
   if (!only(space,['tipo','nome','descrizione','sale']) || space.tipo !== 'su-misura' || !bilingual(space.nome,2000) || !bilingual(space.descrizione,2000)) errors.push('Invalid space header');
   if (!Array.isArray(space?.sale) || !number(space.sale.length,1,4)) return [...errors,'Expected 1–4 rooms'];
   space.sale.forEach((r,i) => {
-    if (!only(r,['nome','larghezzaM','profonditaM','altezzaM','pareti','pavimento','luce','panca','piante','opereMassime']) || !bilingual(r.nome,40) || !number(r.larghezzaM,6,14) || !number(r.profonditaM,5,12) || !number(r.altezzaM,3.5,5) || typeof r.pareti !== 'string' || !/^#[0-9a-f]{6}$/i.test(r.pareti) || !floors.includes(r.pavimento) || !lights.includes(r.luce) || typeof r.panca !== 'boolean' || !Number.isInteger(r.piante) || !number(r.piante,0,3) || (r.opereMassime !== undefined && (!Number.isSafeInteger(r.opereMassime) || r.opereMassime < 0))) errors.push('Invalid room '+i);
+    if (!only(r,['nome','larghezzaM','profonditaM','altezzaM','pareti','pavimento','luce','panca','piante','opereMassime']) || !bilingual(r.nome,40) || !number(r.larghezzaM,6,24) || !number(r.profonditaM,5,20) || !number(r.altezzaM,3.5,5) || typeof r.pareti !== 'string' || !/^#[0-9a-f]{6}$/i.test(r.pareti) || !floors.includes(r.pavimento) || !lights.includes(r.luce) || typeof r.panca !== 'boolean' || !Number.isInteger(r.piante) || !number(r.piante,0,3) || (r.opereMassime !== undefined && (!Number.isSafeInteger(r.opereMassime) || r.opereMassime < 0))) errors.push('Invalid room '+i);
   });
   if (errors.length) return errors;
   if (!only(preview,['version','items','roomProfiles']) || preview.version !== 1 || !Array.isArray(preview.items) || preview.items.length > 100) return ['Invalid preview (version 1, up to 100 items)'];
@@ -32,7 +32,7 @@ function validateCore(space, preview) {
   for (const p of preview.items) {
     const common = ['id','kind','title','room','sample','asset','license','credit','widthM','heightM','color','roughness','metalness'];
     const extra = p?.kind === 'painting' ? ['wall','offsetM','centerHeightM'] : ['xM','zM','depthM','shape','yM','rotationDeg','solid'];
-    if (!only(p,[...common,...extra]) || typeof p.id !== 'string' || !SLUG.test(p.id) || ids.has(p.id) || !['painting','sculpture','prop','architecture'].includes(p.kind) || !str(p.title,160) || !Number.isInteger(p.room) || !space.sale[p.room] || typeof p.sample !== 'boolean' || !number(p.widthM,0.01,14) || !number(p.heightM,0.01,5)) {errors.push('Invalid or duplicate preview item'); continue;}
+    if (!only(p,[...common,...extra]) || typeof p.id !== 'string' || !SLUG.test(p.id) || ids.has(p.id) || !['painting','sculpture','prop','architecture'].includes(p.kind) || !str(p.title,160) || !Number.isInteger(p.room) || !space.sale[p.room] || typeof p.sample !== 'boolean' || !number(p.widthM,0.01,24) || !number(p.heightM,0.01,5)) {errors.push('Invalid or duplicate preview item'); continue;}
     ids.add(p.id);
     if((p.color!==undefined&&!color(p.color))||['roughness','metalness'].some(k=>p[k]!==undefined&&!number(p[k],0,1)))errors.push(p.id+': invalid material');
     if(p.kind!=='painting'&&((p.shape!==undefined&&!['box','cylinder','sphere','cone','torus','arch'].includes(p.shape))||(p.yM!==undefined&&!number(p.yM,0,5))||(p.rotationDeg!==undefined&&!number(p.rotationDeg,-360,360))||(p.solid!==undefined&&typeof p.solid!=='boolean')))errors.push(p.id+': invalid architectural placement');
@@ -42,7 +42,7 @@ function validateCore(space, preview) {
       const wallWidth = ['back','front'].includes(p.wall) ? r.larghezzaM : r.profonditaM;
       if (!['back','front','left','right'].includes(p.wall) || !number(p.offsetM,-wallWidth/2,wallWidth/2) || !number(p.centerHeightM,0,r.altezzaM) || Math.abs(p.offsetM)+p.widthM/2>wallWidth/2 || p.centerHeightM-p.heightM/2<0 || p.centerHeightM+p.heightM/2>r.altezzaM) errors.push(p.id+': painting exceeds wall');
     } else {
-      if (!number(p.depthM,0.01,12) || !number(p.xM,-r.larghezzaM/2,r.larghezzaM/2) || !number(p.zM,-r.profonditaM/2,r.profonditaM/2) || Math.abs(p.xM)+p.widthM/2>r.larghezzaM/2 || Math.abs(p.zM)+p.depthM/2>r.profonditaM/2 || p.heightM+(p.yM??0)>r.altezzaM) errors.push(p.id+': object exceeds room');
+      if (!number(p.depthM,0.01,20) || !number(p.xM,-r.larghezzaM/2,r.larghezzaM/2) || !number(p.zM,-r.profonditaM/2,r.profonditaM/2) || Math.abs(p.xM)+p.widthM/2>r.larghezzaM/2 || Math.abs(p.zM)+p.depthM/2>r.profonditaM/2 || p.heightM+(p.yM??0)>r.altezzaM) errors.push(p.id+': object exceeds room');
     }
   }
   return errors;

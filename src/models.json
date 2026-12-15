@@ -1,0 +1,1892 @@
+[
+  {
+    "slug": "etoile",
+    "number": 1,
+    "title": {
+      "it": "Étoile",
+      "en": "Étoile"
+    },
+    "description": {
+      "it": "Ottone e verde giada incorniciano il passaggio da una sala all’altra. I raggi a ventaglio si ritrovano nel medaglione del pavimento, davanti alla parete dei ritratti.",
+      "en": "Jade panels, brass sunbursts and a radial floor inlay lead to a salon for portraits."
+    },
+    "style": {
+      "it": "Art Déco",
+      "en": "Art Deco"
+    },
+    "rooms": [
+      {
+        "name": {
+          "it": "Atrio di giada",
+          "en": "Jade Foyer"
+        },
+        "w": 12,
+        "d": 9,
+        "h": 4.9,
+        "works": 7,
+        "thumb": "etoile-0-4cab1648.webp"
+      },
+      {
+        "name": {
+          "it": "Galleria dei ventagli",
+          "en": "Fan Gallery"
+        },
+        "w": 10.4,
+        "d": 11,
+        "h": 4.65,
+        "works": 9,
+        "thumb": "etoile-1-bbdd7b52.webp"
+      },
+      {
+        "name": {
+          "it": "Salone del sole",
+          "en": "Sun Salon"
+        },
+        "w": 13,
+        "d": 9.5,
+        "h": 5,
+        "works": 8,
+        "thumb": "etoile-2-f1655e30.webp"
+      }
+    ],
+    "works": 24,
+    "area": 346,
+    "zip": "etoile-1c24548a8ef2.zip",
+    "sha": "1c24548a8ef285888f75e915e1b06735d90aaf4310111b01d6e19b6960c8cb98",
+    "bytes": 882133,
+    "palette": [
+      "#103f40",
+      "#b58442",
+      "#f1dfbb",
+      "#863d39",
+      "#12222a"
+    ]
+  },
+  {
+    "slug": "luce-nordica",
+    "number": 2,
+    "title": {
+      "it": "Luce nordica",
+      "en": "Northern Light"
+    },
+    "description": {
+      "it": "Listelli di frassino e pareti color gesso seguono il ritmo dei lucernari. Le panche basse lasciano una lunga visuale per le fotografie e i lavori su carta.",
+      "en": "Ash fins and chalk walls frame a sequence of skylit rooms for photography and works on paper."
+    },
+    "style": {
+      "it": "Nordico",
+      "en": "Nordic"
+    },
+    "rooms": [
+      {
+        "name": {
+          "it": "Il portico",
+          "en": "Portico"
+        },
+        "w": 11.8,
+        "d": 8.4,
+        "h": 4.5,
+        "works": 7,
+        "thumb": "luce-nordica-0-c09f32e7.webp"
+      },
+      {
+        "name": {
+          "it": "La lanterna",
+          "en": "Lantern"
+        },
+        "w": 9.8,
+        "d": 11.5,
+        "h": 4.9,
+        "works": 9,
+        "thumb": "luce-nordica-1-1808d529.webp"
+      },
+      {
+        "name": {
+          "it": "L’orizzonte",
+          "en": "Horizon"
+        },
+        "w": 13.5,
+        "d": 9,
+        "h": 4.3,
+        "works": 8,
+        "thumb": "luce-nordica-2-318342cb.webp"
+      }
+    ],
+    "works": 24,
+    "area": 333,
+    "zip": "luce-nordica-d1bb6df3fcab.zip",
+    "sha": "d1bb6df3fcabb831a4ed24b8a7791161ec282352d483334354bb1aeb6d77d4da",
+    "bytes": 453865,
+    "palette": [
+      "#e4ded1",
+      "#bd9067",
+      "#7e9280",
+      "#344446",
+      "#c36339"
+    ]
+  },
+  {
+    "slug": "pozzolana",
+    "number": 3,
+    "title": {
+      "it": "Pozzolana",
+      "en": "Pozzolana"
+    },
+    "description": {
+      "it": "Tre stanze nei toni della terracotta, dell’ocra e della cenere. Archi in conci, fughe sottili e sedute di pietra accompagnano lo sguardo verso l’abside finale.",
+      "en": "Clay, ochre and volcanic ash set the tone for rooms of voussoirs, stone seats and a final apse."
+    },
+    "style": {
+      "it": "Mediterraneo",
+      "en": "Mediterranean"
+    },
+    "rooms": [
+      {
+        "name": {
+          "it": "Vestibolo rosso",
+          "en": "Red Vestibule"
+        },
+        "w": 11.4,
+        "d": 8.7,
+        "h": 4.85,
+        "works": 7,
+        "thumb": "pozzolana-0-2c86d745.webp"
+      },
+      {
+        "name": {
+          "it": "Le arcate",
+          "en": "Arcades"
+        },
+        "w": 12.6,
+        "d": 10.8,
+        "h": 5,
+        "works": 9,
+        "thumb": "pozzolana-1-76953428.webp"
+      },
+      {
+        "name": {
+          "it": "Esedra",
+          "en": "Exedra"
+        },
+        "w": 11.5,
+        "d": 9,
+        "h": 4.9,
+        "works": 8,
+        "thumb": "pozzolana-2-f1c77e0b.webp"
+      }
+    ],
+    "works": 24,
+    "area": 339,
+    "zip": "pozzolana-db41c9811d93.zip",
+    "sha": "db41c9811d9384d99b2e16d51f6e87f06e8e0c0ec6bab22709a23d731bc3a21b",
+    "bytes": 297621,
+    "palette": [
+      "#a24e35",
+      "#d39364",
+      "#683325",
+      "#e6ce9e",
+      "#2f4944"
+    ]
+  },
+  {
+    "slug": "corte-di-kyoto",
+    "number": 4,
+    "title": {
+      "it": "Corte di Kyoto",
+      "en": "Kyoto Courtyard"
+    },
+    "description": {
+      "it": "Tre sale ispirate alla casa del tè. Le lanterne rischiarano i graticci di cedro e i pannelli di carta washi. Oltre i tatami color muschio, una finestra rotonda chiude il percorso.",
+      "en": "Three rooms inspired by the Japanese tea house. Lanterns light cedar latticework and washi screens. Beyond the moss-green tatami, a round window marks the end of the walk."
+    },
+    "style": {
+      "it": "Giapponese",
+      "en": "Japanese"
+    },
+    "rooms": [
+      {
+        "name": {
+          "it": "Soglia di cedro",
+          "en": "Cedar threshold"
+        },
+        "w": 11.4,
+        "d": 8.85,
+        "h": 4.32,
+        "works": 7,
+        "thumb": "corte-di-kyoto-0-1172ade3.webp"
+      },
+      {
+        "name": {
+          "it": "Tatami di muschio",
+          "en": "Moss tatami"
+        },
+        "w": 10.6,
+        "d": 9.3,
+        "h": 4.14,
+        "works": 7,
+        "thumb": "corte-di-kyoto-1-cb9e0556.webp"
+      },
+      {
+        "name": {
+          "it": "Padiglione della luna",
+          "en": "Moon pavilion"
+        },
+        "w": 12.15,
+        "d": 9.1,
+        "h": 4.52,
+        "works": 7,
+        "thumb": "corte-di-kyoto-2-c7ee07c6.webp"
+      }
+    ],
+    "works": 21,
+    "area": 310,
+    "zip": "corte-di-kyoto-1e04c7eca18a.zip",
+    "sha": "1e04c7eca18a1a18b7e027de6b2dea1b79f3f799dbecdad73c7a007c4e7f5767",
+    "bytes": 467620,
+    "palette": [
+      "#503121",
+      "#a45a39",
+      "#e1c58f",
+      "#dbe0c6",
+      "#273742"
+    ]
+  },
+  {
+    "slug": "riad-di-zellige",
+    "number": 5,
+    "title": {
+      "it": "Riad di zellige",
+      "en": "Zellige Riad"
+    },
+    "description": {
+      "it": "Un fregio di stelle a otto punte accompagna il passaggio fra le sale. Sotto gli archi a ferro di cavallo, le tessere smaltate passano dal verde al blu cobalto e al rosso della terra.",
+      "en": "A band of eight-pointed stars leads from room to room. Beneath the horseshoe arches, glazed tiles change from green to cobalt and clay red."
+    },
+    "style": {
+      "it": "Marocchino",
+      "en": "Moroccan"
+    },
+    "rooms": [
+      {
+        "name": {
+          "it": "Corte dello smeraldo",
+          "en": "Emerald court"
+        },
+        "w": 11.4,
+        "d": 9.6,
+        "h": 4.92,
+        "works": 7,
+        "thumb": "riad-di-zellige-0-be1ed3ec.webp"
+      },
+      {
+        "name": {
+          "it": "Sala del cobalto",
+          "en": "Cobalt hall"
+        },
+        "w": 12.6,
+        "d": 10.4,
+        "h": 5,
+        "works": 7,
+        "thumb": "riad-di-zellige-1-4b100d0b.webp"
+      },
+      {
+        "name": {
+          "it": "Loggia di terra rossa",
+          "en": "Red earth loggia"
+        },
+        "w": 10.96,
+        "d": 9.62,
+        "h": 4.93,
+        "works": 7,
+        "thumb": "riad-di-zellige-2-5fcfa987.webp"
+      }
+    ],
+    "works": 21,
+    "area": 346,
+    "zip": "riad-di-zellige-4139e3deb6ae.zip",
+    "sha": "4139e3deb6ae18ef4a9499f9507f61f847d1496fb192fc1b5fe7ad09efffdf3d",
+    "bytes": 1777050,
+    "palette": [
+      "#125752",
+      "#e7b553",
+      "#f6dfb4",
+      "#142e59",
+      "#ad5247"
+    ]
+  },
+  {
+    "slug": "serra-delle-felci",
+    "number": 6,
+    "title": {
+      "it": "Serra delle felci",
+      "en": "Fern Conservatory"
+    },
+    "description": {
+      "it": "Le fronde si aprono ai piedi di alte vetrate satinate. Tre giardini d’inverno scanditi da esili colonne in ghisa, lunette a raggiera e globi di luce fra i capitelli.",
+      "en": "Fern fronds unfurl below tall frosted windows. Slender iron columns, radial fanlights and glowing globes frame three winter gardens."
+    },
+    "style": {
+      "it": "Liberty",
+      "en": "Art Nouveau"
+    },
+    "rooms": [
+      {
+        "name": {
+          "it": "Felci nella nebbia",
+          "en": "Misty fern house"
+        },
+        "w": 11.9,
+        "d": 9.7,
+        "h": 4.86,
+        "works": 7,
+        "thumb": "serra-delle-felci-0-63920439.webp"
+      },
+      {
+        "name": {
+          "it": "Aranciera di rame",
+          "en": "Copper orangery"
+        },
+        "w": 11.6,
+        "d": 10.5,
+        "h": 4.68,
+        "works": 7,
+        "thumb": "serra-delle-felci-1-cb582601.webp"
+      },
+      {
+        "name": {
+          "it": "Giardino della sera",
+          "en": "Evening garden"
+        },
+        "w": 12.85,
+        "d": 10.1,
+        "h": 5,
+        "works": 7,
+        "thumb": "serra-delle-felci-2-25c1aaf3.webp"
+      }
+    ],
+    "works": 21,
+    "area": 367,
+    "zip": "serra-delle-felci-7582238a5c71.zip",
+    "sha": "7582238a5c7149c3f39cef1762ddd2988d2c3f76468541c78774e72aa1ee3822",
+    "bytes": 1373232,
+    "palette": [
+      "#355d56",
+      "#c2e0d5",
+      "#b99453",
+      "#a25b40",
+      "#153c3b"
+    ]
+  },
+  {
+    "slug": "officina-27",
+    "number": 7,
+    "title": {
+      "it": "Officina 27",
+      "en": "Workshop 27"
+    },
+    "description": {
+      "it": "Segui i binari incassati nel cemento della vecchia officina. Sotto le finestre a nastro, le opere prendono il posto delle macchine fra i pilastri d’acciaio e i muri di mattoni rossi.",
+      "en": "Follow the trolley rails through a brick workshop where tall steel windows cast light over the art."
+    },
+    "style": {
+      "it": "Industriale",
+      "en": "Industrial"
+    },
+    "rooms": [
+      {
+        "name": {
+          "it": "Campata dei telai",
+          "en": "Loom Hall"
+        },
+        "w": 12.6,
+        "d": 9.6,
+        "h": 4.84,
+        "works": 7,
+        "thumb": "officina-27-0-66fb6c35.webp"
+      },
+      {
+        "name": {
+          "it": "Sala delle turbine",
+          "en": "Turbine Hall"
+        },
+        "w": 11.4,
+        "d": 8.9,
+        "h": 4.59,
+        "works": 7,
+        "thumb": "officina-27-1-214472cb.webp"
+      },
+      {
+        "name": {
+          "it": "Fonderia",
+          "en": "Foundry"
+        },
+        "w": 13.2,
+        "d": 10.4,
+        "h": 4.98,
+        "works": 7,
+        "thumb": "officina-27-2-aa6240d4.webp"
+      }
+    ],
+    "works": 21,
+    "area": 360,
+    "zip": "officina-27-4f37cc49da97.zip",
+    "sha": "4f37cc49da973301a6a1bea587db015c1f139cd3f00b62aa40197d902cc5b9c6",
+    "bytes": 784341,
+    "palette": [
+      "#954b35",
+      "#354048",
+      "#b56c3b",
+      "#e9ae55",
+      "#c9e5e9"
+    ]
+  },
+  {
+    "slug": "cobalto",
+    "number": 8,
+    "title": {
+      "it": "Cobalto",
+      "en": "Cobalt"
+    },
+    "description": {
+      "it": "Un filo di luce azzurra corre lungo le pareti e disegna il profilo dei portali in rame. Al centro di ogni sala, una rosa di navigazione indica la rotta verso il prossimo anello.",
+      "en": "Blue light traces copper portals in a deep cobalt auditorium. A compass dial is set into each floor."
+    },
+    "style": {
+      "it": "Futurista",
+      "en": "Futurist"
+    },
+    "rooms": [
+      {
+        "name": {
+          "it": "Ponte di comando",
+          "en": "Command Deck"
+        },
+        "w": 12.8,
+        "d": 9.8,
+        "h": 4.79,
+        "works": 7,
+        "thumb": "cobalto-0-df3ad4ce.webp"
+      },
+      {
+        "name": {
+          "it": "Camera orbitale",
+          "en": "Orbital Chamber"
+        },
+        "w": 11.65,
+        "d": 9.45,
+        "h": 4.54,
+        "works": 7,
+        "thumb": "cobalto-1-9136c92c.webp"
+      },
+      {
+        "name": {
+          "it": "Auditorium",
+          "en": "Auditorium"
+        },
+        "w": 13.6,
+        "d": 10.8,
+        "h": 4.98,
+        "works": 7,
+        "thumb": "cobalto-2-bbed92ff.webp"
+      }
+    ],
+    "works": 21,
+    "area": 382,
+    "zip": "cobalto-450360163b67.zip",
+    "sha": "450360163b67465cf6802bb55e17d7b4279abb4bc3c0b4e185461042782a9b39",
+    "bytes": 978256,
+    "palette": [
+      "#07101e",
+      "#132338",
+      "#304860",
+      "#bf714b",
+      "#36e1fc"
+    ]
+  },
+  {
+    "slug": "palazzo-delle-muse",
+    "number": 9,
+    "title": {
+      "it": "Palazzo delle Muse",
+      "en": "Palace of the Muses"
+    },
+    "description": {
+      "it": "Tre logge dai toni di avorio, salvia e pesca si aprono una sull’altra. I rosoni delle lunette riprendono gli intarsi del pavimento, sotto una cornice di cassettoni dorati.",
+      "en": "A Renaissance palazzo in ivory, sage and peach. Carved capitals support gilded arches above patterned marble floors."
+    },
+    "style": {
+      "it": "Rinascimentale",
+      "en": "Renaissance"
+    },
+    "rooms": [
+      {
+        "name": {
+          "it": "Loggia d’avorio",
+          "en": "Ivory Loggia"
+        },
+        "w": 11.6,
+        "d": 9.8,
+        "h": 4.93,
+        "works": 7,
+        "thumb": "palazzo-delle-muse-0-c0eba9f1.webp"
+      },
+      {
+        "name": {
+          "it": "Galleria di Flora",
+          "en": "Gallery of Flora"
+        },
+        "w": 11,
+        "d": 9.53,
+        "h": 4.86,
+        "works": 7,
+        "thumb": "palazzo-delle-muse-1-88477a2d.webp"
+      },
+      {
+        "name": {
+          "it": "Salone di Apollo",
+          "en": "Hall of Apollo"
+        },
+        "w": 11.94,
+        "d": 10.24,
+        "h": 4.99,
+        "works": 7,
+        "thumb": "palazzo-delle-muse-2-4b23f1d1.webp"
+      }
+    ],
+    "works": 21,
+    "area": 341,
+    "zip": "palazzo-delle-muse-31d2dced8913.zip",
+    "sha": "31d2dced891351696f9f1c238989d27b53964e5e59d4cf9b92759da1124a946b",
+    "bytes": 1574835,
+    "palette": [
+      "#f6eddb",
+      "#d6deca",
+      "#efd5c2",
+      "#d3a553",
+      "#294e48"
+    ]
+  },
+  {
+    "slug": "spazio-prisma",
+    "number": 10,
+    "title": {
+      "it": "Spazio Prisma",
+      "en": "Prism Space"
+    },
+    "description": {
+      "it": "Piani di colore puro si incastrano come quinte. Il blu segna i varchi, il rosso allunga le visuali e un grande disco giallo chiude il percorso dedicato alla grafica.",
+      "en": "Bold colour planes, blue thresholds and a yellow disc stage a journey through graphic design."
+    },
+    "style": {
+      "it": "Bauhaus",
+      "en": "Bauhaus"
+    },
+    "rooms": [
+      {
+        "name": {
+          "it": "Taglio blu",
+          "en": "Blue Cut"
+        },
+        "w": 12,
+        "d": 9,
+        "h": 4.6,
+        "works": 7,
+        "thumb": "spazio-prisma-0-d38bd025.webp"
+      },
+      {
+        "name": {
+          "it": "Scena rossa",
+          "en": "Red Stage"
+        },
+        "w": 10,
+        "d": 10,
+        "h": 4.8,
+        "works": 9,
+        "thumb": "spazio-prisma-1-a58f342a.webp"
+      },
+      {
+        "name": {
+          "it": "Equilibrio",
+          "en": "Balance"
+        },
+        "w": 13.8,
+        "d": 9.4,
+        "h": 4.9,
+        "works": 8,
+        "thumb": "spazio-prisma-2-deb099f5.webp"
+      }
+    ],
+    "works": 24,
+    "area": 338,
+    "zip": "spazio-prisma-2f131f0cbb88.zip",
+    "sha": "2f131f0cbb884d032154cf10c73d96ef934d0c9001fee98fdf66f2caec91d605",
+    "bytes": 439376,
+    "palette": [
+      "#143b94",
+      "#db402c",
+      "#efb924",
+      "#e6e1d6",
+      "#1c2226"
+    ]
+  },
+  {
+    "slug": "peristilio-d-attica",
+    "number": 11,
+    "title": {
+      "it": "Peristilio d’Attica",
+      "en": "Attic Peristyle"
+    },
+    "description": {
+      "it": "Due file di colonne scanalate scandiscono il cammino. Il motivo a greca corre lungo il fregio e il marmo chiaro lascia affiorare il blu, il rosso e il verde delle tre sale.",
+      "en": "Parallel rows of fluted columns follow the Greek key frieze. Pale stone meets blue, red and green in successive halls."
+    },
+    "style": {
+      "it": "Neoclassico",
+      "en": "Neoclassical"
+    },
+    "rooms": [
+      {
+        "name": {
+          "it": "Portico del Pireo",
+          "en": "Portico of Piraeus"
+        },
+        "w": 18,
+        "d": 14.4,
+        "h": 4.92,
+        "works": 8,
+        "thumb": "peristilio-d-attica-0-144a43fc.webp"
+      },
+      {
+        "name": {
+          "it": "Casa delle anfore",
+          "en": "House of amphorae"
+        },
+        "w": 16.4,
+        "d": 17.1,
+        "h": 4.85,
+        "works": 9,
+        "thumb": "peristilio-d-attica-1-51675e72.webp"
+      },
+      {
+        "name": {
+          "it": "Corte degli ulivi",
+          "en": "Olive court"
+        },
+        "w": 21.6,
+        "d": 15,
+        "h": 5,
+        "works": 8,
+        "thumb": "peristilio-d-attica-2-a3d1792a.webp"
+      }
+    ],
+    "works": 25,
+    "area": 864,
+    "zip": "peristilio-d-attica-199a2fa195b1.zip",
+    "sha": "199a2fa195b10fec76a12b362056406ef8622d539cc1f8a5bd0767cd3d4ca31e",
+    "bytes": 449048,
+    "palette": [
+      "#304b5c",
+      "#ce984a",
+      "#f7eccd",
+      "#9d473a",
+      "#939e94"
+    ]
+  },
+  {
+    "slug": "orbita-di-travertino",
+    "number": 12,
+    "title": {
+      "it": "Orbita di travertino",
+      "en": "Travertine Orbit"
+    },
+    "description": {
+      "it": "Gli angoli smussati trasformano la pianta in un ottagono. Dal bordo delle sedute, le fasce di pietra disegnano una corona che si apre ai due estremi della sala.",
+      "en": "Chamfered corners form an octagon. Bands of stone trace a broken ring around low seats, opening onto the central passage."
+    },
+    "style": {
+      "it": "Romano",
+      "en": "Roman"
+    },
+    "rooms": [
+      {
+        "name": {
+          "it": "Ottagono chiaro",
+          "en": "Pale octagon"
+        },
+        "w": 16.8,
+        "d": 16.2,
+        "h": 4.75,
+        "works": 7,
+        "thumb": "orbita-di-travertino-0-3a0de66f.webp"
+      },
+      {
+        "name": {
+          "it": "Anello di porfido",
+          "en": "Porphyry ring"
+        },
+        "w": 18.4,
+        "d": 17.8,
+        "h": 5,
+        "works": 8,
+        "thumb": "orbita-di-travertino-1-36ba1682.webp"
+      },
+      {
+        "name": {
+          "it": "Oculo",
+          "en": "Oculus"
+        },
+        "w": 20.2,
+        "d": 17.3,
+        "h": 4.97,
+        "works": 7,
+        "thumb": "orbita-di-travertino-2-12bfdaea.webp"
+      }
+    ],
+    "works": 22,
+    "area": 949,
+    "zip": "orbita-di-travertino-f365a3f1bae2.zip",
+    "sha": "f365a3f1bae275fa90eba2f93c6d1d9ffb8ba148c7b3aeb4ae4d8a362f3d9b39",
+    "bytes": 523582,
+    "palette": [
+      "#655047",
+      "#b59068",
+      "#e0c49d",
+      "#683a30",
+      "#eae4d7"
+    ]
+  },
+  {
+    "slug": "vele-del-porto",
+    "number": 13,
+    "title": {
+      "it": "Vele del porto",
+      "en": "Harbour Sails"
+    },
+    "description": {
+      "it": "Ali di tela, cavi tesi e pennoni segnano due percorsi laterali sul ponte di legno. Le vele si aprono una dopo l’altra, come barche che rientrano in rada.",
+      "en": "Canvas wings, masts and taut rigging mark two paths across a timber deck. The sails open like boats returning to harbour."
+    },
+    "style": {
+      "it": "Nautico",
+      "en": "Nautical"
+    },
+    "rooms": [
+      {
+        "name": {
+          "it": "Molo dei velieri",
+          "en": "Sailing pier"
+        },
+        "w": 17.6,
+        "d": 13.4,
+        "h": 4.8,
+        "works": 8,
+        "thumb": "vele-del-porto-0-8345e3f8.webp"
+      },
+      {
+        "name": {
+          "it": "Vento di poppa",
+          "en": "Following wind"
+        },
+        "w": 20.8,
+        "d": 16.4,
+        "h": 4.93,
+        "works": 7,
+        "thumb": "vele-del-porto-1-72c23a3f.webp"
+      },
+      {
+        "name": {
+          "it": "Rada al tramonto",
+          "en": "Harbour at dusk"
+        },
+        "w": 22.6,
+        "d": 15.2,
+        "h": 5,
+        "works": 9,
+        "thumb": "vele-del-porto-2-722da1f3.webp"
+      }
+    ],
+    "works": 24,
+    "area": 920,
+    "zip": "vele-del-porto-9c524b314b36.zip",
+    "sha": "9c524b314b36676de84883c147666964ba428809b64977362f84038cc46d70b9",
+    "bytes": 1036607,
+    "palette": [
+      "#103b54",
+      "#c6773c",
+      "#eee8d8",
+      "#85bfba",
+      "#df3730"
+    ]
+  },
+  {
+    "slug": "sala-dell-organo",
+    "number": 14,
+    "title": {
+      "it": "Sala dell’organo",
+      "en": "Organ Hall"
+    },
+    "description": {
+      "it": "Le canne in ottone salgono sopra i pannelli acustici di noce. Due file di sedili a ferro di cavallo abbracciano il centro della sala e si aprono verso l’organo.",
+      "en": "Brass organ pipes rise above walnut acoustic panels. Paired horseshoe tiers curve around the open floor."
+    },
+    "style": {
+      "it": "Musicale",
+      "en": "Music hall"
+    },
+    "rooms": [
+      {
+        "name": {
+          "it": "Preludio",
+          "en": "Prelude"
+        },
+        "w": 18.7,
+        "d": 14.8,
+        "h": 4.93,
+        "works": 8,
+        "thumb": "sala-dell-organo-0-cde5e2b1.webp"
+      },
+      {
+        "name": {
+          "it": "Camera delle corde",
+          "en": "String chamber"
+        },
+        "w": 17.6,
+        "d": 15.8,
+        "h": 4.85,
+        "works": 9,
+        "thumb": "sala-dell-organo-1-90f0e539.webp"
+      },
+      {
+        "name": {
+          "it": "Gran concerto",
+          "en": "Grand concert hall"
+        },
+        "w": 22.5,
+        "d": 17.6,
+        "h": 5,
+        "works": 8,
+        "thumb": "sala-dell-organo-2-155d473b.webp"
+      }
+    ],
+    "works": 25,
+    "area": 951,
+    "zip": "sala-dell-organo-cc0466c127ff.zip",
+    "sha": "cc0466c127ffa3ca75023bca4f5dda3f8661becb6457e694aec05179417636ef",
+    "bytes": 541755,
+    "palette": [
+      "#502333",
+      "#d5a053",
+      "#ae7051",
+      "#f5e1b4",
+      "#3a2f34"
+    ]
+  },
+  {
+    "slug": "faglia",
+    "number": 15,
+    "title": {
+      "it": "Faglia",
+      "en": "Fault Line"
+    },
+    "description": {
+      "it": "Una vena luminosa attraversa il pavimento e si ramifica intorno a lame di roccia inclinate. Le pareti piegate in diagonale riprendono il profilo dei cristalli.",
+      "en": "A luminous seam branches across the floor among slanted rock fins. Diagonal wall folds echo the outlines of the crystals."
+    },
+    "style": {
+      "it": "Minerale",
+      "en": "Mineral"
+    },
+    "rooms": [
+      {
+        "name": {
+          "it": "Ardesia",
+          "en": "Slate"
+        },
+        "w": 19.4,
+        "d": 13.8,
+        "h": 4.86,
+        "works": 9,
+        "thumb": "faglia-0-7e8c7c2a.webp"
+      },
+      {
+        "name": {
+          "it": "Ghiaccio",
+          "en": "Ice"
+        },
+        "w": 15.8,
+        "d": 16.3,
+        "h": 4.77,
+        "works": 7,
+        "thumb": "faglia-1-22ef5b0d.webp"
+      },
+      {
+        "name": {
+          "it": "Basalto",
+          "en": "Basalt"
+        },
+        "w": 22.8,
+        "d": 15.7,
+        "h": 5,
+        "works": 9,
+        "thumb": "faglia-2-2e479801.webp"
+      }
+    ],
+    "works": 25,
+    "area": 883,
+    "zip": "faglia-706b360bba12.zip",
+    "sha": "706b360bba123c5e1586c0cad7aa99f4d873c7e1a3660e49560e233d88c53059",
+    "bytes": 263669,
+    "palette": [
+      "#2b363c",
+      "#e4a448",
+      "#849da0",
+      "#c7caca",
+      "#504e52"
+    ]
+  },
+  {
+    "slug": "laguna-di-vetro",
+    "number": 16,
+    "title": {
+      "it": "Laguna di vetro",
+      "en": "Glass Lagoon"
+    },
+    "description": {
+      "it": "Gocce di vetro colorato scendono dalle lanterne sulle rive di un’ellisse. Il disegno del terrazzo veneziano si allarga in onde concentriche fra le bifore.",
+      "en": "Coloured glass drops hang from lamps along an ellipse. Venetian terrazzo ripples out between paired windows."
+    },
+    "style": {
+      "it": "Veneziano",
+      "en": "Venetian"
+    },
+    "rooms": [
+      {
+        "name": {
+          "it": "Fondamenta",
+          "en": "Quayside"
+        },
+        "w": 19.9,
+        "d": 13.4,
+        "h": 4.87,
+        "works": 8,
+        "thumb": "laguna-di-vetro-0-e3eb4c65.webp"
+      },
+      {
+        "name": {
+          "it": "Canale delle perle",
+          "en": "Pearl canal"
+        },
+        "w": 16.4,
+        "d": 17.7,
+        "h": 4.95,
+        "works": 8,
+        "thumb": "laguna-di-vetro-1-1c14d0ed.webp"
+      },
+      {
+        "name": {
+          "it": "Vetro di mezzanotte",
+          "en": "Midnight glass"
+        },
+        "w": 23,
+        "d": 16.2,
+        "h": 5,
+        "works": 9,
+        "thumb": "laguna-di-vetro-2-eda93d9b.webp"
+      }
+    ],
+    "works": 25,
+    "area": 930,
+    "zip": "laguna-di-vetro-6b2f80c683ae.zip",
+    "sha": "6b2f80c683ae36b8d890103f1af32ce55701284df972f1ad12f46bec4a312450",
+    "bytes": 1844209,
+    "palette": [
+      "#174650",
+      "#ca884a",
+      "#79bdb8",
+      "#e6cebc",
+      "#a85448"
+    ]
+  },
+  {
+    "slug": "labirinto-di-siepi",
+    "number": 17,
+    "title": {
+      "it": "Labirinto di siepi",
+      "en": "Hedge Maze"
+    },
+    "description": {
+      "it": "Un giardino alla francese entra nella galleria. Le siepi basse piegano ad angolo retto e formano piccole stanze aperte sotto gli alberi potati a sfera.",
+      "en": "A French garden comes indoors. Low hedges turn at right angles to form open rooms below sculpted topiary trees."
+    },
+    "style": {
+      "it": "Giardino",
+      "en": "Garden"
+    },
+    "rooms": [
+      {
+        "name": {
+          "it": "Vestibolo dei bossi",
+          "en": "Boxwood vestibule"
+        },
+        "w": 19.6,
+        "d": 15.2,
+        "h": 4.87,
+        "works": 9,
+        "thumb": "labirinto-di-siepi-0-614404f4.webp"
+      },
+      {
+        "name": {
+          "it": "Viale dei tassi",
+          "en": "Yew avenue"
+        },
+        "w": 18.3,
+        "d": 17.9,
+        "h": 4.82,
+        "works": 9,
+        "thumb": "labirinto-di-siepi-1-e6d97fba.webp"
+      },
+      {
+        "name": {
+          "it": "Parterre reale",
+          "en": "Royal parterre"
+        },
+        "w": 22.7,
+        "d": 17.4,
+        "h": 5,
+        "works": 9,
+        "thumb": "labirinto-di-siepi-2-f2aa33b0.webp"
+      }
+    ],
+    "works": 27,
+    "area": 1020,
+    "zip": "labirinto-di-siepi-8d006f0ed244.zip",
+    "sha": "8d006f0ed2447a736dfe0667a8b3d8e26d4334432c5d58ad24df4835a15a0c75",
+    "bytes": 496511,
+    "palette": [
+      "#244634",
+      "#bd9352",
+      "#acc291",
+      "#e4d7bb",
+      "#a86644"
+    ]
+  },
+  {
+    "slug": "chiostro-gotico",
+    "number": 18,
+    "title": {
+      "it": "Chiostro gotico",
+      "en": "Gothic Cloister"
+    },
+    "description": {
+      "it": "I pilastri a fascio dividono lo spazio in tre navate. Sotto gli archi a sesto acuto si aprono le vedute laterali, fra trafori di pietra e piccole vetrate colorate.",
+      "en": "Clustered piers divide the gallery into three aisles. Pointed arches frame lateral views of stone tracery and coloured glass."
+    },
+    "style": {
+      "it": "Gotico",
+      "en": "Gothic"
+    },
+    "rooms": [
+      {
+        "name": {
+          "it": "Navata dell’alba",
+          "en": "Dawn nave"
+        },
+        "w": 16.7,
+        "d": 15.4,
+        "h": 5,
+        "works": 9,
+        "thumb": "chiostro-gotico-0-25466ba3.webp"
+      },
+      {
+        "name": {
+          "it": "Portico delle rose",
+          "en": "Rose porch"
+        },
+        "w": 14.7,
+        "d": 18,
+        "h": 4.92,
+        "works": 7,
+        "thumb": "chiostro-gotico-1-fa64b047.webp"
+      },
+      {
+        "name": {
+          "it": "Chiostro d’argento",
+          "en": "Silver cloister"
+        },
+        "w": 20.2,
+        "d": 16,
+        "h": 5,
+        "works": 9,
+        "thumb": "chiostro-gotico-2-84e6db34.webp"
+      }
+    ],
+    "works": 25,
+    "area": 845,
+    "zip": "chiostro-gotico-1fafffb734f3.zip",
+    "sha": "1fafffb734f399d0671e40794d2703a994881f34d5f01092e0fdf5b168cb667d",
+    "bytes": 1037805,
+    "palette": [
+      "#414455",
+      "#c7a773",
+      "#bbb5a4",
+      "#624055",
+      "#535b68"
+    ]
+  },
+  {
+    "slug": "linea-d-ombra",
+    "number": 19,
+    "title": {
+      "it": "Linea d’ombra",
+      "en": "Shadow Line"
+    },
+    "description": {
+      "it": "Torri di terra cruda e sedili a gradoni spezzano la luce del deserto. Le feritoie verticali proiettano tagli chiari sulle quinte color sabbia.",
+      "en": "Earthen towers and stepped seats break up the desert light. Narrow vertical openings mark sand-coloured screens."
+    },
+    "style": {
+      "it": "Terra cruda",
+      "en": "Rammed earth"
+    },
+    "rooms": [
+      {
+        "name": {
+          "it": "Terra cruda",
+          "en": "Adobe"
+        },
+        "w": 17.8,
+        "d": 13.7,
+        "h": 4.8,
+        "works": 7,
+        "thumb": "linea-d-ombra-0-da41b1af.webp"
+      },
+      {
+        "name": {
+          "it": "Duna bianca",
+          "en": "White dune"
+        },
+        "w": 21.7,
+        "d": 12.6,
+        "h": 4.84,
+        "works": 9,
+        "thumb": "linea-d-ombra-1-9753863b.webp"
+      },
+      {
+        "name": {
+          "it": "Cittadella",
+          "en": "Citadel"
+        },
+        "w": 22.8,
+        "d": 17.1,
+        "h": 5,
+        "works": 9,
+        "thumb": "linea-d-ombra-2-62ef9ce2.webp"
+      }
+    ],
+    "works": 25,
+    "area": 907,
+    "zip": "linea-d-ombra-492a0df587dc.zip",
+    "sha": "492a0df587dc62b5368d130bf69a6dae7f17b5f1edd36484704375d8cc587ad0",
+    "bytes": 784156,
+    "palette": [
+      "#833c2d",
+      "#f3ba5e",
+      "#dbaa7d",
+      "#f9e4ce",
+      "#4b6759"
+    ]
+  },
+  {
+    "slug": "isole-sospese",
+    "number": 20,
+    "title": {
+      "it": "Isole sospese",
+      "en": "Floating Islands"
+    },
+    "description": {
+      "it": "Sopra le sedute circolari, dischi di luce restano sospesi a fili sottili. Il loro profilo ritorna sulle pareti e nei cerchi colorati che collegano le isole.",
+      "en": "Discs of light hang by slender cables above circular seats. Their outlines return on the walls and in the colourful rings linking the islands."
+    },
+    "style": {
+      "it": "Sospeso",
+      "en": "Suspended"
+    },
+    "rooms": [
+      {
+        "name": {
+          "it": "Nuvole di pesca",
+          "en": "Peach clouds"
+        },
+        "w": 17.7,
+        "d": 14.4,
+        "h": 4.92,
+        "works": 9,
+        "thumb": "isole-sospese-0-1d2fdbff.webp"
+      },
+      {
+        "name": {
+          "it": "Arcipelago",
+          "en": "Archipelago"
+        },
+        "w": 20.7,
+        "d": 17.7,
+        "h": 5,
+        "works": 9,
+        "thumb": "isole-sospese-1-3812cf1e.webp"
+      },
+      {
+        "name": {
+          "it": "Notte viola",
+          "en": "Violet night"
+        },
+        "w": 21.5,
+        "d": 15.3,
+        "h": 4.86,
+        "works": 9,
+        "thumb": "isole-sospese-2-470c4e4c.webp"
+      }
+    ],
+    "works": 27,
+    "area": 950,
+    "zip": "isole-sospese-0512ac52defd.zip",
+    "sha": "0512ac52defd323897cefbb00b279939e4e9d74bccfb9f9d258fb85a42a995b3",
+    "bytes": 528467,
+    "palette": [
+      "#244061",
+      "#ff8667",
+      "#9b9ccc",
+      "#9acacc",
+      "#f4e3d3"
+    ]
+  },
+  {
+    "slug": "casa-del-larice",
+    "number": 21,
+    "title": {
+      "it": "Casa del larice",
+      "en": "Larch House"
+    },
+    "description": {
+      "it": "Grandi capriate e una sequenza di cavalletti in legno segnano il sentiero centrale. Le opere trovano posto sotto i timpani del rifugio.",
+      "en": "A mountain refuge with large timber trusses, paired trestles and art beneath the gables."
+    },
+    "style": {
+      "it": "Alpino",
+      "en": "Alpine"
+    },
+    "rooms": [
+      {
+        "name": {
+          "it": "Radure",
+          "en": "Clearings"
+        },
+        "w": 17,
+        "d": 12,
+        "h": 4.92,
+        "works": 9,
+        "thumb": "casa-del-larice-0-cf1c471d.webp"
+      },
+      {
+        "name": {
+          "it": "Sala dei tronchi",
+          "en": "Log Hall"
+        },
+        "w": 16.2,
+        "d": 14.5,
+        "h": 4.86,
+        "works": 9,
+        "thumb": "casa-del-larice-1-c4e57b27.webp"
+      },
+      {
+        "name": {
+          "it": "Il passo",
+          "en": "Mountain Pass"
+        },
+        "w": 20,
+        "d": 16,
+        "h": 5,
+        "works": 10,
+        "thumb": "casa-del-larice-2-6b742cb3.webp"
+      }
+    ],
+    "works": 28,
+    "area": 759,
+    "zip": "casa-del-larice-825c010e3ab0.zip",
+    "sha": "825c010e3ab070498f791470236ae158e6be112a567ae973bbddd9119eec9267",
+    "bytes": 312020,
+    "palette": [
+      "#523323",
+      "#c49256",
+      "#e3d3b1",
+      "#61736b",
+      "#806047"
+    ]
+  },
+  {
+    "slug": "basalto",
+    "number": 22,
+    "title": {
+      "it": "Basalto",
+      "en": "Basalt"
+    },
+    "description": {
+      "it": "Canne di roccia esagonali emergono da una distesa di pietra scura. Lunghe fenditure color ambra disegnano il percorso tra le colonne.",
+      "en": "Hexagonal basalt columns rise from dark stone, with seams of amber between them."
+    },
+    "style": {
+      "it": "Vulcanico",
+      "en": "Volcanic"
+    },
+    "rooms": [
+      {
+        "name": {
+          "it": "La caldera",
+          "en": "Caldera"
+        },
+        "w": 18,
+        "d": 13,
+        "h": 4.92,
+        "works": 9,
+        "thumb": "basalto-0-293498af.webp"
+      },
+      {
+        "name": {
+          "it": "Gole",
+          "en": "Ravines"
+        },
+        "w": 17.2,
+        "d": 15.5,
+        "h": 4.86,
+        "works": 11,
+        "thumb": "basalto-1-261a4d77.webp"
+      },
+      {
+        "name": {
+          "it": "Colonnato nero",
+          "en": "Black Colonnade"
+        },
+        "w": 21,
+        "d": 17,
+        "h": 5,
+        "works": 10,
+        "thumb": "basalto-2-0d3eaf7c.webp"
+      }
+    ],
+    "works": 30,
+    "area": 858,
+    "zip": "basalto-8e15fbdc2755.zip",
+    "sha": "8e15fbdc2755dd5a61a53d3e0cce065ef64a077cd1c4bbc87044351c27b40385",
+    "bytes": 1128475,
+    "palette": [
+      "#29282c",
+      "#e78235",
+      "#535058",
+      "#383439",
+      "#454248"
+    ]
+  },
+  {
+    "slug": "stazione-aurora",
+    "number": 23,
+    "title": {
+      "it": "Stazione Aurora",
+      "en": "Aurora Station"
+    },
+    "description": {
+      "it": "Un orologio sospeso fra i binari in ottone, pensiline di ferro e il disegno dei vecchi tabelloni trasformano tre banchine in sale per la fotografia.",
+      "en": "Three platforms with brass tracks, iron canopies and a station clock make a home for photography."
+    },
+    "style": {
+      "it": "Ferroviario",
+      "en": "Railway"
+    },
+    "rooms": [
+      {
+        "name": {
+          "it": "Binario uno",
+          "en": "Platform One"
+        },
+        "w": 20,
+        "d": 13,
+        "h": 4.92,
+        "works": 9,
+        "thumb": "stazione-aurora-0-53f01984.webp"
+      },
+      {
+        "name": {
+          "it": "Sala delle attese",
+          "en": "Waiting Room"
+        },
+        "w": 19.2,
+        "d": 15.5,
+        "h": 4.86,
+        "works": 11,
+        "thumb": "stazione-aurora-1-23372bac.webp"
+      },
+      {
+        "name": {
+          "it": "Capolinea",
+          "en": "Terminus"
+        },
+        "w": 23,
+        "d": 17,
+        "h": 5,
+        "works": 10,
+        "thumb": "stazione-aurora-2-a9a70e93.webp"
+      }
+    ],
+    "works": 30,
+    "area": 949,
+    "zip": "stazione-aurora-53a5775bc3ac.zip",
+    "sha": "53a5775bc3acd12421be7f764f086a1b8c670efe318d1f88ffd9cb2094e6d643",
+    "bytes": 332985,
+    "palette": [
+      "#203f3b",
+      "#d4ab68",
+      "#bbbdb1",
+      "#c4a280",
+      "#8a8778"
+    ]
+  },
+  {
+    "slug": "massa-critica",
+    "number": 24,
+    "title": {
+      "it": "Massa critica",
+      "en": "Critical Mass"
+    },
+    "description": {
+      "it": "Settori di calcestruzzo ruotati e grandi mensole creano tagli di luce. Le pareti continue sono pensate per composizioni orizzontali di grande formato.",
+      "en": "Tilted concrete buttresses and cantilevers frame bands of light and large horizontal works."
+    },
+    "style": {
+      "it": "Brutalista",
+      "en": "Brutalist"
+    },
+    "rooms": [
+      {
+        "name": {
+          "it": "Innesto",
+          "en": "Junction"
+        },
+        "w": 21,
+        "d": 15,
+        "h": 4.92,
+        "works": 7,
+        "thumb": "massa-critica-0-26e62bab.webp"
+      },
+      {
+        "name": {
+          "it": "Sbalzo",
+          "en": "Cantilever"
+        },
+        "w": 20.2,
+        "d": 17.5,
+        "h": 4.86,
+        "works": 9,
+        "thumb": "massa-critica-1-c7fba252.webp"
+      },
+      {
+        "name": {
+          "it": "Monolite",
+          "en": "Monolith"
+        },
+        "w": 24,
+        "d": 19,
+        "h": 5,
+        "works": 8,
+        "thumb": "massa-critica-2-92e179e0.webp"
+      }
+    ],
+    "works": 24,
+    "area": 1125,
+    "zip": "massa-critica-60d4fa873b1e.zip",
+    "sha": "60d4fa873b1ef1256e8d75b32244f5a9c09c189b506bdd6724cfc735afcd0dec",
+    "bytes": 251378,
+    "palette": [
+      "#343535",
+      "#e45c24",
+      "#a1a39d",
+      "#777b7e",
+      "#878683"
+    ]
+  },
+  {
+    "slug": "grotta-polare",
+    "number": 25,
+    "title": {
+      "it": "Grotta polare",
+      "en": "Polar Grotto"
+    },
+    "description": {
+      "it": "Le aperture a diamante e i prismi sfaccettati incorniciano il passaggio fra il bianco del ghiaccio e l’azzurro profondo.",
+      "en": "Diamond openings and faceted prisms trace the changing hues of ice."
+    },
+    "style": {
+      "it": "Glaciale",
+      "en": "Glacial"
+    },
+    "rooms": [
+      {
+        "name": {
+          "it": "Brina",
+          "en": "Frost"
+        },
+        "w": 16,
+        "d": 13,
+        "h": 4.92,
+        "works": 7,
+        "thumb": "grotta-polare-0-10bf1ca7.webp"
+      },
+      {
+        "name": {
+          "it": "Crepaccio",
+          "en": "Crevasse"
+        },
+        "w": 15.2,
+        "d": 15.5,
+        "h": 4.86,
+        "works": 9,
+        "thumb": "grotta-polare-1-de4f2853.webp"
+      },
+      {
+        "name": {
+          "it": "Lago di ghiaccio",
+          "en": "Frozen Lake"
+        },
+        "w": 19,
+        "d": 17,
+        "h": 5,
+        "works": 10,
+        "thumb": "grotta-polare-2-32ce1d2a.webp"
+      }
+    ],
+    "works": 26,
+    "area": 767,
+    "zip": "grotta-polare-5f307b37c54f.zip",
+    "sha": "5f307b37c54f03b428b0c5bf8387c90f2283ffd8ac6fb38feeb807cda6648cc0",
+    "bytes": 732476,
+    "palette": [
+      "#437586",
+      "#a0e2e8",
+      "#c2d8d9",
+      "#8fb5c2",
+      "#b4c7c7"
+    ]
+  },
+  {
+    "slug": "casa-sol",
+    "number": 26,
+    "title": {
+      "it": "Casa Sol",
+      "en": "Casa Sol"
+    },
+    "description": {
+      "it": "Blocchi traforati, tettoie leggere e divani bassi color papaya. Le isole circolari di sosta ricordano i patii californiani degli anni Cinquanta.",
+      "en": "Breeze blocks, thin canopies and low papaya sofas recall the patios of 1950s California."
+    },
+    "style": {
+      "it": "Californiano",
+      "en": "Californian"
+    },
+    "rooms": [
+      {
+        "name": {
+          "it": "Il patio",
+          "en": "The Patio"
+        },
+        "w": 17,
+        "d": 14,
+        "h": 4.92,
+        "works": 9,
+        "thumb": "casa-sol-0-5634e90f.webp"
+      },
+      {
+        "name": {
+          "it": "Sotto le palme",
+          "en": "Under the Palms"
+        },
+        "w": 16.2,
+        "d": 16.5,
+        "h": 4.86,
+        "works": 9,
+        "thumb": "casa-sol-1-7e87dd36.webp"
+      },
+      {
+        "name": {
+          "it": "Mezzogiorno",
+          "en": "High Noon"
+        },
+        "w": 20,
+        "d": 18,
+        "h": 5,
+        "works": 10,
+        "thumb": "casa-sol-2-7a7d5f44.webp"
+      }
+    ],
+    "works": 28,
+    "area": 865,
+    "zip": "casa-sol-6be2e653f49d.zip",
+    "sha": "6be2e653f49d38d507efc6fbcaa4ef4a33f59fcc0bb6e96c0754412f82c16694",
+    "bytes": 2045264,
+    "palette": [
+      "#32675e",
+      "#e87939",
+      "#e2d9bf",
+      "#edbea2",
+      "#c3b49b"
+    ]
+  },
+  {
+    "slug": "sipario",
+    "number": 27,
+    "title": {
+      "it": "Sipario",
+      "en": "Curtain Call"
+    },
+    "description": {
+      "it": "Un proscenio a gradoni, quinte di velluto e file di luci a bulbo mettono in scena le opere in tre atti.",
+      "en": "Tiered stage wings, velvet drapes and rows of light bulbs present a show in three acts."
+    },
+    "style": {
+      "it": "Teatrale",
+      "en": "Theatre"
+    },
+    "rooms": [
+      {
+        "name": {
+          "it": "Ouverture",
+          "en": "Overture"
+        },
+        "w": 18,
+        "d": 12,
+        "h": 4.92,
+        "works": 9,
+        "thumb": "sipario-0-0c91a0f0.webp"
+      },
+      {
+        "name": {
+          "it": "Intermezzo",
+          "en": "Intermezzo"
+        },
+        "w": 17.2,
+        "d": 14.5,
+        "h": 4.86,
+        "works": 11,
+        "thumb": "sipario-1-cd6473e5.webp"
+      },
+      {
+        "name": {
+          "it": "Gran finale",
+          "en": "Finale"
+        },
+        "w": 21,
+        "d": 16,
+        "h": 5,
+        "works": 10,
+        "thumb": "sipario-2-68c02319.webp"
+      }
+    ],
+    "works": 30,
+    "area": 801,
+    "zip": "sipario-e2f9f5f22d18.zip",
+    "sha": "e2f9f5f22d180b1e06087762505f3caae0d997fcf7cd818b226205351176b422",
+    "bytes": 823429,
+    "palette": [
+      "#452032",
+      "#e2ae5d",
+      "#722839",
+      "#492136",
+      "#563833"
+    ]
+  },
+  {
+    "slug": "biblioteca-di-noce",
+    "number": 28,
+    "title": {
+      "it": "Biblioteca di noce",
+      "en": "Walnut Library"
+    },
+    "description": {
+      "it": "Scaffali a ponte e nicchie di lettura rivestite in noce si alternano alle pareti espositive. Il percorso si conclude nella sala delle mappe.",
+      "en": "Walnut bookcases and reading alcoves open up to a map room."
+    },
+    "style": {
+      "it": "Biblioteca",
+      "en": "Library"
+    },
+    "rooms": [
+      {
+        "name": {
+          "it": "Ex libris",
+          "en": "Ex Libris"
+        },
+        "w": 16,
+        "d": 11,
+        "h": 4.92,
+        "works": 7,
+        "thumb": "biblioteca-di-noce-0-64e5efee.webp"
+      },
+      {
+        "name": {
+          "it": "Gabinetto delle stampe",
+          "en": "Print Room"
+        },
+        "w": 15.2,
+        "d": 13.5,
+        "h": 4.86,
+        "works": 9,
+        "thumb": "biblioteca-di-noce-1-79a268fa.webp"
+      },
+      {
+        "name": {
+          "it": "Le mappe",
+          "en": "Map Room"
+        },
+        "w": 19,
+        "d": 15,
+        "h": 5,
+        "works": 10,
+        "thumb": "biblioteca-di-noce-2-f24def42.webp"
+      }
+    ],
+    "works": 26,
+    "area": 666,
+    "zip": "biblioteca-di-noce-3f164fc1a2df.zip",
+    "sha": "3f164fc1a2df1cb70b768b4ab6e6ee52922c90ffccdf6fbe3ef51905281487c1",
+    "bytes": 1101113,
+    "palette": [
+      "#482b20",
+      "#c29960",
+      "#adb1a1",
+      "#82978a",
+      "#795437"
+    ]
+  },
+  {
+    "slug": "giardino-di-sabbia",
+    "number": 29,
+    "title": {
+      "it": "Giardino di sabbia",
+      "en": "Sand Garden"
+    },
+    "description": {
+      "it": "Isole ovali di ghiaia, rocce e cerchi concentrici seguono il ritmo delle aperture basse. Fra le isole corre una passerella di grandi lastre.",
+      "en": "Oval islands of raked gravel and stone sit beside a walkway of broad slabs."
+    },
+    "style": {
+      "it": "Zen",
+      "en": "Zen"
+    },
+    "rooms": [
+      {
+        "name": {
+          "it": "Sassi",
+          "en": "Stones"
+        },
+        "w": 19,
+        "d": 14,
+        "h": 4.92,
+        "works": 9,
+        "thumb": "giardino-di-sabbia-0-7ddf7c3b.webp"
+      },
+      {
+        "name": {
+          "it": "Il pettine",
+          "en": "The Rake"
+        },
+        "w": 18.2,
+        "d": 16.5,
+        "h": 4.86,
+        "works": 11,
+        "thumb": "giardino-di-sabbia-1-4f804466.webp"
+      },
+      {
+        "name": {
+          "it": "Le maree",
+          "en": "Tides"
+        },
+        "w": 22,
+        "d": 18,
+        "h": 5,
+        "works": 10,
+        "thumb": "giardino-di-sabbia-2-248243b6.webp"
+      }
+    ],
+    "works": 30,
+    "area": 962,
+    "zip": "giardino-di-sabbia-de3249c4c74f.zip",
+    "sha": "de3249c4c74fcc386f6cfef5e6a5618f1bc02cd7ce836fc78d5e2215935ffb99",
+    "bytes": 426850,
+    "palette": [
+      "#423a32",
+      "#ae9360",
+      "#c9c3aa",
+      "#9f9e84",
+      "#b1a48e"
+    ]
+  },
+  {
+    "slug": "cetacea",
+    "number": 30,
+    "title": {
+      "it": "Cetacea",
+      "en": "Cetacea"
+    },
+    "description": {
+      "it": "Costole bianche in sequenza disegnano lo scheletro di una balena. La sala finale misura 24 × 20 metri, con due grandi pinne ai lati del percorso.",
+      "en": "White ribs evoke the skeleton of a whale. Two fins rise on either side of the final 24 by 20 metre hall."
+    },
+    "style": {
+      "it": "Organico",
+      "en": "Organic"
+    },
+    "rooms": [
+      {
+        "name": {
+          "it": "Riva",
+          "en": "Shore"
+        },
+        "w": 21,
+        "d": 16,
+        "h": 4.92,
+        "works": 9,
+        "thumb": "cetacea-0-474c1639.webp"
+      },
+      {
+        "name": {
+          "it": "Immensità",
+          "en": "Open Sea"
+        },
+        "w": 20.2,
+        "d": 18.5,
+        "h": 4.86,
+        "works": 11,
+        "thumb": "cetacea-1-e32d08c9.webp"
+      },
+      {
+        "name": {
+          "it": "La balena",
+          "en": "The Whale"
+        },
+        "w": 24,
+        "d": 20,
+        "h": 5,
+        "works": 13,
+        "thumb": "cetacea-2-1afc2c68.webp"
+      }
+    ],
+    "works": 33,
+    "area": 1190,
+    "zip": "cetacea-ad281372189e.zip",
+    "sha": "ad281372189e4a665afed6100c9af0ac565f6b896548cf2fd4d8469d812f7e4e",
+    "bytes": 700709,
+    "palette": [
+      "#134358",
+      "#e5eddf",
+      "#2b6278",
+      "#164259",
+      "#437687"
+    ]
+  }
+]

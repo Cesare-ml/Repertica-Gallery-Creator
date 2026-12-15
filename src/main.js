@@ -9,42 +9,17 @@ import {doorEnds,doorPoint,sceneForLayout} from './experience.mjs';
 import {installInteractions} from './interactions.js';
 import {createTrail} from './trail.js';
 import {installArtworkInspector} from './artwork-inspector.js';
+import {clampPitch,installViewControls,roomPlanes} from './view-controls.mjs';
 import './style.css';
+import './view-controls.css';
 import {$,query,slug,setSlug,lang,t,help,syncLocation,prepareUI,showIssue,describeRoom} from './preview.js';
 import {getResource,installPackages,templateSlug} from './packages.js';
 prepareUI();
 let packageBytes=null;
 const floors={'legno-chiaro':0xd9c7aa,'legno-scuro':0x795b44,pietra:0xbcbab1,cemento:0x9a9993};
-const keys=new Set();
-const directions=new Map();
-function releaseInput(){keys.clear();directions.clear();}
-function installMovementButtons(){
-  // A tap can begin and end between animation frames. Give it a short step
-  // in simulation time and keep walking while the pointer is held down.
-  for(const button of $('touch').querySelectorAll('button')){
-    const key=button.dataset.key;
-    button.addEventListener('pointerdown',event=>{
-      event.preventDefault();
-      button.setPointerCapture(event.pointerId);
-      directions.set(key,{pointer:event.pointerId,remaining:.12});
-    });
-    button.addEventListener('pointerup',event=>{
-      const step=directions.get(key);
-      if(step?.pointer===event.pointerId)step.pointer=null;
-    });
-    for(const type of ['pointercancel','lostpointercapture']){
-      button.addEventListener(type,event=>{
-        if(directions.get(key)?.pointer===event.pointerId)directions.delete(key);
-      });
-    }
-    // Keyboard and assistive activation of the visible direction buttons.
-    button.addEventListener('click',event=>{
-      if(event.detail===0)directions.set(key,{pointer:null,remaining:.12});
-    });
-  }
-}
+let controls;
+function releaseInput(){controls?.reset();}
 let space,preview,project,interactions,interactiveMeshes=[],renderer,scene,camera,room,roomIndex=0,colliders=[],yaw=0,pitch=0,mode='third',loading=false,visitor,floorMesh,path=[],arrival=null,artMeshes=[],portalMeshes=[],trail,inspector;
-const pointer={active:false,x:0,y:0,startX:0,startY:0};
 const ray=new T.Raycaster();
 const base='/galleries/'+slug+'/';
 const walk=new T.Vector3();
@@ -86,7 +61,11 @@ async function item(p,i){
     if(/\.glb$/i.test(p.asset)){checkGLB(b);obj=(await new GLTFLoader().parseAsync(b.buffer,'')).scene;}
     else obj=new T.Mesh(new STLLoader().parse(b.buffer),material(p.color??0xc9c5b7,p));
   } else obj=new T.Mesh(p.shape?primitive(p.shape):p.kind==='sculpture'?new T.TorusKnotGeometry(.5,.18,80,12):primitive('box'),material(p.color??0xbcb8ab,p));
-  obj.traverse(mesh=>{if(mesh.isMesh)mesh.castShadow=true;});
+  obj.traverse(mesh=>{
+    if(!mesh.isMesh)return;
+    const materials=Array.isArray(mesh.material)?mesh.material:[mesh.material];
+    mesh.castShadow=!materials.some(m=>m?.name?.startsWith('inside:'));
+  });
   const bounds=new T.Box3().setFromObject(obj),size=bounds.getSize(new T.Vector3()),center=bounds.getCenter(new T.Vector3());
   if(![size.x,size.y,size.z,center.x,center.y,center.z].every(Number.isFinite)||Math.min(size.x,size.y,size.z)<1e-8)throw Error('Degenerate model: '+p.id);
   const pivot=new T.Group(),scaled=new T.Group();scaled.add(obj);scaled.scale.set(p.widthM/size.x,p.heightM/size.y,p.depthM/size.z);
@@ -178,23 +157,40 @@ async function enter(i,fromBack=false,entry=null){
     $('stage').setAttribute('aria-busy','false');
   }
 }
+function expandView(expand){
+  releaseInput();
+  document.body.toggleAttribute('data-expanded',expand);
+  const button=$('expand-view');
+  button.title=expand?t('Show controls','Mostra comandi'):t('Expand view','Espandi visita');
+  button.setAttribute('aria-label',button.title);
+  button.setAttribute('aria-expanded',String(expand));
+}
 function setMode(next){
+  if(next!=='first'&&document.body.hasAttribute('data-expanded'))expandView(false);
   releaseInput();
   mode=next;
   document.body.dataset.view=mode;
   for(const button of $('modes').children)button.setAttribute('aria-pressed',String(button.dataset.mode===mode));
-  $('controls').textContent=help[mode];
+  $('controls').textContent=mode==='first'?t(
+    'Drag or use Shift + arrows to look. Walk with WASD, arrows or the stick. Tap the floor, artworks or doors.',
+    'Trascina o usa Maiusc + frecce per guardarti attorno. Cammina con WASD, frecce o joystick. Tocca il pavimento, le opere o le porte.'
+  ):help[mode];
   if(!packageBytes)syncLocation(roomIndex,mode,$('layout').value);
   if(!scene)return;visitor.root.visible=mode!=='first';
   scene.traverse(o=>{if(o.userData.wall||o.userData.cutaway)o.visible=mode==='first';});
   clearRoute();updateCamera();
 }
 function updateCamera(){
-  camera.near=mode==='first'?.05:1;
-  camera.far=mode==='first'?200:600;
   if(mode==='third'){const c=roomCamera(room.larghezzaM,room.profonditaM,room.altezzaM,camera.aspect);camera.fov=c.fov;camera.position.set(...c.position);camera.lookAt(...c.target);}
   else if(mode==='overview'){camera.fov=45;const size=Math.max(room.larghezzaM,room.profonditaM)*Math.max(1,1.35/camera.aspect);camera.position.set(size*.70,size*1.45,size*.70);camera.lookAt(0,0,0);}
-  else{camera.fov=65;camera.position.set(walk.x,1.65,walk.z);camera.rotation.order='YXZ';camera.rotation.set(pitch,yaw,0);}
+  else{camera.near=.05;camera.far=200;camera.fov=65;camera.position.set(walk.x,1.65,walk.z);camera.rotation.order='YXZ';camera.rotation.set(pitch,yaw,0);}
+  if(mode!=='first'){
+    const {x,y,z}=camera.position;
+    const distance=Math.hypot(x,y-(mode==='third'?room.altezzaM*.22:0),z);
+    const planes=roomPlanes(distance,room.larghezzaM,room.profonditaM,room.altezzaM);
+    camera.near=planes.near;
+    camera.far=planes.far;
+  }
   camera.updateProjectionMatrix();camera.updateMatrixWorld();
 }
 function clearRoute(){path=[];arrival=null;trail?.clear();$('stage').dataset.route='idle';}
@@ -226,29 +222,36 @@ function selectArt(p){
   }else{const gap=Math.max(p.widthM,p.depthM)/2+.85;targets=[[x+gap,z],[x-gap,z],[x,z+gap],[x,z-gap]];}
   const reached=targets.some(t=>moveTo(...t,()=>{visitor.root.rotation.y=Math.atan2(x-walk.x,z-walk.z);}));
   if(!reached){clearRoute();$('navigation-status').textContent=t('No clear route to this artwork','Percorso verso l’opera bloccato');}
+  highlightArt(p);
+}
+function highlightArt(p){
   $('selection').textContent=p.title;
   inspector.select(p,artMeshes.find(mesh=>mesh.userData.art===p)?.userData.artTexture?.image);
 }
 function clickScene(e){
-  if(mode!=='third'||loading||!scene)return;
+  if(mode==='overview'||loading||!scene)return;
   const rect=renderer.domElement.getBoundingClientRect();ray.setFromCamera(new T.Vector2((e.clientX-rect.left)/rect.width*2-1,1-(e.clientY-rect.top)/rect.height*2),camera);
   const visible=o=>{for(let p=o;p;p=p.parent)if(!p.visible)return false;return true;};
   const hits=ray.intersectObjects([floorMesh,...portalMeshes,...artMeshes,...interactiveMeshes],true).filter(h=>visible(h.object));const hit=hits[0];if(!hit)return;
   let o=hit.object;while(o&&!o.userData.art&&!o.userData.door&&!o.userData.interactive&&o.userData.dir===undefined&&o!==floorMesh)o=o.parent;
-  if(o?.userData.door){selectDoor(o.userData.door);return;}if(o?.userData.interactive){activateObject(o.userData.interactive);return;}if(o?.userData.art){selectArt(o.userData.art);return;}if(o?.userData.dir!==undefined){selectPortal(o.userData.dir);return;}
+  if(o?.userData.door){selectDoor(o.userData.door);return;}
+  if(o?.userData.interactive){activateObject(o.userData.interactive);return;}
+  if(o?.userData.art){
+    if(mode==='first'){
+      clearRoute();
+      highlightArt(o.userData.art);
+      $('observe').click();
+    }else selectArt(o.userData.art);
+    return;
+  }
+  if(o?.userData.dir!==undefined){selectPortal(o.userData.dir);return;}
   if(o===floorMesh){const z=hit.point.z;if(preview.version===1&&Math.abs(hit.point.x)<1.1&&Math.abs(z)>room.profonditaM/2-.6&&((z<0&&roomIndex<space.sale.length-1)||(z>0&&roomIndex>0)))selectPortal(Math.sign(z));else if(!moveTo(hit.point.x,z)){clearRoute();$('navigation-status').textContent=t('Destination is blocked','Destinazione bloccata');}}
 }
 function draw(){
   requestAnimationFrame(draw);const dt=Math.min(clock.getDelta(),.05);if(!scene||loading||document.getElementById('hanging')?.open)return;
   const oldX=walk.x,oldZ=walk.z;
   if(mode!=='overview'){
-    for(const [key,step] of directions){
-      if(step.pointer===null&&step.remaining<=0)directions.delete(key);
-      else step.remaining-=dt;
-    }
-    const pressed=key=>keys.has(key)||directions.has(key);
-    const f=(keys.has('KeyW')||pressed('ArrowUp')?1:0)-(keys.has('KeyS')||pressed('ArrowDown')?1:0);
-    const strafe=(keys.has('KeyD')||pressed('ArrowRight')?1:0)-(keys.has('KeyA')||pressed('ArrowLeft')?1:0);
+    const {forward:f,right:strafe}=controls.sample(dt);
     const w=room.larghezzaM,d=room.profonditaM;
     const clear=(x,z)=>clearSegment([walk.x,walk.z],[x,z],w,d,colliders);
     if(f||strafe){
@@ -313,7 +316,8 @@ async function openProject(data){
   });
   $('room-panel').hidden=false;
   const requestedRoom=packageBytes?data.room:Number(query.get('room'))-1;
-  mode=!packageBytes&&['overview','first'].includes(query.get('view'))?query.get('view'):'third';
+  const view=data.view??query.get('view');
+  mode=['overview','first'].includes(view)?view:'third';
   await enter(Number.isInteger(requestedRoom)&&space.sale[requestedRoom]?requestedRoom:0);
 }
 async function start(){
@@ -330,6 +334,7 @@ async function start(){
   renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.outputColorSpace=T.SRGBColorSpace;renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.04;renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFShadowMap;
   $('stage').append(renderer.domElement);camera=new T.PerspectiveCamera(22.1,1,.1,250);
   const resize=()=>{
+    releaseInput();
     const w=$('stage').clientWidth,h=$('stage').clientHeight;
     if(!w||!h)return;
     renderer.setSize(w,h,false);
@@ -343,13 +348,25 @@ async function start(){
   canvas.setAttribute('aria-label',t('3D preview','Anteprima 3D'));
   canvas.setAttribute('aria-describedby','controls');
   canvas.addEventListener('webglcontextlost',()=>showIssue(Error(t('3D connection lost. Reload the preview.','Connessione 3D interrotta. Ricarica l’anteprima.'))));
-  canvas.addEventListener('pointerdown',e=>{pointer.active=true;pointer.x=pointer.startX=e.clientX;pointer.y=pointer.startY=e.clientY;canvas.setPointerCapture(e.pointerId);});
-  canvas.addEventListener('pointermove',e=>{if(!pointer.active||mode!=='first')return;yaw-=(e.clientX-pointer.x)*.004;pitch=T.MathUtils.clamp(pitch-(e.clientY-pointer.y)*.004,-1.3,1.3);pointer.x=e.clientX;pointer.y=e.clientY;});
-  canvas.addEventListener('pointerup',e=>{if(pointer.active&&Math.hypot(e.clientX-pointer.startX,e.clientY-pointer.startY)<6)clickScene(e);pointer.active=false;});
-  for(const event of ['pointercancel','lostpointercapture'])canvas.addEventListener(event,()=>pointer.active=false);
-  addEventListener('keydown',e=>{if(document.querySelector('dialog[open]')||['INPUT','TEXTAREA','SELECT'].includes(e.target?.tagName))return;if(['KeyW','KeyA','KeyS','KeyD','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.code)){keys.add(e.code);e.preventDefault();}});
-  addEventListener('keyup',e=>keys.delete(e.code));addEventListener('blur',releaseInput);
-  installMovementButtons();
+  const look=(dx,dy,level=false)=>{
+    yaw+=dx;
+    pitch=level?0:clampPitch(pitch+dy);
+  };
+  controls=installViewControls({canvas,first:()=>mode==='first',ready:()=>scene&&!loading,look,tap:clickScene,t});
+  const toggle=document.createElement('button');
+  toggle.id='expand-view';
+  toggle.type='button';
+  toggle.setAttribute('aria-controls','viewport');
+  toggle.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/><path d="M4 10h6V4m4 0v6h6m0 4h-6v6m-4 0v-6H4"/></svg>';
+  $('viewport').append(toggle);
+  expandView(false);
+  toggle.onclick=()=>expandView(!document.body.hasAttribute('data-expanded'));
+  addEventListener('keydown',e=>{
+    if(e.key==='Escape'&&document.body.hasAttribute('data-expanded')&&!document.querySelector('dialog[open]')){
+      expandView(false);
+      toggle.focus({preventScroll:true});
+    }
+  });
   for(const button of $('modes').children)button.addEventListener('click',()=>{if(scene&&!loading)setMode(button.dataset.mode);});
   $('capture').addEventListener('click',()=>{if(!scene||loading)return;renderer.render(scene,camera);renderer.domElement.toBlob(blob=>{if(!blob)return;const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=slug+'-room-'+(roomIndex+1)+'.png';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);},'image/png');});
   draw();

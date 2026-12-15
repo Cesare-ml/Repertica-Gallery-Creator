@@ -9,10 +9,13 @@ export async function reviseRoom(data, index, lang, {name, width, depth, wall, f
   const space = structuredClone(data.space);
   const preview = structuredClone(data.preview);
   const room = space.sale[index];
+  const floorChanged=room.pavimento!==floor,lightChanged=room.luce!==light;
   room.nome[lang] = name;
   Object.assign(room, {larghezzaM:width, profonditaM:depth, pareti:wall, pavimento:floor, luce:light});
   const profile = preview.roomProfiles?.find(p => p.room === index);
   if (profile?.wallColor) profile.wallColor = wall;
+  if(profile && floorChanged)delete profile.floorColor;
+  if(profile && lightChanged)delete profile.lightColor;
   const issues = validate(space,preview);
   if (issues.length) throw Error(issues.join('\n'));
   const {['manifest.json']: ignored, ...files} = data.files;

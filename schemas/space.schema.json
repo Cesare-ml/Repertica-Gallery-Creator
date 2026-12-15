@@ -44,12 +44,12 @@
           "larghezzaM": {
             "type": "number",
             "minimum": 6,
-            "maximum": 14
+            "maximum": 24
           },
           "profonditaM": {
             "type": "number",
             "minimum": 5,
-            "maximum": 12
+            "maximum": 20
           },
           "altezzaM": {
             "type": "number",

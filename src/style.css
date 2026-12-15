@@ -168,3 +168,27 @@ input{display:block;margin:6px 0;min-width:0;width:100%}
   #modes button{padding:6px}
   footer{padding:4px}
 }
+/* Keep the room name, artwork actions and the exit visible on touch devices.
+   The expanded view works even in browsers without the Fullscreen API. */
+#expand-view{
+  position:absolute;top:max(10px,env(safe-area-inset-top));right:max(12px,env(safe-area-inset-right));
+  width:44px;height:44px;display:grid;place-items:center;padding:0;
+  background:#142c26de;color:#fff9ed;border:1px solid #fff9ed99;border-radius:50%
+}
+body:not([data-view=first]) #expand-view,
+#expand-view[aria-expanded=true] path:first-child,
+#expand-view[aria-expanded=false] path:last-child{display:none}
+body[data-expanded] :is(header,#panel,main footer,#capture,#status){display:none}
+body[data-expanded] main{
+  position:fixed;inset:0;grid-area:auto;grid-template-columns:minmax(0,1fr);
+  grid-template-rows:minmax(0,1fr) auto;background:var(--paper)
+}
+body[data-expanded] .room-header{
+  position:absolute;z-index:1;pointer-events:none;left:max(12px,env(safe-area-inset-left));
+  top:max(10px,env(safe-area-inset-top));padding:0;max-width:calc(100% - 88px)
+}
+body[data-expanded] h1{
+  color:#fff9ed;background:#142c26de;padding:11px 16px;border-radius:24px;
+  font:19px/22px Georgia,serif;overflow:hidden;white-space:nowrap;text-overflow:ellipsis
+}
+body[data-expanded] #thumbstick{bottom:max(24px,env(safe-area-inset-bottom));left:max(24px,env(safe-area-inset-left))}
