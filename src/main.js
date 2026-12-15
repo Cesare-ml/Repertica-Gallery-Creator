@@ -9,6 +9,8 @@ import {doorEnds,doorPoint,sceneForLayout} from './experience.mjs';
 import {installInteractions} from './interactions.js';
 import {createTrail} from './trail.js';
 import {installArtworkInspector} from './artwork-inspector.js';
+import {createAvatar} from './avatar-kit.mjs';
+import {mountAvatarButton} from './avatar-studio.js';
 import {clampPitch,installViewControls,roomPlanes} from './view-controls.mjs';
 import './style.css';
 import './view-controls.css';
@@ -74,7 +76,53 @@ async function item(p,i){
   if(p.kind==='sculpture'){pivot.userData.art=p;artMeshes.push(pivot);}
   if(p.solid!==false&&(p.yM??0)<1.9){const a=pivot.rotation.y;obstacle(p.xM,p.zM,Math.abs(Math.cos(a))*p.widthM+Math.abs(Math.sin(a))*p.depthM,Math.abs(Math.sin(a))*p.widthM+Math.abs(Math.cos(a))*p.depthM);}
 }
-function dispose(){visitor?.dispose?.();visitor=null;if(!scene)return;scene.traverse(o=>{o.geometry?.dispose();for(const m of Array.isArray(o.material)?o.material:[o.material]){if(!m)continue;for(const x of Object.values(m))if(x?.isTexture)x.dispose();m.dispose();}});}
+let avatarCode='';
+const createActor=()=>avatarCode?createAvatar(avatarCode):createVisitor();
+
+function disposeTree(group){
+  const resources=new Set();
+  group.traverse(object=>{
+    if(object.geometry)resources.add(object.geometry);
+    for(const material of Array.isArray(object.material)?object.material:[object.material]){
+      if(!material)continue;
+      resources.add(material);
+      for(const value of Object.values(material))if(value?.isTexture)resources.add(value);
+    }
+  });
+  for(const resource of resources)resource.dispose();
+}
+
+function removeVisitor(){
+  if(!visitor)return;
+  const {root}=visitor;
+  const custom=root.userData.visual==='avatar';
+  root.removeFromParent();
+  visitor.dispose?.();
+  // Custom avatars own their meshes. The default visitor leaves its fallback
+  // geometry attached even after any asynchronously loaded visual is released.
+  if(!custom)disposeTree(root);
+  visitor=null;
+}
+
+function changeAvatar(code){
+  if(code===avatarCode)return;
+  avatarCode=code;
+  // A room still loading will create its visitor from the latest selection.
+  if(loading||!visitor)return;
+  const next=createActor();
+  next.root.position.copy(visitor.root.position);
+  next.root.quaternion.copy(visitor.root.quaternion);
+  next.root.visible=visitor.root.visible;
+  if(sitting)next.setSeated(true,sitting.interaction.seatHeightM);
+  removeVisitor();
+  visitor=next;
+  scene.add(visitor.root);
+}
+
+function dispose(){
+  removeVisitor();
+  if(scene)disposeTree(scene);
+}
 async function enter(i,fromBack=false,entry=null){
   if(loading)return;
   loading=true;
@@ -139,7 +187,7 @@ async function enter(i,fromBack=false,entry=null){
     for(let z=-d/2+.5;z<d/2-.35;z+=.5)for(let x=-w/2+.5;x<w/2-.35;x+=.5)candidates.push([x,z]);
     const spawn=candidates.find(([x,z])=>freeSpawn(x,z));
     if(!spawn)throw Error(t('No free space to enter this room','Nessuno spazio libero per entrare nella sala'));
-    walk.set(spawn[0],0,spawn[1]);yaw=entry?({back:Math.PI,left:-Math.PI/2,right:Math.PI/2,front:0})[entry.wall]:fromBack?Math.PI:0;pitch=0;visitor=createVisitor();visitor.root.position.copy(walk);visitor.root.rotation.y=yaw+Math.PI;scene.add(visitor.root);setMode(mode);
+    walk.set(spawn[0],0,spawn[1]);yaw=entry?({back:Math.PI,left:-Math.PI/2,right:Math.PI/2,front:0})[entry.wall]:fromBack?Math.PI:0;pitch=0;visitor=createActor();visitor.root.position.copy(walk);visitor.root.rotation.y=yaw+Math.PI;scene.add(visitor.root);setMode(mode);
     $('selection').textContent='';
     inspector.setWorks(artMeshes.map(mesh=>mesh.userData.art));
     interactions.setDoors(doorEnds(preview,i),selectDoor,space);
@@ -248,7 +296,7 @@ function clickScene(e){
   if(o===floorMesh){const z=hit.point.z;if(preview.version===1&&Math.abs(hit.point.x)<1.1&&Math.abs(z)>room.profonditaM/2-.6&&((z<0&&roomIndex<space.sale.length-1)||(z>0&&roomIndex>0)))selectPortal(Math.sign(z));else if(!moveTo(hit.point.x,z)){clearRoute();$('navigation-status').textContent=t('Destination is blocked','Destinazione bloccata');}}
 }
 function draw(){
-  requestAnimationFrame(draw);const dt=Math.min(clock.getDelta(),.05);if(!scene||loading||document.getElementById('hanging')?.open)return;
+  requestAnimationFrame(draw);const dt=Math.min(clock.getDelta(),.05);if(!scene||loading||$('rp-wardrobe')?.open||document.getElementById('hanging')?.open)return;
   const oldX=walk.x,oldZ=walk.z;
   if(mode!=='overview'){
     const {forward:f,right:strafe}=controls.sample(dt);
@@ -333,6 +381,13 @@ async function start(){
   catch{throw Error(t('3D is unavailable. Try a browser with WebGL 2 and hardware acceleration enabled.','Grafica 3D non disponibile. Prova un browser con WebGL 2 e accelerazione hardware attivi.'));}
   renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.outputColorSpace=T.SRGBColorSpace;renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.04;renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFShadowMap;
   $('stage').append(renderer.domElement);camera=new T.PerspectiveCamera(22.1,1,.1,250);
+  const wardrobe=mountAvatarButton({host:document.querySelector('header'),lang,onChange:changeAvatar});
+  if(query.get('avatar')==='1'&&query.get('models')!=='1'){
+    const url=new URL(location.href);
+    url.searchParams.delete('avatar');
+    if(url.protocol!=='file:')history.replaceState(null,'',url);
+    wardrobe.button.click();
+  }
   const resize=()=>{
     releaseInput();
     const w=$('stage').clientWidth,h=$('stage').clientHeight;

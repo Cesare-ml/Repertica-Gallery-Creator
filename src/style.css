@@ -192,3 +192,21 @@ body[data-expanded] h1{
   font:19px/22px Georgia,serif;overflow:hidden;white-space:nowrap;text-overflow:ellipsis
 }
 body[data-expanded] #thumbstick{bottom:max(24px,env(safe-area-inset-bottom));left:max(24px,env(safe-area-inset-left))}
+
+header .rp-avatar-button{flex:none}
+@media(max-width:760px){
+  header .rp-avatar-button{
+    width:40px;height:40px;min-width:40px;min-height:40px;
+    padding:0;justify-content:center;align-items:center
+  }
+  header .rp-avatar-button span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(100%)}
+}
+@media(max-width:370px){
+  header .product{display:none}
+}
+@media(max-height:550px) and (min-width:480px) and (max-width:760px) and (orientation:landscape){
+  header{gap:4px;padding-inline:7px}
+  header .logo{display:none}
+  header .brand{font-size:17px}
+  #language[hidden]+.rp-avatar-button{margin-left:auto}
+}

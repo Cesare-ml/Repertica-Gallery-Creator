@@ -22,6 +22,18 @@ Scarica il **file HTML** dalla [pagina della release](https://github.com/Cesare-
 
 Nelle sale interne v2 create o aperte da ZIP scegli la sala e l’allestimento, poi **Disponi quadri**. Dal modello vuoto puoi creare un allestimento con un nome. Scegli una parete e aggiungi un’immagine con attribuzione e autorizzazione. Trascinala sulla griglia da 50 cm oppure indica le misure e la posizione del centro in centimetri. Le frecce spostano il quadro di 1 cm, con Maiusc di 10 cm. Il bordo rosso segnala conflitti con pareti, porte o altri quadri. Puoi annullare una modifica, sostituire o rimuovere immagini di prova. Premi **Applica in 3D**, verifica la visibilità delle opere e gli ingombri degli arredi, poi **Salva ZIP**.
 
+## Avatars · Personaggi
+
+[Open the wardrobe](https://gallery.repertica.com/creator/?lang=en&avatar=1) or choose **Avatar** during a visit. Choose one of 30 original characters, rotate the 3D preview, try walking and customise the outfit, accent, skin tone, hair colour and face details. **Save and use** applies the look. The heart keeps a variation in **Favourites**. You can save up to 12 variations and return to the default visitor at any time.
+
+[Apri il guardaroba](https://gallery.repertica.com/creator/?lang=it&avatar=1) o scegli **Avatar** durante la visita. Puoi ruotare il personaggio, provare la camminata e personalizzare abito, dettagli, carnagione, colore dei capelli e viso. **Salva e usa** applica la scelta. Tocca il cuore per conservare fino a 12 varianti. **Predefinito** ripristina il visitatore originale.
+
+La scelta resta nel browser. Nella sala dal vivo gli altri vedono il personaggio in uso. Il codice dell’aspetto non contiene nome, account o preferiti. Se il browser impedisce il salvataggio, la scelta dura solo per la sessione. Per passare da un dispositivo all’altro o dalla copia offline alla versione web, apri **Preferiti → Esporta**. Sull’altro dispositivo usa **Importa**, scegli il file JSON, premi **Aggiungi e mostra** e poi **Salva e usa**. I progetti ZIP delle mostre rimangono separati.
+
+Storage is local to this browser and origin. With storage blocked, changes last only for this session. Others in the live room see the active look. Its code contains no names, account data or favourites. Transfer the preview and favourites between devices or from the offline file via **Favourites → Export**, then **Import → Add and preview → Save and use**. Exhibition ZIPs do not include the wardrobe.
+
+Run `npm run avatars` to build and validate the 30 original characters as animated GLBs with matching importable JSON presets and portraits. The [downloadable collection](https://github.com/Cesare-ml/Repertica-Gallery-Creator/releases/tag/v0.7.0) includes a bilingual guide.
+
 ## Gallery templates · Modelli di galleria
 
 [Choose one of 30 galleries](https://gallery.repertica.com/creator/?lang=en&models=1) or [explore the illustrated catalogue](https://gallery.repertica.com/en/spaces/#atlante). Search by name, style or floor area. Each model opens with three connected rooms. Choose **Empty** for blank walls or **Furnished** to replace the sample images in place. Rooms with fixed architecture keep their dimensions. The largest room is 24 × 20 × 5 metres. The hosted editor fetches individual ZIPs on demand. The downloadable HTML includes all the models.
