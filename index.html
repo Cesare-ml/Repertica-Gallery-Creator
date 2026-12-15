@@ -1,3 +1,128 @@
 <!doctype html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="referrer" content="no-referrer"><title>Repertica Gallery Creator</title></head>
-<body><main id="stage"></main><aside id="panel"><div class="brand">REPERTICA / CREATOR</div><h1 id="name">Local design preview</h1><p class="muted">Preview only · not published</p><form id="open"><label for="slug">Gallery slug</label><div class="formrow"><input id="slug" value="heart-demo" required pattern="[a-z0-9][a-z0-9\-]{0,62}"><button>Open</button></div></form><label id="layout-control" hidden>Exhibition layout <select id="layout"></select></label><nav id="rooms" aria-label="Rooms"></nav><button id="mode" type="button">First person</button> <button id="capture" type="button">Screenshot</button><p id="controls">WASD / arrows to walk · drag to look · walk through the opening or choose a room.</p><div id="touch"><button data-key="ArrowLeft">←</button><button data-key="ArrowUp">↑</button><button data-key="ArrowDown">↓</button><button data-key="ArrowRight">→</button></div><p id="status" role="status"></p><p id="selection" aria-live="polite"></p><button id="observe" type="button" hidden>Observe artwork</button><details id="artworks"><summary>Artworks in this room</summary><div id="art-list"></div></details><button id="stand" hidden>Stand up</button><details id="interactions" hidden><summary>Interactive objects</summary><div id="object-list"></div></details><div id="door-list"></div><p id="navigation-status" role="status"></p><p id="details" aria-live="polite"></p></aside><dialog id="art-dialog" aria-labelledby="art-dialog-title"><form method="dialog"><button type="submit" aria-label="Close artwork">Close</button></form><h2 id="art-dialog-title"></h2><img id="art-dialog-image" alt="" hidden><p id="art-dialog-meta"></p><a id="art-commerce" hidden target="_blank" rel="noopener noreferrer"></a></dialog><dialog id="book-dialog"><form method="dialog"><button>Close book</button></form><h2 id="book-title"></h2><p id="book-text"></p><form id="signature-form" hidden><label><span id="signature-label">Sign this book (this browser only)</span><input id="signature" maxlength="120" required></label><label id="consent-label" hidden><input type="checkbox" id="signature-consent"> I agree that my chosen name or message may be publicly displayed after moderation. Do not include personal contact information.</label><button>Sign</button><p id="signature-status" role="status"></p></form><div id="signatures"></div></dialog><script type="module" src="/src/main.js"></script></body></html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>Repertica Gallery Creator</title>
+</head>
+<body>
+  <header>
+    <svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><path d="M2 28V8l14-5 14 5v20l-8-3V12l-6-2-6 2v13zM16 3v7"/></svg>
+    <span class="brand">Repertica</span><span class="product">Gallery Creator</span>
+    <span class="local" data-t="local"></span>
+    <a id="language" hreflang="it"></a>
+  </header>
+  <div id="studio">
+    <aside id="panel" aria-label="Project">
+      <button id="browse" type="button" aria-haspopup="dialog">
+        <span class="label" data-t="change"></span>
+        <span id="project-name">…</span>
+        <span id="project-id"></span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+      </button>
+      <div id="package-tools"></div>
+      <label id="layout-control" hidden>
+        <span class="label" data-t="layout"></span>
+        <select id="layout"></select>
+      </label>
+      <section id="room-panel" hidden>
+        <h2 class="label" data-t="rooms"></h2>
+        <nav id="rooms"></nav>
+      </section>
+      <details id="artworks" hidden>
+        <summary><span data-t="works"></span><span id="count"></span></summary>
+        <div id="art-list"></div>
+      </details>
+      <details id="interactions" hidden>
+        <summary data-t="objects"></summary>
+        <div id="object-list"></div>
+      </details>
+      <div id="door-list"></div>
+      <details id="credits" hidden>
+        <summary data-t="credits"></summary>
+        <ul id="details"></ul>
+      </details>
+      <p id="empty" hidden data-t="noWorks"></p>
+    </aside>
+    <main>
+      <div class="room-header">
+        <div>
+          <h1 id="name">…</h1>
+          <p id="status" role="status" data-t="loading"></p>
+        </div>
+        <button id="capture" type="button" disabled>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h4l2-3h6l2 3h4v14H3Z"/><circle cx="12" cy="12.5" r="4"/></svg>
+          <span data-t="capture"></span>
+        </button>
+      </div>
+      <div id="viewport">
+        <div id="stage"></div>
+        <section id="problem" hidden role="alert">
+          <h2 data-t="cannot"></h2>
+          <p id="reason"></p>
+          <button id="retry" data-t="retry"></button>
+          <button id="recover" data-t="browse"></button>
+        </section>
+        <p id="progress" role="status" data-t="loading"></p>
+      </div>
+      <div id="feedback">
+        <p id="warnings" role="alert"></p>
+        <p id="navigation-status" role="status"></p>
+        <div class="actions">
+          <p id="selection" aria-live="polite"></p>
+          <button id="observe" type="button" hidden data-t="observe"></button>
+          <button id="stand" hidden data-t="stand"></button>
+        </div>
+      </div>
+      <footer hidden>
+        <div class="toolbar">
+          <div id="modes" role="group">
+            <button type="button" data-mode="third" data-t="third"></button>
+            <button type="button" data-mode="first" data-t="first"></button>
+            <button type="button" data-mode="overview" data-t="overview"></button>
+          </div>
+          <div id="touch">
+            <button data-key="ArrowLeft">←</button><button data-key="ArrowUp">↑</button>
+            <button data-key="ArrowDown">↓</button><button data-key="ArrowRight">→</button>
+          </div>
+        </div>
+        <p id="controls"></p>
+      </footer>
+    </main>
+  </div>
+  <dialog id="projects" aria-labelledby="projects-title">
+    <form method="dialog"><button data-t="close"></button></form>
+    <h2 id="projects-title" data-t="browse"></h2>
+    <p data-t="private"></p>
+    <div id="project-list"></div>
+    <form id="open">
+      <label for="slug" data-t="slug"></label>
+      <div class="formrow">
+        <input id="slug" maxlength="63" required pattern="[a-z0-9]+(-[a-z0-9]+)*" autocomplete="off" spellcheck="false">
+        <button data-t="open"></button>
+      </div>
+    </form>
+  </dialog>
+  <dialog id="art-dialog" aria-labelledby="art-dialog-title">
+    <form method="dialog"><button type="submit" data-t="closeArt"></button></form>
+    <h2 id="art-dialog-title"></h2>
+    <img id="art-dialog-image" alt="" hidden>
+    <p id="art-dialog-meta"></p>
+    <a id="art-commerce" hidden target="_blank" rel="noopener noreferrer"></a>
+  </dialog>
+  <dialog id="book-dialog" aria-labelledby="book-title">
+    <form method="dialog"><button data-t="closeBook"></button></form>
+    <h2 id="book-title"></h2>
+    <p id="book-text"></p>
+    <form id="signature-form" hidden>
+      <label><span id="signature-label"></span><input id="signature" maxlength="120" required></label>
+      <label id="consent-label" hidden><input type="checkbox" id="signature-consent"> I agree that my chosen name or message may be publicly displayed after moderation. Do not include personal contact information.</label>
+      <button data-t="sign"></button>
+      <p id="signature-status" role="status"></p>
+    </form>
+    <div id="signatures"></div>
+  </dialog>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

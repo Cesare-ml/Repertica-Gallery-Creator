@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: MIT
 import {commerceHref} from './experience.mjs';
-export function installArtworkInspector({onSelect,onOpen}){
+export function installArtworkInspector({onSelect,onOpen,lang="en"}){
+  const t=(en,it)=>lang==='it'?it:en;
   const $=id=>document.getElementById(id);
   const list=$('art-list'),observe=$('observe'),dialog=$('art-dialog'),image=$('art-dialog-image');
   let selected=null,source=null;
@@ -24,7 +25,7 @@ export function installArtworkInspector({onSelect,onOpen}){
     if(!selected||dialog.open)return;
     $('art-dialog-title').textContent=selected.title;
     const size=[selected.widthM,selected.heightM,...(selected.kind==='sculpture'?[selected.depthM]:[])].map(m=>Number((m*100).toFixed(2))).join(' × ');
-    $('art-dialog-meta').textContent=size+' cm'+(selected.sample?' · Sample artwork':'');
+    $('art-dialog-meta').textContent=size+' cm'+(selected.sample?t(' · Sample artwork',' · Opera di prova'):'');
     image.hidden=true;image.removeAttribute('src');
     if(source){
       try{
@@ -37,7 +38,7 @@ export function installArtworkInspector({onSelect,onOpen}){
         }
       }catch{image.hidden=true;}
     }
-    const link=$('art-commerce'),href=!selected.sample&&commerceHref(selected.commerce);link.hidden=!href;link.removeAttribute('href');if(href){link.href=href;link.textContent=selected.commerce.kind==='auction'?'View auction':selected.commerce.kind==='purchase'?'Purchase page':'Email artist';}
+    const link=$('art-commerce'),href=!selected.sample&&commerceHref(selected.commerce);link.hidden=!href;link.removeAttribute('href');if(href){link.href=href;link.textContent=selected.commerce.kind==='auction'?t('View auction','Vedi asta'):selected.commerce.kind==='purchase'?t('Purchase page','Pagina di acquisto'):t('Email artist','Scrivi all’artista');}
     onOpen?.();dialog.showModal();
   });
   dialog.addEventListener('close',()=>{image.removeAttribute('src');image.hidden=true;});

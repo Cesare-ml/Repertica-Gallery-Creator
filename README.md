@@ -4,14 +4,24 @@ An AI-first, local-first toolkit for designing virtual exhibition spaces for Rep
 
 The public Creator is independent from the private Gallery implementation. No Repertica account, server credentials, or AI API key is required by the toolkit. Your chosen AI assistant may require its own subscription.
 
-## Quick start
+## Open Creator on your computer
+
+Download the **HTML file** from the [latest release](https://github.com/Cesare-ml/Repertica-Gallery-Creator/releases/latest) and open it in a WebGL 2 browser. It works offline. Choose **New room** to set dimensions, wall colour, flooring and lighting. Optionally add up to three authorised images with credit and permission details. The first layout uses a shared width and preserves image proportions. The empty model remains available.
+
+Use **Save ZIP** to keep your work. **Open ZIP** checks file integrity locally and asks you to preview the project. Open only projects you trust. **Edit current room** changes a copy, keeping the other rooms, assets and layouts. Room names are edited in the active language. Use the source toolkit below for more complex architecture or editing artwork positions. ZIPs contain original images, including metadata. Review them before sharing.
+
+### In italiano
+
+Scarica il **file HTML** dalla [pagina della release](https://github.com/Cesare-ml/Repertica-Gallery-Creator/releases/latest) e aprilo nel browser. Scegli **Nuova sala**, imposta le misure e prova fino a tre immagini autorizzate. Con **Salva ZIP** conservi il progetto sul dispositivo. Per riprenderlo, scegli **Apri ZIP** e poi **Modifica sala**. Le immagini inserite sono opere di prova. Il file ZIP include gli originali con i metadati. Controllali prima di condividerlo.
+
+## Develop and author projects
 
 Requires Git and Node.js 22.12+ (or a newer supported LTS).
 
 ```sh
 git clone https://github.com/Cesare-ml/Repertica-Gallery-Creator.git
 cd Repertica-Gallery-Creator
-npm install
+npm ci
 npm run dev
 ```
 
@@ -22,10 +32,12 @@ Ask your agent to read AGENTS.md, create a gallery with `npm run new -- my-galle
 ```sh
 npm run validate -- heart-demo
 npm test
-npm run build
+npm run portable
 npm run export -- heart-demo
 npm run review -- exports/heart-demo.zip
 ```
+
+The portable build produces a self-contained HTML file in `exports/` with the two bundled examples. The regular Vite output in `dist/` also includes your local projects. Keep that folder private. Run `npm run portable` before the browser tests.
 
 The export is a review ZIP in exports/. space.json is a candidate for the existing native Gallery room format. The maintainer can also explicitly approve fixed architecture, props and room profiles for the separate Creator renderer; trial artworks and sculptures are never automatically published. A room package never deploys anything. See docs/FORMAT.md and docs/CONTRIBUTING.md.
 

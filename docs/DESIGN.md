@@ -14,3 +14,13 @@ The browser is the preview, not a mandatory editor. The AI edits the gallery dat
 The default third-person cutaway uses a temporary luminous route and a destination ring, computed from the actual collision-safe path. All paintings and sculptures in the room remain selectable through the artwork list even when their wall is cut away. The observation dialog shows the decoded painting image without cropping and the declared dimensions; sculpture entries show dimensions, not a separate 3D inspection view. This is a local review interface, not a new package feature. Production may use a separately licensed canonical avatar while the public toolkit uses its original procedural visitor.
 
 New projects can use the experience v2 profile; see [EXPERIENCE-V2.md](EXPERIENCE-V2.md) for connected indoor/outdoor scenes, separate layouts and interactions.
+
+## Reviewing a project in the browser
+
+Use **Choose project** to list local galleries by name, folder and room count. The development server refreshes this list when you open it. A built preview contains the projects present when it was built. A standalone HTML release includes only its bundled examples. To diagnose a missing entry during development, enter the folder name manually and review the reported errors.
+
+- Use the language switch to choose English or Italian. Room names use the translations in the project. Exhibition titles, artwork titles and book contents appear as written by the author.
+- Select a room to jump there. To follow the route on foot, click a door in third person or walk through it with WASD or the arrow keys. Select **First person** and drag to turn. On touch screens use the on-screen arrows in first person. **Overview** pauses walking.
+- In version 2 projects, compare the empty template with each named layout. The artwork list counts the works that loaded in the current room. Review any loading warnings and the credits for supplied files.
+- During local development, links preserve the project, room (starting at 1), view, language and layout. For example, open `/?gallery=experience-demo&layout=first-exhibition&room=2&view=third&lang=it` to review the garden. The recipient needs the same local files.
+- A new room or an opened ZIP stays in memory. Choose the interface language before opening it. Save the ZIP before refreshing, switching projects or closing the page.

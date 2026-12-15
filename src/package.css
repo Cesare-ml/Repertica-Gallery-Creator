@@ -1,0 +1,12 @@
+#package-tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-top:8px}
+#package-tools button{font-size:13px;padding:7px 3px;color:var(--gold)}
+#edit-room,#save-zip{grid-column:1/-1}
+#room-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;clear:both;padding-top:16px}
+#room-form .wide{grid-column:1/-1}
+#room-form label{display:grid;gap:4px;min-width:0;font-size:13px}
+#room-form input,#room-form select{min-width:0;width:100%;background:#fffdf8}
+#room-form input[type=color]{padding:4px}
+#rights label+label{margin-top:8px}
+#package-dialog .primary{color:white;background:var(--ink);padding:11px 16px}
+#package-info,#package-error{white-space:pre-line;overflow-wrap:anywhere}
+#package-error{color:#943b23}

@@ -1,8 +1,26 @@
 // SPDX-License-Identifier: MIT
 export const VISITOR=Object.freeze({height:1.75,radius:.26,speed:2.55,cell:.24});
+export function crossesDoor(end, w, d, x, z, dx, dz) {
+  const horizontal = end.wall === 'back' || end.wall === 'front';
+  const sign = end.wall === 'back' || end.wall === 'left' ? -1 : 1;
+  const beyond = sign * (horizontal ? z + dz : x + dx) > (horizontal ? d : w) / 2 - .30;
+  const within = Math.abs((horizontal ? x : z) - end.offsetM) <= end.widthM / 2 - VISITOR.radius;
+  return sign * (horizontal ? dz : dx) > 0 && beyond && within;
+}
 export function roomCamera(w,d,h,aspect=16/9){
-  const scale=Math.max(w/12,d/9,h/4.18)*Math.max(1,1.55/aspect);
-  return {position:[13.4*scale,13.75*scale,17.75*scale],target:[0,Math.min(1.75,h*.42),-d*.055],fov:22.1};
+  // Fit every corner (including the near floor edge) to the cutaway view.
+  // Project along the familiar elevated direction, allowing a margin for the walls.
+  const length=Math.hypot(13.4,12,17.75),nx=13.4/length,ny=12/length,nz=17.75/length;
+  const horizontal=Math.hypot(nx,nz),fov=22.1,vertical=Math.tan(fov*Math.PI/360)*.943;
+  const target=[0,h*.22,0];
+  let distance=0;
+  for(const x of [-w/2,w/2])for(const z of [-d/2,d/2])for(const y of [-target[1],h-target[1]]){
+    const across=(nz*x-nx*z)/horizontal;
+    const up=horizontal*y-ny*(nx*x+nz*z)/horizontal;
+    const depth=nx*x+ny*y+nz*z;
+    distance=Math.max(distance,depth+Math.max(Math.abs(across)/aspect,Math.abs(up))/vertical);
+  }
+  return {position:[distance*nx,target[1]+distance*ny,distance*nz],target,fov};
 }
 export function walkable(x,z,w,d,obstacles,r=VISITOR.radius){
   return Number.isFinite(x)&&Number.isFinite(z)&&Math.abs(x)<=w/2-r&&Math.abs(z)<=d/2-r&&!obstacles.some(o=>Math.abs(x-o.x)<=o.w/2+r&&Math.abs(z-o.z)<=o.d/2+r);

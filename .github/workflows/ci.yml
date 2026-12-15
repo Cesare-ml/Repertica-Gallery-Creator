@@ -12,7 +12,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: npm install --no-audit --no-fund
+      - run: npm ci --no-audit --no-fund
       - run: npm test
       - run: npm run validate -- heart-demo
       - run: npm run validate -- experience-demo
@@ -25,7 +25,7 @@ jobs:
       - run: npm run review -- exports/heart-demo.zip
       - run: npm run import -- exports/heart-demo.zip ci-import
       - run: npm run validate -- ci-import
-      - run: npm run build
+      - run: npm run portable
       - run: npx playwright install --with-deps chromium
       - run: npm run test:browser
       - uses: actions/upload-artifact@v4

@@ -3,17 +3,17 @@ import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {STLLoader} from 'three/addons/loaders/STLLoader.js';
 import {SLUG,validate,MAX_ASSET,checkGLB} from './contract.mjs';
 import {primitive} from './geometry.mjs';
-import {VISITOR,roomCamera,walkable,clearSegment,route} from './navigation.mjs';
+import {VISITOR,crossesDoor,roomCamera,walkable,clearSegment,route} from './navigation.mjs';
 import {createVisitor} from './visitor.js';
 import {doorEnds,doorPoint,sceneForLayout} from './experience.mjs';
 import {installInteractions} from './interactions.js';
 import {createTrail} from './trail.js';
 import {installArtworkInspector} from './artwork-inspector.js';
 import './style.css';
-const $=id=>document.getElementById(id);
-const slug=new URLSearchParams(location.search).get('gallery')||'heart-demo';
-$('slug').value=slug;
-$('open').addEventListener('submit',e=>{e.preventDefault();if(SLUG.test($('slug').value))location.search='?gallery='+$('slug').value;});
+import {$,query,slug,setSlug,lang,t,help,syncLocation,prepareUI,showIssue,describeRoom} from './preview.js';
+import {getResource,installPackages} from './packages.js';
+prepareUI();
+let packageBytes=null;
 const floors={'legno-chiaro':0xd9c7aa,'legno-scuro':0x795b44,pietra:0xbcbab1,cemento:0x9a9993};
 const keys=new Set();
 let space,preview,project,interactions,interactiveMeshes=[],renderer,scene,camera,room,roomIndex=0,colliders=[],yaw=0,pitch=0,mode='third',loading=false,visitor,floorMesh,path=[],arrival=null,artMeshes=[],portalMeshes=[],trail,inspector;
@@ -32,7 +32,7 @@ function sampleTexture(index){
   g.fillStyle='hsl('+(index*83%360)+',30%,20%)';g.beginPath();g.moveTo(0,370);g.quadraticCurveTo(240,190,512,410);g.lineTo(512,512);g.lineTo(0,512);g.fill();
   const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;return t;
 }
-async function bytes(asset){const r=await fetch(base+asset,{redirect:'error'});if(!r.ok)throw Error('Cannot read '+asset);const size=Number(r.headers.get('content-length'));if(size>MAX_ASSET)throw Error('Oversized asset');const b=new Uint8Array(await r.arrayBuffer());if(b.length>MAX_ASSET)throw Error('Oversized asset');return b;}
+async function bytes(asset){if(packageBytes)return packageBytes(asset);const r=await getResource(base+asset,{redirect:'error'});if(!r.ok)throw Error('Cannot read '+asset);const size=Number(r.headers.get('content-length'));if(size>MAX_ASSET)throw Error('Oversized asset');const b=new Uint8Array(await r.arrayBuffer());if(b.length>MAX_ASSET)throw Error('Oversized asset');return b;}
 async function texture(asset){
   const b=await bytes(asset);
   const blob=new Blob([b],{type:/\.png$/i.test(asset)?'image/png':/\.webp$/i.test(asset)?'image/webp':'image/jpeg'});
@@ -59,6 +59,7 @@ async function item(p,i){
     if(/\.glb$/i.test(p.asset)){checkGLB(b);obj=(await new GLTFLoader().parseAsync(b.buffer,'')).scene;}
     else obj=new T.Mesh(new STLLoader().parse(b.buffer),material(p.color??0xc9c5b7,p));
   } else obj=new T.Mesh(p.shape?primitive(p.shape):p.kind==='sculpture'?new T.TorusKnotGeometry(.5,.18,80,12):primitive('box'),material(p.color??0xbcb8ab,p));
+  obj.traverse(mesh=>{if(mesh.isMesh)mesh.castShadow=true;});
   const bounds=new T.Box3().setFromObject(obj),size=bounds.getSize(new T.Vector3()),center=bounds.getCenter(new T.Vector3());
   if(![size.x,size.y,size.z,center.x,center.y,center.z].every(Number.isFinite)||Math.min(size.x,size.y,size.z)<1e-8)throw Error('Degenerate model: '+p.id);
   const pivot=new T.Group(),scaled=new T.Group();scaled.add(obj);scaled.scale.set(p.widthM/size.x,p.heightM/size.y,p.depthM/size.z);
@@ -69,9 +70,16 @@ async function item(p,i){
 }
 function dispose(){visitor?.dispose?.();visitor=null;if(!scene)return;scene.traverse(o=>{o.geometry?.dispose();for(const m of Array.isArray(o.material)?o.material:[o.material]){if(!m)continue;for(const x of Object.values(m))if(x?.isTexture)x.dispose();m.dispose();}});}
 async function enter(i,fromBack=false,entry=null){
-  if(loading)return;loading=true;
+  if(loading)return;
+  loading=true;
+  $('layout').disabled=true;
+  $('progress').hidden=false;
+  $('problem').hidden=true;
+  $('warnings').textContent='';
+  $('stage').setAttribute('aria-busy','true');
+  keys.clear();
   try{
-    standUp();dispose();roomIndex=i;room=space.sale[i];scene=new T.Scene();scene.background=new T.Color(room.pareti);
+    standUp();dispose();roomIndex=i;room=space.sale[i];scene=new T.Scene();scene.background=new T.Color('#f3f1ea');
     colliders=[];artMeshes=[];portalMeshes=[];path=[];arrival=null;inspector.reset();interactions.reset();interactiveMeshes=[];trail=createTrail(scene);$('stage').dataset.route='idle';const w=room.larghezzaM,d=room.profonditaM,h=room.altezzaM;
     const q=preview.roomProfiles?.find(x=>x.room===i)??{},wall=q.wallColor??room.pareti;
     if(q.outdoor)scene.background=new T.Color(q.skyColor??'#b6d5e8');
@@ -108,40 +116,54 @@ async function enter(i,fromBack=false,entry=null){
       }
     }
     if(q.ceiling){if(q.skylight){for(const x of [-w*.375,w*.375])box(w*.25,.15,d,x,h+.075,0,wall).userData.wall=true;for(const z of [-d*.375,d*.375])box(w*.5,.15,d*.25,0,h+.075,z,wall).userData.wall=true;}else box(w,.15,d,0,h+.075,0,wall).userData.wall=true;}
-    if(room.panca){box(2,.46,.65,.3,.23,.9,0x806d55);obstacle(.3,.9,2,.65);}
+    if(room.panca){box(2,.46,.65,.3,.23,.9,0x806d55).castShadow=true;obstacle(.3,.9,2,.65);}
     for(let n=0;n<room.piante;n++){
       const x=n===0?-w/2+.75:w/2-.75,z=n===2?-d/2+.75:d/2-.75;
-      const pot=new T.Mesh(new T.CylinderGeometry(.24,.2,.4,16),material(0x715f48));pot.position.set(x,.2,z);scene.add(pot);
-      const leaf=new T.Mesh(new T.IcosahedronGeometry(.48,2),material(0x566a49));leaf.position.set(x,.95,z);scene.add(leaf);obstacle(x,z,.96,.96);
+      const pot=new T.Mesh(new T.CylinderGeometry(.24,.2,.4,16),material(0x715f48));pot.position.set(x,.2,z);pot.castShadow=true;scene.add(pot);
+      const leaf=new T.Mesh(new T.IcosahedronGeometry(.48,2),material(0x566a49));leaf.position.set(x,.95,z);leaf.castShadow=true;scene.add(leaf);obstacle(x,z,.96,.96);
     }
     const warm=room.luce==='calda';
     scene.add(new T.HemisphereLight(q.lightColor??(warm?0xffead5:0xf6f7ff),0x62615b,q.lightIntensity??2.1));
-    const key=new T.DirectionalLight(q.lightColor??(warm?0xffdfb9:0xffffff),q.skylight?3:2);key.position.set(w/3,h*2,d/3);key.castShadow=true;key.shadow.mapSize.set(1024,1024);key.shadow.camera.left=-w;key.shadow.camera.right=w;key.shadow.camera.top=d;key.shadow.camera.bottom=-d;scene.add(key);
+    const key=new T.DirectionalLight(q.lightColor??(warm?0xffdfb9:0xffffff),q.skylight?3:2);key.position.set(w/3,h*2,d/3);key.castShadow=true;key.shadow.mapSize.set(1024,1024);key.shadow.normalBias=.018;key.shadow.radius=3;key.shadow.camera.left=-w;key.shadow.camera.right=w;key.shadow.camera.top=d;key.shadow.camera.bottom=-d;scene.add(key);
     const works=preview.items.filter(p=>p.room===i);const failures=[];
-    for(let j=0;j<works.length;j++){try{await item(works[j],j);}catch(e){failures.push(e.message);}}
+    for(let j=0;j<works.length;j++){try{await item(works[j],j);}catch(e){failures.push(works[j].title+' · '+e.message);}}
     const spawnZ=fromBack?-d/2+.65:d/2-.65;
     const freeSpawn=(x,z)=>walkable(x,z,w,d,colliders,.35);
     const candidates=entry?[doorPoint(entry,room,.65),[0,spawnZ]]:[[0,spawnZ]];
     for(let z=-d/2+.5;z<d/2-.35;z+=.5)for(let x=-w/2+.5;x<w/2-.35;x+=.5)candidates.push([x,z]);
     const spawn=candidates.find(([x,z])=>freeSpawn(x,z));
-    if(!spawn)throw Error('No walkable spawn in this room');
-    walk.set(spawn[0],0,spawn[1]);yaw=fromBack?Math.PI:0;pitch=0;visitor=createVisitor();visitor.root.position.copy(walk);visitor.root.rotation.y=fromBack?0:Math.PI;scene.add(visitor.root);setMode(mode);
-    $('name').textContent=room.nome.en;
-    $('selection').textContent='';$('details').textContent=works.map(p=>p.title+(p.sample?' [sample]':'')).join(' · ');
-    inspector.setWorks(artMeshes.map(mesh=>mesh.userData.art));interactions.setDoors(doorEnds(preview,i),e=>selectDoor(e),space);$('navigation-status').textContent='';
-    $('status').textContent=failures.length?failures.join('\n'):'Room '+(i+1)+' / '+space.sale.length+' · '+w+' × '+d+' × '+h+' m';
-    [...$('rooms').children].forEach((el,j)=>el.setAttribute('aria-current',String(j===i)));
-  }finally{loading=false;}
+    if(!spawn)throw Error(t('No free space to enter this room','Nessuno spazio libero per entrare nella sala'));
+    walk.set(spawn[0],0,spawn[1]);yaw=entry?({back:Math.PI,left:-Math.PI/2,right:Math.PI/2,front:0})[entry.wall]:fromBack?Math.PI:0;pitch=0;visitor=createVisitor();visitor.root.position.copy(walk);visitor.root.rotation.y=yaw+Math.PI;scene.add(visitor.root);setMode(mode);
+    $('selection').textContent='';
+    inspector.setWorks(artMeshes.map(mesh=>mesh.userData.art));
+    interactions.setDoors(doorEnds(preview,i),selectDoor,space);
+    $('navigation-status').textContent='';
+    describeRoom(room,i,space.sale.length,works,artMeshes.length,failures);
+  }catch(error){
+    dispose();
+    scene=null;
+    showIssue(error);
+    throw error;
+  }finally{
+    loading=false;
+    $('layout').disabled=false;
+    $('progress').hidden=true;
+    $('stage').setAttribute('aria-busy','false');
+  }
 }
 function setMode(next){
-  mode=next;document.body.dataset.view=mode;
-  $('mode').textContent=mode==='third'?'First person':mode==='first'?'Overview':'Third person';
-  $('controls').textContent=mode==='third'?'Click the floor to walk · click an artwork or opening · WASD / arrows also work.':mode==='first'?'WASD / arrows to walk · drag to look · walk through openings.':'Design overview · switch to third person to navigate.';
+  mode=next;
+  document.body.dataset.view=mode;
+  for(const button of $('modes').children)button.setAttribute('aria-pressed',String(button.dataset.mode===mode));
+  $('controls').textContent=help[mode];
+  if(!packageBytes)syncLocation(roomIndex,mode,$('layout').value);
   if(!scene)return;visitor.root.visible=mode!=='first';
   scene.traverse(o=>{if(o.userData.wall||o.userData.cutaway)o.visible=mode==='first';});
   clearRoute();updateCamera();
 }
 function updateCamera(){
+  camera.near=mode==='first'?.05:1;
+  camera.far=mode==='first'?200:600;
   if(mode==='third'){const c=roomCamera(room.larghezzaM,room.profonditaM,room.altezzaM,camera.aspect);camera.fov=c.fov;camera.position.set(...c.position);camera.lookAt(...c.target);}
   else if(mode==='overview'){camera.fov=45;const size=Math.max(room.larghezzaM,room.profonditaM)*Math.max(1,1.35/camera.aspect);camera.position.set(size*.70,size*1.45,size*.70);camera.lookAt(0,0,0);}
   else{camera.fov=65;camera.position.set(walk.x,1.65,walk.z);camera.rotation.order='YXZ';camera.rotation.set(pitch,yaw,0);}
@@ -155,15 +177,15 @@ function moveTo(x,z,done=null){
   const next=route([walk.x,walk.z],[x,z],w,d,colliders);if(!next)return false;
   path=next;arrival=done;trail?.show([walk.x,walk.z],next);$('stage').dataset.route='moving';$('navigation-status').textContent='';return true;
 }
-function changeRoom(dir){enter(roomIndex-dir,dir>0).catch(e=>$('status').textContent=e.message);}
-function selectPortal(dir){if(!moveTo(0,dir*(room.profonditaM/2-.30),()=>changeRoom(dir))){clearRoute();$('navigation-status').textContent='Passage is blocked';}}
-function selectDoor(e){const [x,z]=doorPoint(e,room,.36);if(!moveTo(x,z,()=>enter(e.target.room,false,e.target).catch(err=>$('status').textContent=err.message))){clearRoute();$('navigation-status').textContent='Passage is blocked';}}
+function changeRoom(dir){enter(roomIndex-dir,dir>0).catch(showIssue);}
+function selectPortal(dir){if(!moveTo(0,dir*(room.profonditaM/2-.30),()=>changeRoom(dir))){clearRoute();$('navigation-status').textContent=t('Passage is blocked','Il passaggio è bloccato');}}
+function selectDoor(e){if(!scene||loading)return;if(mode==='overview')setMode('third');const [x,z]=doorPoint(e,room,.36);if(!moveTo(x,z,()=>enter(e.target.room,false,e.target).catch(showIssue))){clearRoute();$('navigation-status').textContent=t('Passage is blocked','Il passaggio è bloccato');}}
 let sitting=null;
 function standUp(){if(!sitting)return;visitor.setSeated?.(false);visitor.root.position.copy(walk);sitting=null;$('stand').hidden=true;}
 function activateObject(p){
-  if(loading||!scene)return;standUp();const gap=Math.max(p.widthM,p.depthM)/2+.65;
+  if(loading||!scene)return;if(mode==='overview')setMode('third');standUp();const gap=Math.max(p.widthM,p.depthM)/2+.65;
   const targets=[[p.xM,p.zM+gap],[p.xM+gap,p.zM],[p.xM-gap,p.zM],[p.xM,p.zM-gap]];
-  if(!targets.some(t=>moveTo(...t,()=>{if(p.interaction.kind==='seat'){sitting=p;visitor.root.position.set(p.xM,0,p.zM);visitor.root.rotation.y=T.MathUtils.degToRad(p.rotationDeg??0);visitor.setSeated?.(true,p.interaction.seatHeightM);$('stand').hidden=false;}else interactions.activate(p);})))$('navigation-status').textContent='Object is unreachable';
+  if(!targets.some(t=>moveTo(...t,()=>{if(p.interaction.kind==='seat'){sitting=p;visitor.root.position.set(p.xM,0,p.zM);visitor.root.rotation.y=T.MathUtils.degToRad(p.rotationDeg??0);visitor.setSeated?.(true,p.interaction.seatHeightM);$('stand').hidden=false;}else interactions.activate(p);})))$('navigation-status').textContent=t('Object is unreachable','Oggetto irraggiungibile');
 }
 function selectArt(p){
   if(loading||!scene)return;
@@ -175,7 +197,7 @@ function selectArt(p){
     else{x=(p.wall==='left'?-1:1)*w/2;z=p.offsetM;targets=[[x+(p.wall==='left'?1:-1)*1.45,z]];}
   }else{const gap=Math.max(p.widthM,p.depthM)/2+.85;targets=[[x+gap,z],[x-gap,z],[x,z+gap],[x,z-gap]];}
   const reached=targets.some(t=>moveTo(...t,()=>{visitor.root.rotation.y=Math.atan2(x-walk.x,z-walk.z);}));
-  if(!reached){clearRoute();$('navigation-status').textContent='No clear route to this artwork';}
+  if(!reached){clearRoute();$('navigation-status').textContent=t('No clear route to this artwork','Percorso verso l’opera bloccato');}
   $('selection').textContent=p.title;
   inspector.select(p,artMeshes.find(mesh=>mesh.userData.art===p)?.userData.artTexture?.image);
 }
@@ -186,7 +208,7 @@ function clickScene(e){
   const hits=ray.intersectObjects([floorMesh,...portalMeshes,...artMeshes,...interactiveMeshes],true).filter(h=>visible(h.object));const hit=hits[0];if(!hit)return;
   let o=hit.object;while(o&&!o.userData.art&&!o.userData.door&&!o.userData.interactive&&o.userData.dir===undefined&&o!==floorMesh)o=o.parent;
   if(o?.userData.door){selectDoor(o.userData.door);return;}if(o?.userData.interactive){activateObject(o.userData.interactive);return;}if(o?.userData.art){selectArt(o.userData.art);return;}if(o?.userData.dir!==undefined){selectPortal(o.userData.dir);return;}
-  if(o===floorMesh){const z=hit.point.z;if(preview.version===1&&Math.abs(hit.point.x)<1.1&&Math.abs(z)>room.profonditaM/2-.6&&((z<0&&roomIndex<space.sale.length-1)||(z>0&&roomIndex>0)))selectPortal(Math.sign(z));else if(!moveTo(hit.point.x,z)){clearRoute();$('navigation-status').textContent='Destination is blocked';}}
+  if(o===floorMesh){const z=hit.point.z;if(preview.version===1&&Math.abs(hit.point.x)<1.1&&Math.abs(z)>room.profonditaM/2-.6&&((z<0&&roomIndex<space.sale.length-1)||(z>0&&roomIndex>0)))selectPortal(Math.sign(z));else if(!moveTo(hit.point.x,z)){clearRoute();$('navigation-status').textContent=t('Destination is blocked','Destinazione bloccata');}}
 }
 function draw(){
   requestAnimationFrame(draw);const dt=Math.min(clock.getDelta(),.05);if(!scene||loading)return;
@@ -202,6 +224,15 @@ function draw(){
       const dx=(-Math.sin(angle)*f+Math.cos(angle)*strafe)*speed,dz=(-Math.cos(angle)*f-Math.sin(angle)*strafe)*speed;
       if(preview.version===1&&Math.abs(walk.x)<.8&&walk.z+dz<-d/2+.30&&dz<0&&roomIndex<space.sale.length-1){changeRoom(-1);return;}
       if(preview.version===1&&Math.abs(walk.x)<.8&&walk.z+dz>d/2-.30&&dz>0&&roomIndex>0){changeRoom(1);return;}
+      if(preview.version===2){
+        for(const portal of portalMeshes){
+          const e=portal.userData.door;
+          if(crossesDoor(e,w,d,walk.x,walk.z,dx,dz)){
+            enter(e.target.room,false,e.target).catch(showIssue);
+            return;
+          }
+        }
+      }
       if(clear(walk.x+dx,walk.z))walk.x+=dx;if(clear(walk.x,walk.z+dz))walk.z+=dz;
     }else if(path.length){
       const [x,z]=path[0],dist=Math.hypot(x-walk.x,z-walk.z),step=VISITOR.speed*dt;
@@ -215,28 +246,90 @@ function draw(){
   $('stage').dataset.visitorX=walk.x.toFixed(3);$('stage').dataset.visitorZ=walk.z.toFixed(3);
   updateCamera();renderer.render(scene,camera);
 }
+async function openProject(data){
+  if(loading)throw Error(t('Wait for the room to load.','Attendi il caricamento della sala.'));
+  if(!SLUG.test(data.slug))throw Error(t('Invalid gallery name','Nome della galleria non valido'));
+  const errors=validate(data.space,data.preview);
+  if(errors.length)throw Error(errors.join('\n'));
+  space=data.space;
+  project=data.preview;
+  setSlug(data.slug);
+  packageBytes=data.assetBytes??null;
+  $('language').hidden=!!packageBytes;
+  $('project-name').textContent=space.nome[lang];
+  $('project-id').textContent=slug+(packageBytes?' · ZIP':'');
+  $('slug').value=slug;
+  const select=$('layout');
+  select.replaceChildren();
+  $('layout-control').hidden=project.version!==2;
+  preview=project;
+  if(project.version===2){
+    for(const l of [{id:'empty',title:t('Empty template','Modello vuoto')},...project.layouts]){
+      select.add(new Option(l.title,l.id));
+    }
+    const requested=packageBytes?data.layout:query.get('layout');
+    select.value=requested==='empty'||project.layouts.some(l=>l.id===requested)?requested:project.layouts[0]?.id??'empty';
+    preview=sceneForLayout(project,select.value);
+  }
+  $('rooms').replaceChildren();
+  space.sale.forEach((room,i)=>{
+    const b=document.createElement('button');
+    b.textContent=room.nome[lang];
+    b.addEventListener('click',()=>enter(i).catch(showIssue));
+    $('rooms').append(b);
+  });
+  $('room-panel').hidden=false;
+  const requestedRoom=packageBytes?data.room:Number(query.get('room'))-1;
+  mode=!packageBytes&&['overview','first'].includes(query.get('view'))?query.get('view'):'third';
+  await enter(Number.isInteger(requestedRoom)&&space.sale[requestedRoom]?requestedRoom:0);
+}
 async function start(){
-  interactions=installInteractions({onSelect:activateObject,key:location.pathname+'|'+slug});$('stand').addEventListener('click',standUp);
-  inspector=installArtworkInspector({onSelect:selectArt,onOpen:()=>keys.clear()});
-  if(!SLUG.test(slug))throw Error('Invalid gallery slug');
-  const json=async name=>{const r=await fetch(base+name,{redirect:'error'});if(!r.ok)throw Error('Gallery not found: '+slug);return r.json();};
-  [space,project]=await Promise.all([json('space.json'),json('preview.json')]);const errors=validate(space,project);if(errors.length)throw Error(errors.join('\n'));
-  preview=project.version===2?sceneForLayout(project,new URLSearchParams(location.search).get('layout')??project.layouts[0]?.id??'empty'):project;
-  if(project.version===2){const select=$('layout');$('layout-control').hidden=false;for(const l of [{id:'empty',title:'Empty template'},...project.layouts]){const opt=document.createElement('option');opt.value=l.id;opt.textContent=l.title;select.append(opt);}select.value=new URLSearchParams(location.search).get('layout')??project.layouts[0]?.id??'empty';select.addEventListener('change',()=>{if(loading)return;preview=sceneForLayout(project,select.value);enter(roomIndex).catch(e=>$('status').textContent=e.message);});}
-  renderer=new T.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.outputColorSpace=T.SRGBColorSpace;renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.04;renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFShadowMap;
-  $('stage').append(renderer.domElement);camera=new T.PerspectiveCamera(22.1,innerWidth/innerHeight,.05,200);
-  const resize=()=>{renderer.setSize(innerWidth,innerHeight);camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();};addEventListener('resize',resize);resize();
-  for(let i=0;i<space.sale.length;i++){const b=document.createElement('button');b.textContent=space.sale[i].nome.en;b.addEventListener('click',()=>enter(i).catch(e=>$('status').textContent=e.message));$('rooms').append(b);}
+  interactions=installInteractions({lang,onSelect:activateObject,key:()=>location.pathname+'|'+(packageBytes?'zip|':'')+slug});
+  $('stand').addEventListener('click',standUp);
+  inspector=installArtworkInspector({lang,onSelect:selectArt,onOpen:()=>keys.clear()});
+  $('layout').addEventListener('change',()=>{
+    if(loading)return;
+    preview=sceneForLayout(project,$('layout').value);
+    enter(roomIndex).catch(showIssue);
+  });
+  try{renderer=new T.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});}
+  catch{throw Error(t('3D is unavailable. Try a browser with WebGL 2 and hardware acceleration enabled.','Grafica 3D non disponibile. Prova un browser con WebGL 2 e accelerazione hardware attivi.'));}
+  renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.outputColorSpace=T.SRGBColorSpace;renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.04;renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFShadowMap;
+  $('stage').append(renderer.domElement);camera=new T.PerspectiveCamera(22.1,1,.1,250);
+  const resize=()=>{
+    const w=$('stage').clientWidth,h=$('stage').clientHeight;
+    if(!w||!h)return;
+    renderer.setSize(w,h,false);
+    camera.aspect=w/h;
+    camera.updateProjectionMatrix();
+  };
+  new ResizeObserver(resize).observe($('stage'));
+  resize();
   const canvas=renderer.domElement;
+  canvas.tabIndex=0;
+  canvas.setAttribute('aria-label',t('3D preview','Anteprima 3D'));
+  canvas.setAttribute('aria-describedby','controls');
+  canvas.addEventListener('webglcontextlost',()=>showIssue(Error(t('3D connection lost. Reload the preview.','Connessione 3D interrotta. Ricarica l’anteprima.'))));
   canvas.addEventListener('pointerdown',e=>{pointer.active=true;pointer.x=pointer.startX=e.clientX;pointer.y=pointer.startY=e.clientY;canvas.setPointerCapture(e.pointerId);});
   canvas.addEventListener('pointermove',e=>{if(!pointer.active||mode!=='first')return;yaw-=(e.clientX-pointer.x)*.004;pitch=T.MathUtils.clamp(pitch-(e.clientY-pointer.y)*.004,-1.3,1.3);pointer.x=e.clientX;pointer.y=e.clientY;});
   canvas.addEventListener('pointerup',e=>{if(pointer.active&&Math.hypot(e.clientX-pointer.startX,e.clientY-pointer.startY)<6)clickScene(e);pointer.active=false;});
   for(const event of ['pointercancel','lostpointercapture'])canvas.addEventListener(event,()=>pointer.active=false);
-  addEventListener('keydown',e=>{if(inspector.isOpen()||interactions.isOpen()||['INPUT','BUTTON','TEXTAREA','SELECT'].includes(e.target?.tagName))return;if(['KeyW','KeyA','KeyS','KeyD','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.code)){keys.add(e.code);e.preventDefault();}});
+  addEventListener('keydown',e=>{if(document.querySelector('dialog[open]')||['INPUT','TEXTAREA','SELECT'].includes(e.target?.tagName))return;if(['KeyW','KeyA','KeyS','KeyD','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.code)){keys.add(e.code);e.preventDefault();}});
   addEventListener('keyup',e=>keys.delete(e.code));addEventListener('blur',()=>keys.clear());
   for(const b of $('touch').querySelectorAll('button')){b.addEventListener('pointerdown',e=>{e.preventDefault();b.setPointerCapture(e.pointerId);keys.add(b.dataset.key);});for(const ev of ['pointerup','pointercancel','lostpointercapture'])b.addEventListener(ev,()=>keys.delete(b.dataset.key));}
-  $('mode').addEventListener('click',()=>{if(!scene||loading)return;setMode(mode==='third'?'first':mode==='first'?'overview':'third');});
+  for(const button of $('modes').children)button.addEventListener('click',()=>{if(scene&&!loading)setMode(button.dataset.mode);});
   $('capture').addEventListener('click',()=>{if(!scene||loading)return;renderer.render(scene,camera);renderer.domElement.toBlob(blob=>{if(!blob)return;const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=slug+'-room-'+(roomIndex+1)+'.png';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);},'image/png');});
-  await enter(0);draw();
+  draw();
+  try{
+    if(!SLUG.test(slug))throw Error(t('Invalid gallery name','Nome della galleria non valido'));
+    const json=async name=>{
+      const response=await getResource(base+name,{redirect:'error'});
+      if(!response.ok||response.headers.get('content-type')?.includes('text/html'))
+        throw Error(t('Gallery not found — ','Galleria non trovata — ')+slug);
+      return response.json();
+    };
+    const [space,preview]=await Promise.all([json('space.json'),json('preview.json')]);
+    await openProject({space,preview,slug});
+  }finally{installPackages(openProject);}
 }
-start().catch(e=>{$('status').textContent=e.message;});
+start().catch(showIssue);

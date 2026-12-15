@@ -2,13 +2,11 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import {allItems} from '../src/experience.mjs';
 import {fileURLToPath} from 'node:url';
-import {createHash} from 'node:crypto';
-import {zipSync} from 'fflate';
+import {packageProject} from '../src/archive.mjs';
 import {SLUG,MAX_ASSET,MAX_TOTAL,validate,checkGLB} from '../src/contract.mjs';
 const root=fileURLToPath(new URL('../',import.meta.url));
 const projects=path.join(root,'public','galleries');
 const [command,slug]=process.argv.slice(2);
-const digest=b=>createHash('sha256').update(b).digest('hex');
 async function regular(dir,name,max,optional=false) {
   const f=path.join(dir,name);
   let stat;
@@ -51,8 +49,7 @@ async function main(){
   const {files,space,preview}=await load();
   console.log('Valid native-profile data: '+space.sale.length+' room(s); '+allItems(preview).length+' template/layout item(s). Human compatibility and rights review still required.');
   if(command==='export'){
-    const manifest={format:'repertica-gallery-creator',version:1,slug,status:'review-required',nativeProfile:'built-space-v1',nativeCandidate:'space.json',previewOnly:['preview.json','assets/'],files:Object.entries(files).map(([name,b])=>({name,bytes:b.length,sha256:digest(b)}))};
-    const zip=zipSync({...files,'manifest.json':new TextEncoder().encode(JSON.stringify(manifest,null,2)+'\n')},{level:6});
+    const zip=await packageProject(slug,files);
     const out=path.join(root,'exports');await fs.mkdir(out,{recursive:true});
     const target=path.join(out,slug+'.zip');await fs.writeFile(target,zip);
     console.log('Review package: '+target);
