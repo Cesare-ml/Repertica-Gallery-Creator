@@ -97,7 +97,7 @@ input{display:block;margin:6px 0;min-width:0;width:100%}
   #modes button{padding:6px 10px;font-size:13px}
   footer{padding:10px}
 }
-@media(max-width:760px) and (orientation:portrait), (max-width:600px){
+@media(max-width:760px) and (orientation:portrait), (max-width:479px){
   header{height:52px;padding:0 14px;gap:6px}
   .brand{font-size:21px}
   .logo{width:24px}
@@ -125,7 +125,7 @@ input{display:block;margin:6px 0;min-width:0;width:100%}
   #problem{padding:10px}
   #problem h2{font-size:20px}
 }
-@media(max-height:550px) and (min-width:601px){
+@media(max-height:550px) and (min-width:480px) and (orientation:landscape){
   header{height:46px;padding:0 12px}
   #language{padding:6px}
   #studio{grid-template-columns:222px minmax(0,1fr)}
@@ -138,4 +138,30 @@ input{display:block;margin:6px 0;min-width:0;width:100%}
   #controls,#touch{display:none}
   body[data-view=first] #touch{display:flex}
   footer{padding:6px}
+}
+@media(max-height:650px) and (orientation:portrait){
+  #studio{grid-template-rows:minmax(0,68%) minmax(0,1fr)}
+  .room-header{padding:5px 12px}
+  h1{font-size:19px}
+  footer{padding:5px}
+}
+/* On short phones the title bar belongs above the side panel, leaving the
+   full screen height for the scene, movement controls and artwork actions. */
+@media(max-height:550px) and (min-width:480px) and (max-width:760px) and (orientation:landscape){
+  body{grid-template-columns:clamp(170px,32vw,222px) minmax(0,1fr)}
+  #studio{display:contents}
+  header{grid-area:1/1;gap:6px;padding:0 10px}
+  .brand{font-size:20px}
+  .logo{width:24px}
+  .product,.local{display:none}
+  #language{margin-left:auto}
+  #panel{grid-area:2/1;padding:10px}
+  #project-id{display:none}
+  main{grid-area:1/2/3/3;grid-template-columns:minmax(0,1fr)}
+  .room-header{padding:5px 10px}
+  #capture span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(100%)}
+  .actions:has(button:not([hidden])){padding:4px 10px}
+  .toolbar{gap:4px}
+  #modes button{padding:6px}
+  footer{padding:4px}
 }

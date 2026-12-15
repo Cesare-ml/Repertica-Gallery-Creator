@@ -16,6 +16,33 @@ prepareUI();
 let packageBytes=null;
 const floors={'legno-chiaro':0xd9c7aa,'legno-scuro':0x795b44,pietra:0xbcbab1,cemento:0x9a9993};
 const keys=new Set();
+const directions=new Map();
+function releaseInput(){keys.clear();directions.clear();}
+function installMovementButtons(){
+  // A tap can begin and end between animation frames. Give it a short step
+  // in simulation time and keep walking while the pointer is held down.
+  for(const button of $('touch').querySelectorAll('button')){
+    const key=button.dataset.key;
+    button.addEventListener('pointerdown',event=>{
+      event.preventDefault();
+      button.setPointerCapture(event.pointerId);
+      directions.set(key,{pointer:event.pointerId,remaining:.12});
+    });
+    button.addEventListener('pointerup',event=>{
+      const step=directions.get(key);
+      if(step?.pointer===event.pointerId)step.pointer=null;
+    });
+    for(const type of ['pointercancel','lostpointercapture']){
+      button.addEventListener(type,event=>{
+        if(directions.get(key)?.pointer===event.pointerId)directions.delete(key);
+      });
+    }
+    // Keyboard and assistive activation of the visible direction buttons.
+    button.addEventListener('click',event=>{
+      if(event.detail===0)directions.set(key,{pointer:null,remaining:.12});
+    });
+  }
+}
 let space,preview,project,interactions,interactiveMeshes=[],renderer,scene,camera,room,roomIndex=0,colliders=[],yaw=0,pitch=0,mode='third',loading=false,visitor,floorMesh,path=[],arrival=null,artMeshes=[],portalMeshes=[],trail,inspector;
 const pointer={active:false,x:0,y:0,startX:0,startY:0};
 const ray=new T.Raycaster();
@@ -77,7 +104,7 @@ async function enter(i,fromBack=false,entry=null){
   $('problem').hidden=true;
   $('warnings').textContent='';
   $('stage').setAttribute('aria-busy','true');
-  keys.clear();
+  releaseInput();
   try{
     standUp();dispose();roomIndex=i;room=space.sale[i];scene=new T.Scene();scene.background=new T.Color('#f3f1ea');
     colliders=[];artMeshes=[];portalMeshes=[];path=[];arrival=null;inspector.reset();interactions.reset();interactiveMeshes=[];trail=createTrail(scene);$('stage').dataset.route='idle';const w=room.larghezzaM,d=room.profonditaM,h=room.altezzaM;
@@ -152,6 +179,7 @@ async function enter(i,fromBack=false,entry=null){
   }
 }
 function setMode(next){
+  releaseInput();
   mode=next;
   document.body.dataset.view=mode;
   for(const button of $('modes').children)button.setAttribute('aria-pressed',String(button.dataset.mode===mode));
@@ -214,8 +242,13 @@ function draw(){
   requestAnimationFrame(draw);const dt=Math.min(clock.getDelta(),.05);if(!scene||loading)return;
   const oldX=walk.x,oldZ=walk.z;
   if(mode!=='overview'){
-    const f=(keys.has('KeyW')||keys.has('ArrowUp')?1:0)-(keys.has('KeyS')||keys.has('ArrowDown')?1:0);
-    const strafe=(keys.has('KeyD')||keys.has('ArrowRight')?1:0)-(keys.has('KeyA')||keys.has('ArrowLeft')?1:0);
+    for(const [key,step] of directions){
+      if(step.pointer===null&&step.remaining<=0)directions.delete(key);
+      else step.remaining-=dt;
+    }
+    const pressed=key=>keys.has(key)||directions.has(key);
+    const f=(keys.has('KeyW')||pressed('ArrowUp')?1:0)-(keys.has('KeyS')||pressed('ArrowDown')?1:0);
+    const strafe=(keys.has('KeyD')||pressed('ArrowRight')?1:0)-(keys.has('KeyA')||pressed('ArrowLeft')?1:0);
     const w=room.larghezzaM,d=room.profonditaM;
     const clear=(x,z)=>clearSegment([walk.x,walk.z],[x,z],w,d,colliders);
     if(f||strafe){
@@ -286,7 +319,7 @@ async function openProject(data){
 async function start(){
   interactions=installInteractions({lang,onSelect:activateObject,key:()=>location.pathname+'|'+(packageBytes?'zip|':'')+slug});
   $('stand').addEventListener('click',standUp);
-  inspector=installArtworkInspector({lang,onSelect:selectArt,onOpen:()=>keys.clear()});
+  inspector=installArtworkInspector({lang,onSelect:selectArt,onOpen:releaseInput});
   $('layout').addEventListener('change',()=>{
     if(loading)return;
     preview=sceneForLayout(project,$('layout').value);
@@ -315,8 +348,8 @@ async function start(){
   canvas.addEventListener('pointerup',e=>{if(pointer.active&&Math.hypot(e.clientX-pointer.startX,e.clientY-pointer.startY)<6)clickScene(e);pointer.active=false;});
   for(const event of ['pointercancel','lostpointercapture'])canvas.addEventListener(event,()=>pointer.active=false);
   addEventListener('keydown',e=>{if(document.querySelector('dialog[open]')||['INPUT','TEXTAREA','SELECT'].includes(e.target?.tagName))return;if(['KeyW','KeyA','KeyS','KeyD','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.code)){keys.add(e.code);e.preventDefault();}});
-  addEventListener('keyup',e=>keys.delete(e.code));addEventListener('blur',()=>keys.clear());
-  for(const b of $('touch').querySelectorAll('button')){b.addEventListener('pointerdown',e=>{e.preventDefault();b.setPointerCapture(e.pointerId);keys.add(b.dataset.key);});for(const ev of ['pointerup','pointercancel','lostpointercapture'])b.addEventListener(ev,()=>keys.delete(b.dataset.key));}
+  addEventListener('keyup',e=>keys.delete(e.code));addEventListener('blur',releaseInput);
+  installMovementButtons();
   for(const button of $('modes').children)button.addEventListener('click',()=>{if(scene&&!loading)setMode(button.dataset.mode);});
   $('capture').addEventListener('click',()=>{if(!scene||loading)return;renderer.render(scene,camera);renderer.domElement.toBlob(blob=>{if(!blob)return;const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=slug+'-room-'+(roomIndex+1)+'.png';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);},'image/png');});
   draw();

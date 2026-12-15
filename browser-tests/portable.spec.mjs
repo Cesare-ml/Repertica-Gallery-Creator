@@ -54,3 +54,31 @@ test('offline document creates a trial painting, saves it and reopens it without
   expect(errors).toEqual([]);
   expect(network).toEqual([]);
 });
+
+test.describe('offline touch controls',()=>{
+  test.use({hasTouch:true,viewport:{width:320,height:568}});
+  test('a tap and keyboard activation move the visitor, and rotation keeps the artwork in view',async({page})=>{
+    await page.goto(portable.href);
+    await page.locator('[data-mode=first]').tap();
+    const forward=page.locator('[data-key=ArrowUp]');
+    const z=async()=>Number(await page.locator('#stage').getAttribute('data-visitor-z'));
+    await expect.poll(z).toBeGreaterThan(3);
+    const start=await z();
+    await forward.tap();
+    await expect.poll(z).toBeLessThan(start-.22);
+    await forward.press('Enter');
+    await expect.poll(z).toBeLessThan(start-.50);
+    await page.locator('#artworks summary').tap();
+    await page.locator('#art-list button').first().tap();
+    await page.locator('[data-mode=first]').tap();
+    for(const [width,height] of [[320,568],[568,320],[390,844],[844,390]]){
+      await page.setViewportSize({width,height});
+      await expect.poll(()=>page.locator('canvas').evaluate(canvas=>canvas.clientHeight)).toBeGreaterThan(100);
+      await expect(forward).toBeInViewport();
+      await expect(page.locator('#observe')).toBeInViewport();
+      expect(await page.evaluate(()=>document.body.scrollWidth<=innerWidth)).toBe(true);
+    }
+    await page.locator('#observe').tap();
+    await expect(page.locator('#art-dialog-image')).toBeVisible();
+  });
+});
